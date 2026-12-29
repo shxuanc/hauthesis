@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-topic-review}
-[2026/12/27 0.1 Huai'an University Topic Review Template]
+[2027/01/01 2.0.1 Huai'an University Topic Review Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax

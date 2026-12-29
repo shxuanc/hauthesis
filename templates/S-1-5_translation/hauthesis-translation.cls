@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-translation}
-[2026/12/28 0.1 Huai'an University Foreign-Language Translation]
+[2027/01/01 2.0.1 Huai'an University Foreign-Language Translation]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}

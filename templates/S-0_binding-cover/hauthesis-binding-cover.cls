@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-binding-cover}
-[2026/12/29 0.1 Huai'an University Binding Cover]
+[2027/01/01 2.0.1 Huai'an University Binding Cover]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}

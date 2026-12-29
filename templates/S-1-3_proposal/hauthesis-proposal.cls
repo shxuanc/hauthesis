@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-proposal}
-[2026/12/28 0.2 Huai'an University Proposal Template]
+[2027/01/01 2.0.1 Huai'an University Proposal Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax

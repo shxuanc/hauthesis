@@ -3,6 +3,8 @@
 > **H**uai'**a**n **U**niversity **T**hesis LaTeX Template
 >
 > 淮安大学本科毕业设计（论文）全流程材料 LaTeX 模板套件
+>
+> 版本：2.0.1（2027-01-01）
 
 [![License](https://img.shields.io/badge/license-LPPL%201.3c-blue.svg)](https://www.latex-project.org/lppl/lppl-1-3c/)
 [![Engine](https://img.shields.io/badge/engine-XeLaTeX-orange.svg)](https://tug.org/xetex/)
@@ -84,6 +86,20 @@
 
 ## 获取模板
 
+### 从 CTAN / TeX Live 安装
+
+本模板已发布到 CTAN，包名为 `hauthesis`。安装、更新和查看说明书：
+
+```bat
+tlmgr install hauthesis
+tlmgr update hauthesis
+texdoc hauthesis
+```
+
+MiKTeX 用户可在 MiKTeX Console 中安装或更新 `hauthesis`。
+
+### 从项目仓库获取
+
 本项目以源码形式提供，不依赖系统级安装：
 
 - 从项目仓库 <https://github.com/shxuanc/hauthesis> 下载或克隆源码；
@@ -91,6 +107,8 @@
 - 保持 `src/`、`templates/` 以及根目录脚本与配置文件的结构完整，即可直接编译。
 
 各模板目录中已包含对应 `.cls` 与已编译的 PDF，`src/` 中包含文档类源码、解包脚本、说明书及 `dtx-style.sty`；`src/` 下的 `.cls` 可按需通过解包流程生成。模板不需要安装到系统目录，直接在项目目录内编译即可。
+
+> **CTAN 归档与 GitHub 仓库的差异**：CTAN 归档按 CTAN 规范不包含由 `hauthesis.ins` 生成的 `.cls`/`.sty` 文件，也不包含编译后的模板 PDF 和仓库/模板构建脚本；安装时类文件由归档中的 `source/hauthesis.ins` 生成，示例源码位于 `doc/templates/`。GitHub 仓库中的 `templates/` 目录则包含预生成的 `.cls`、已编译 PDF 和各模板的 `build.bat`。
 
 ## 快速开始
 
@@ -695,7 +713,7 @@ makeindex -s gind.ist -o hauthesis.ind hauthesis.idx
 <details>
 <summary><b>评分表读不到分数</b></summary>
 
-三张评分表从各自模板目录的 `RFs/评分表.xlsx` 或 `.csv` 读取分值，三列分别对应指导教师、评阅教师和答辩组。直接读取 `.xlsx` 需要本机安装 Excel 并在编译时加 `--shell-escape`，根目录脚本默认未开启该参数；也可以在 Excel/WPS 中另存为 UTF-8 编码的 `RFs/评分表.csv`，或使用主文件中的手填分值备用。都读不到时会给出警告而不会中断编译。
+三张评分表从各自模板目录的 `RFs/score-table.xlsx` 或 `.csv` 读取分值，三列分别对应指导教师、评阅教师和答辩组。直接读取 `.xlsx` 需要本机安装 Excel 并在编译时加 `--shell-escape`，根目录脚本默认未开启该参数；也可以在 Excel/WPS 中另存为 UTF-8 编码的 `RFs/score-table.csv`，或使用主文件中的手填分值备用。都读不到时会给出警告而不会中断编译。
 
 </details>
 

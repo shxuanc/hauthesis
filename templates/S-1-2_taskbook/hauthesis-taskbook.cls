@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-taskbook}
-[2026/12/27 0.1 Huai'an University Task Book Template]
+[2027/01/01 2.0.1 Huai'an University Task Book Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax

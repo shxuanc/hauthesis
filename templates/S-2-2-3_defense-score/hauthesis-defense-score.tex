@@ -26,7 +26,7 @@
 %  ③ 末尾加1空格和“--shell-escape”，若已有，则忽略本检查步骤！  %
 %==================================================================%
 \def\TableDir{RFs}                 % 评分表所在文件夹
-\def\ScoreFile{评分表}             % 评分表的文档名称
+\def\ScoreFile{score-table}             % 评分表的文档名称
 \def\YearC{2027}                   % 答辩评分时间(年)
 \def\MonthC{6}                    % 答辩评分时间(月)
 \def\DayC{8}                      % 答辩评分时间(日)
@@ -35,8 +35,8 @@
 %==================================================================%
 
 %==== 答辩组评分(C**)：三种数据源自动回退 ========================%
-% 方式1：Excel 直读 —— 评分填入 RFs/评分表.xlsx 第3列，需 MS Office + --shell-escape
-% 方式2：CSV 直读 —— 评分填入 RFs/评分表.csv（Excel/WPS 另存为 CSV(UTF-8)）
+% 方式1：Excel 直读 —— 评分填入 RFs/score-table.xlsx 第3列，需 MS Office + --shell-escape
+% 方式2：CSV 直读 —— 评分填入 RFs/score-table.csv（Excel/WPS 另存为 CSV(UTF-8)）
 % 方式3：手填兜底 —— 直接改下面 {} 中的数值（默认 84 分示例）
 \xlsread{\ScoreFile}
 \ifscoreread

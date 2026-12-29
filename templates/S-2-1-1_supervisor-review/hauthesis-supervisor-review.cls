@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-supervisor-review}
-[2026/12/28 0.1 Huai'an University Supervisor Review]
+[2027/01/01 2.0.1 Huai'an University Supervisor Review]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}

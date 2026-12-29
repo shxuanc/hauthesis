@@ -10,7 +10,7 @@
 %
 % \iffalse
 %<*driver>
-\ProvidesFile{hauthesis.dtx}[2026/12/28 2.0.1 Huai'an University Thesis Template]
+\ProvidesFile{hauthesis.dtx}[2027/01/01 2.0.1 Huai'an University Thesis Template]
 \documentclass{ltxdoc}
 \usepackage{dtx-style}
 
@@ -28,7 +28,7 @@
 %
 % \title{\bfseries\color{haucolor}\hauthesis：淮安大学学位论文模板}
 % \author{刘绪庆 \quad 程世轩\\[5pt] \githubuser{lxq2018} \quad \href{mailto:liuxuqing688@163.com}{liuxuqing688@163.com}\\[5pt] \githubuser{shxuanc} \quad \href{mailto:3058778192@qq.com}{3058778192@qq.com}}
-% \date{2.0.1（2027.1.1）}
+% \date{2.0.1（2027-01-01）}
 % \maketitle
 % 
 % \vspace{2\baselineskip}
@@ -149,6 +149,12 @@
 % \label{sec:get-template}
 %
 % \entry{获取模板}
+% 若使用 \TeX{} Live 或 MiKTeX，可直接通过 CTAN 安装本套件：
+% \begin{shell}
+%   tlmgr install hauthesis
+% \end{shell}
+% 以下介绍从项目仓库获取源码的方式。
+% 
 % 从项目仓库下载源码包并解压，得到 \hauthesis{} 仓库。仓库按职责分为三部分：
 % \file{src/} 存放全部类文件的源码与说明书，\file{templates/} 下每个子目录是一个
 % 可独立编译的模板，根目录则放置构建总控与公共配置。顶层目录与主要文件见下表：
@@ -1848,9 +1854,9 @@
 % \cs{ScoreFile} 决定，默认 \file{RFs/评分表}）：
 %
 % \begin{enumerate}
-%   \item \file{RFs/评分表.xlsx}：通过系统脚本调用 Excel 导出为 CSV，
+%   \item \file{RFs/score-table.xlsx}：通过系统脚本调用 Excel 导出为 CSV，
 %     需要本机安装 MS Office，且编译命令加 \texttt{--shell-escape}；
-%   \item \file{RFs/评分表.csv}：在 Excel/WPS 中另存为 CSV（UTF-8），不需要 Office；
+%   \item \file{RFs/score-table.csv}：在 Excel/WPS 中另存为 CSV（UTF-8），不需要 Office；
 %   \item 前两者都读不到时，回退到主文件中手填的 \cs{AAa}～\cs{ADa}
 %     （12 个数值，默认示例合计 88 分）。
 % \end{enumerate}
@@ -1873,10 +1879,10 @@
 % 日期 \cs{YearB}/\cs{MonthB}/\cs{DayB}。
 %
 % 评分读取机制与指导教师评分表相同（\cs{TableDir}、\cs{ScoreFile}、三级回退），
-% 区别在于本表读 \file{RFs/评分表.csv} 的\textbf{第 2 列}前 10 行，共 4 个项目、
+% 区别在于本表读 \file{RFs/score-table.csv} 的\textbf{第 2 列}前 10 行，共 4 个项目、
 % 10 个评分项（满分 20、50、20、10）。手填兜底字段为 \cs{BAa}～\cs{BDa}；
 % 小计 \cs{BA}、\cs{BB}、\cs{BC}、\cs{BD} 与合计 \cs{SumB} 自动计算。
-% 三张评分表可以共用同一份 \file{RFs/评分表.csv}：第 1、2、3 列分别存放
+% 三张评分表可以共用同一份 \file{RFs/score-table.csv}：第 1、2、3 列分别存放
 % 指导教师、评阅教师、答辩组的分数。
 %
 % \subsection{毕业答辩评分表}
@@ -1889,7 +1895,7 @@
 % \cs{ProjectTitle}；答辩组成员 \cs{Members}、记录人 \cs{Recorder}；答辩组组长
 % 签名 \cs{DefenseChairSignatureA/B}；答辩日期 \cs{YearC}/\cs{MonthC}/\cs{DayC}。
 %
-% 答辩组评分读取 \file{RFs/评分表.csv} 的\textbf{第 3 列}前 9 行，共 4 个项目、
+% 答辩组评分读取 \file{RFs/score-table.csv} 的\textbf{第 3 列}前 9 行，共 4 个项目、
 % 9 个评分项（满分 10、30、40、20），手填兜底字段为 \cs{CAa}～\cs{CDb}；
 % 小计 \cs{CA}、\cs{CB}、\cs{CC}、\cs{CD} 与合计 \cs{SumC} 自动计算。
 %
@@ -1929,7 +1935,7 @@
 % （准备工作、报告资料、自述时间）。
 %
 % \cs{Records} 写 3 至 6 个问题及回答，格式与开题答辩记录相同；示例在末尾用
-% \cs{includegraphics} 插入了一张答辩现场图片（\file{figures/答辩现场图片.png}），
+% \cs{includegraphics} 插入了一张答辩现场图片（\file{figures/defense-scene.png}），
 % 可换图、删去或改成多张，宽度可自行调整。
 %
 % \subsection{胶装封面}
@@ -1987,7 +1993,7 @@
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis}
-[2026/10/01 1.0 Huai'an University Thesis Template]
+[2027/01/01 2.0.1 Huai'an University Thesis Template]
 
 \def\hau@fontset{windows}
 
@@ -3192,7 +3198,7 @@
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-topic-review}
-[2026/12/27 0.1 Huai'an University Topic Review Template]
+[2027/01/01 2.0.1 Huai'an University Topic Review Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
@@ -3418,7 +3424,7 @@ C．来自教师在工程实践中与专业紧密结合的课题；D．来自学
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-taskbook}
-[2026/12/27 0.1 Huai'an University Task Book Template]
+[2027/01/01 2.0.1 Huai'an University Task Book Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
@@ -3666,7 +3672,7 @@ row{Z} = {ht=3cm},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-prework}
-[2026/12/27 0.2 Huai'an University Pre-work Materials Template]
+[2027/01/01 2.0.1 Huai'an University Pre-work Materials Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
@@ -3833,7 +3839,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-proposal}
-[2026/12/28 0.2 Huai'an University Proposal Template]
+[2027/01/01 2.0.1 Huai'an University Proposal Template]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
@@ -4127,7 +4133,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-proposal-defense}
-[2026/12/28 0.1 Huai'an University Proposal Defense Record]
+[2027/01/01 2.0.1 Huai'an University Proposal Defense Record]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
@@ -4236,7 +4242,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-translation}
-[2026/12/28 0.1 Huai'an University Foreign-Language Translation]
+[2027/01/01 2.0.1 Huai'an University Foreign-Language Translation]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -4455,7 +4461,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-midterm-check}
-[2026/12/28 0.1 Huai'an University Midterm Check Form]
+[2027/01/01 2.0.1 Huai'an University Midterm Check Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -4706,7 +4712,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-supervisor-review}
-[2026/12/28 0.1 Huai'an University Supervisor Review]
+[2027/01/01 2.0.1 Huai'an University Supervisor Review]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -4839,7 +4845,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-review-defense-comments}
-[2026/12/28 0.1 Huai'an University Review and Defense Comments]
+[2027/01/01 2.0.1 Huai'an University Review and Defense Comments]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -4958,7 +4964,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-supervisor-score}
-[2026/12/28 0.1 Huai'an University Supervisor Score Form]
+[2027/01/01 2.0.1 Huai'an University Supervisor Score Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -5009,7 +5015,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
   $w.Close();
   $e.Quit();"
   }%
-  % 第2级：直接读取评分表.csv
+  % 第2级：直接读取score-table.csv
   \IfFileExists{TempExcel.csv}{%
     \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
     \scorereadtrue
@@ -5246,7 +5252,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-review-defense-score}
-[2026/12/28 0.1 Huai'an University Reviewer Score Form]
+[2027/01/01 2.0.1 Huai'an University Reviewer Score Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -5297,7 +5303,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
   $w.Close();
   $e.Quit();"
   }%
-  % 第2级：直接读取评分表.csv
+  % 第2级：直接读取score-table.csv
   \IfFileExists{TempExcel.csv}{%
     \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
     \scorereadtrue
@@ -5501,7 +5507,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-defense-score}
-[2026/12/28 0.1 Huai'an University Defense Score Form]
+[2027/01/01 2.0.1 Huai'an University Defense Score Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -5552,7 +5558,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
   $w.Close();
   $e.Quit();"
   }%
-  % 第2级：直接读取评分表.csv
+  % 第2级：直接读取score-table.csv
   \IfFileExists{TempExcel.csv}{%
     \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
     \scorereadtrue
@@ -5792,7 +5798,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-defense-record}
-[2026/12/28 0.1 Huai'an University Defense Record Form]
+[2027/01/01 2.0.1 Huai'an University Defense Record Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -5958,7 +5964,7 @@ row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
 %    \begin{macrocode}
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-binding-cover}
-[2026/12/29 0.1 Huai'an University Binding Cover]
+[2027/01/01 2.0.1 Huai'an University Binding Cover]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}

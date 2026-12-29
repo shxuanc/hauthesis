@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis}
-[2026/10/01 1.0 Huai'an University Thesis Template]
+[2027/01/01 2.0.1 Huai'an University Thesis Template]
 
 \def\hau@fontset{windows}
 

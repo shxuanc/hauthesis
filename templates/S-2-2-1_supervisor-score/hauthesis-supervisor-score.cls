@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-supervisor-score}
-[2026/12/28 0.1 Huai'an University Supervisor Score Form]
+[2027/01/01 2.0.1 Huai'an University Supervisor Score Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
@@ -70,7 +70,7 @@
   $w.Close();
   $e.Quit();"
   }%
-  % 第2级：直接读取评分表.csv
+  % 第2级：直接读取score-table.csv
   \IfFileExists{TempExcel.csv}{%
     \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
     \scorereadtrue

@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-proposal-defense}
-[2026/12/28 0.1 Huai'an University Proposal Defense Record]
+[2027/01/01 2.0.1 Huai'an University Proposal Defense Record]
 
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax

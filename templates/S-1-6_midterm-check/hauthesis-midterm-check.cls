@@ -19,7 +19,7 @@
 %% 
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{hauthesis-midterm-check}
-[2026/12/28 0.1 Huai'an University Midterm Check Form]
+[2027/01/01 2.0.1 Huai'an University Midterm Check Form]
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
 \ProcessOptions\relax
 \LoadClass[a4paper]{ctexart}
