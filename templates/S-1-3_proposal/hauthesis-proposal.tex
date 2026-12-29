@@ -1,0 +1,130 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业设计（论文）开题报告
+
+\documentclass[12pt]{hauthesis-proposal}
+
+%==========================================%
+%           开题报告的封面信息             %
+%==========================================%
+\def\YourName{某某某}        % 填写本人姓名
+\def\YourNumber{112300000000}% 填写本人学号
+\def\YourCollege{数理学院}   % 填写所在学院
+\def\YourMajor{金融数学}     % 填写所学专业
+\def\PaperTitleLa{基于强化学习的}% 标题的第一行
+\def\PaperTitleLb{智能决策方法研究}% 标题的第二行
+% \def\SupervisorNameIn{某某某} % 校内指导老师文字；改用文字显示时取消本行注释，并注释下方签名图片设置
+\def\SupervisorNameOut{/}    % 校外指导老师文字；改用图片时取消下方图片设置注释
+\def\SupervisorSignatureInA{figures/name0.png} % 校内指导老师签名图片（第一张）
+\def\SupervisorSignatureInB{} % 校内指导老师签名图片（第二张；只放一张时留空或删除本行）
+% \def\SupervisorSignatureOutA{figures/name1.png} % 校外指导老师签名图片（第一张）；改用图片时取消本行注释
+% \def\SupervisorSignatureOutB{} % 校外指导老师签名图片（第二张；只放一张时留空或删除本行）
+\def\MajorResp{某某某}       % 专业负责人
+\def\OpenYear{2027}          % 开题时间(年)
+\def\OpenMonth{02}           % 开题时间(月)
+\def\OpenDay{26}             % 开题时间(日)
+%==========================================%
+
+%---------------------------------------------------------------------------%
+% 开题报告填写要求：                                                        %
+% 1．开题报告（含“文献综述”）作为毕业设计（论文）答辩委员会对学生答辩资格 %
+%    审查的依据材料之一。此报告应在指导教师指导下，由学生在毕业设计（论文） %
+%    工作前期内完成，经指导教师签署意见及所在专业审查后生效。               %
+% 2．开题报告内容必须用黑墨水笔工整书写或按教务处统一设计的电子文档标准格式 %
+%    （可从教务处网页上下载）打印，禁止打印在其它纸上后剪贴，完成后应及时交 %
+%    给指导教师签署意见。                                                   %
+% 3．“文献综述”应按论文的格式成文，并直接书写（或打印）在本开题报告第一栏 %
+%    目内，学生写文献综述的参考文献原则上应不少于15篇，其中外文不少于2篇。  %
+% 4．有关年月日等日期的填写，应当按照国标GB/T 7408-94《数据元和交换格式、信 %
+%    息交换、日期和时间表示法》规定的要求，一律用阿拉伯数字书写，如“2020年 %
+%    03月20日”或“2020.03.20”或“2020-03-20”。                           %
+%---------------------------------------------------------------------------%
+
+% 第1项：文献综述（示例内容，可按本课题替换）
+\def\LiteratureSummary{%
+  \LiteratureSubsection{研究背景与意义}
+  强化学习通过智能体与环境的交互学习决策策略，是人工智能领域的重要研究方向。与依赖标注样本的监督学习不同，强化学习以累计奖励为目标，在试错过程中不断调整策略，能够处理决策过程具有时序依赖、环境状态动态变化的复杂问题。近年来，随着深度学习与强化学习的结合，深度强化学习在连续控制、组合优化、资源调度和智能决策等任务中展现出较强的建模与求解能力。
+
+  在实际应用中，强化学习仍面临样本效率低、训练稳定性不足、奖励函数设计困难和策略泛化能力有限等问题。因此，围绕强化学习的状态表示、策略优化、探索机制和训练方法开展文献调研，既有助于梳理相关技术的发展脉络，也能为本课题的研究内容与技术路线提供参考。
+
+  \LiteratureSubsection{国内外研究现状}
+  在强化学习基础方法方面，早期研究主要围绕值函数估计和策略搜索展开。时序差分学习、Q-learning等方法通过估计状态或动作的价值指导决策；策略梯度方法则直接优化参数化策略，形成了基于值和基于策略的两类技术路线。随后，适用于连续动作空间的确定性策略梯度、信赖域策略优化和近端策略优化等方法相继提出，在控制与决策任务中得到广泛应用。
+
+  在深度强化学习方面，深度神经网络的引入使智能体能够直接从高维输入中学习特征表示。深度Q网络通过经验回放和目标网络提高了训练稳定性；基于演员—评论家框架的方法联合学习策略网络和价值网络，在连续控制和离散决策任务中取得了良好效果。与此同时，分布价值学习、基于模型的强化学习、离线强化学习和多智能体强化学习等方向逐渐成为研究热点。
+
+  在样本效率与泛化能力方面，已有工作尝试通过优先经验回放、模型辅助学习、知识迁移和表示学习等手段减少与环境的交互成本，也有研究关注稀疏奖励下的探索策略和训练稳定性问题。国内学者在强化学习算法改进、智能控制与决策优化等方面开展了较多研究，推动了相关方法从理论分析向实际应用发展。
+
+  \LiteratureSubsection{现有研究述评}
+  综合来看，现有研究在强化学习算法设计、函数逼近、探索与利用平衡以及训练稳定性等方面已取得较多成果，但仍存在进一步提升的空间：高维连续状态空间中的样本效率仍需提高；复杂环境下策略的鲁棒性和泛化能力有待增强；稀疏奖励与多目标奖励情形下的学习机制仍不完善；离线数据与在线交互结合的训练方法也有待深入研究。基于此，本课题拟围绕强化学习的状态表示、策略优化、样本效率提升和训练稳定性改进开展研究，并通过典型决策任务进行实验验证。
+
+  此外，强化学习算法的训练效果往往受到超参数设置、环境随机性和奖励尺度的影响，策略在训练环境与测试环境不一致时容易出现性能下降。如何利用先验知识、离线数据和模型信息提高学习效率，并增强策略在不同任务之间的迁移能力，也是当前研究关注的重点。
+
+  \LiteratureReferences
+  \ReferenceItem{时培成,董心龙,杨爱喜,等.面向自动驾驶的BEV感知算法研究进展[J].华中科技大学学报(自然科学版),2025,53(5):104-127.DOI:10.13245/j.hust.250099.}%
+  \ReferenceItem{PHILION J, FIDLER S. Lift, splat, shoot: Encoding images from arbitrary camera rigs by implicitly unprojecting to 3D[C]//Computer Vision – ECCV 2020. Springer, 2020: 194-210.}%
+  \ReferenceItem{汪博文,王亚飞,罗阿彤,等.基于鸟瞰图融合表示的端到端自动驾驶系统研究综述[J].汽车工程学报,2025,15(5):621-637.}%
+  \ReferenceItem{LI Z, WANG W, LI H, et al. BEVFormer: Learning bird's-eye-view representation from multi-camera images via spatiotemporal transformers[C]//Computer Vision – ECCV 2022. Springer, 2022: 1-18.}%
+  \ReferenceItem{周松燃,卢烨昊,励雪巍,等.车路两端纯视觉鸟瞰图感知研究综述[J].中国图象图形学报,2024,29(5):1169-1187.}%
+  \ReferenceItem{彭湃,耿可可,王子威,等.智能汽车环境感知方法综述[J].机械工程学报,2023,59(20):281-303.}%
+  \ReferenceItem{LI Y, GE Z, YU Z, et al. BEVDepth: Acquisition of reliable depth for multi-view 3D object detection[C]//Proceedings of the AAAI Conference on Artificial Intelligence. 2023, 37(2): 1477-1485.}%
+  \ReferenceItem{金祖亮,隗寒冰,Zheng Liu,等.基于局部窗口交叉注意力的轻量型语义分割[J].汽车工程,2023,45(9):1617-1625.DOI:10.19562/j.chinasae.qcgc.2023.09.010.}%
+  \ReferenceItem{LIU Z, TANG H, AMINI A, et al. BEVFusion: Multi-task multi-sensor fusion with unified bird's-eye view representation[C]//2023 IEEE International Conference on Robotics and Automation (ICRA). IEEE, 2023: 2774-2781.}%
+  \ReferenceItem{马中原,彭育辉,黄炜.改进YOLOv5网络模型的车位检测方法[J].福州大学学报(自然科学版),2023,51(3):379-386.}%
+  \ReferenceItem{陈晓明,李柏,范丽丽,等.自动泊车运动规划方法综述[J].控制与信息技术,2024(1):1-13.DOI:10.13889/j.issn.2096-5427.2024.01.200.}%
+  \ReferenceItem{PENG L, CHEN Z, FU Z, et al. BEVSegFormer: Bird's eye view semantic segmentation from arbitrary camera rigs[C]//Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV). 2023.}%
+  \ReferenceItem{李琳辉,袁世伟,连静,等.基于协作注意力和图神经网络的轻量化车位检测算法[J].汽车技术,2023(11):41-48.DOI:10.19620/j.cnki.1000-3703.20221220.}%
+  \ReferenceItem{LI Y, HUANG B, CHEN Z, et al. Fast-BEV: A fast and strong bird's-eye view perception baseline[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2024, 46(12): 8665-8679.}%
+  \ReferenceItem{秦东晨,张文灿,王婷婷,等.受限泊车通道下自动驾驶平行泊车的路径规划方法[J].郑州大学学报(工学版),2024,45(5):1-7.DOI:10.13705/j.issn.1671-6833.2024.05.006.}%
+  \ReferenceItem{XIE E, WANG W, YU Z, et al. SegFormer: Simple and efficient design for semantic segmentation with transformers[C]//Advances in Neural Information Processing Systems 34 (NeurIPS 2021). 2021: 12077-12090.}%
+  \ReferenceItem{贾生超,彭加耕,黄伟,等.牵引挂车垂直泊车路径规划与运动控制[J].信息与控制,2023,52(2):190-201+210.DOI:10.13976/j.cnki.xk.2023.2088.}%
+  \ReferenceItem{WU Z, SUN W, WANG M, et al. PSDet: Efficient and universal parking slot detection[C]//2020 IEEE Intelligent Vehicles Symposium (IV). IEEE, 2020: 290-297.}%
+  \ReferenceItem{兰建平,董冯雷,杨亚会,等.改进STDC-Seg的实时图像语义分割网络算法[J].传感器与微系统,2023,42(11):110-113+118.DOI:10.13873/J.1000-9787(2023)11-0110-04.}%
+  \ReferenceItem{陈妍妍,田大新,林椿眄,等.端到端自动驾驶系统研究综述[J].中国图象图形学报,2024,29(11):3216-3237.}%
+  \ReferenceItem{SUHR J K, JUNG H G. End-to-end trainable one-stage parking slot detection integrating global and local information[J]. IEEE Transactions on Intelligent Transportation Systems, 2022, 23(5): 4570-4582.}%
+  \ReferenceItem{KIM D J, JEONG Y W, CHUNG C C. Lateral vehicle trajectory planning using a model predictive control scheme for an automated perpendicular parking system[J]. IEEE Transactions on Industrial Electronics, 2023, 70(2): 1820-1829.}%
+}
+
+% 第2项：研究手段（示例内容，可按本课题替换）
+\def\ResearchTool{%
+  \ResearchSubsection{课题的研究内容}
+  本课题围绕强化学习在复杂序贯决策中的应用开展研究，拟完成以下内容：（1）研究状态表示与价值函数逼近方法，提高智能体对复杂环境特征的建模能力；（2）研究策略优化与探索机制，改善样本效率和训练稳定性；（3）研究稀疏奖励与多目标奖励条件下的学习策略，提高算法的适应性和鲁棒性。
+
+  在此基础上，选取典型离散决策任务与连续控制任务作为实验对象，构建训练与评估环境，对算法进行对比实验，分析不同参数设置和结构设计对收敛速度、累计回报和稳定性的影响，并据此改进算法。
+
+  \ResearchSubsection{系统设计方案}
+  系统拟采用模块化设计，主要由环境交互模块、经验存储模块、策略与价值网络模块、训练控制模块以及性能评估模块组成。智能体通过环境交互采集状态、动作、奖励和下一状态信息，经验存储模块负责数据回放与采样，策略网络和价值网络根据采样数据更新参数，训练控制模块协调探索与利用并监控训练过程。
+
+  技术路线方面，拟采用主流深度学习框架实现算法，并基于典型强化学习环境和自建仿真任务开展实验。评价指标包括训练收敛速度、样本效率、累计回报、策略稳定性以及在不同初始条件和扰动下的性能表现。
+
+  \ResearchSubsection{课题预期成果}
+  预期完成强化学习算法原型与实验验证系统，实现策略优化、经验回放和训练评估等功能；形成不同算法和参数的对比实验结果，并完成结果分析；撰写毕业设计（论文）一篇。
+}
+
+% 第3.1项：指导教师对文献综述的评语
+\def\LiteratureSummaryReview{%
+  该生能够围绕强化学习在复杂序贯决策中的应用查阅并整理相关文献，对值函数估计、策略梯度、深度强化学习和样本效率等方面的研究现状进行了较为系统的归纳，文献综述结构完整、内容较为充实。建议进一步比较不同算法的适用条件，并加强文献综述与本课题研究内容的联系。%
+}
+
+% 第3.2项：指导教师对结果的预测
+\def\ResearchResultPrediction{%
+  课题拟研究状态表示、策略优化和样本效率提升等内容，选题具有较好的理论意义和应用价值，研究内容较为完整，工作量适中，技术路线基本可行。预期能够完成算法设计与实验验证，并取得较好的实验结果。%
+}
+
+% 所在专业审查意见
+\def\MajorReviewOpinion{%
+  该生的开题报告符合专业培养要求，同意开题。%
+}
+
+% 签名图片：默认使用图片，第二张可选；需要两张时取消对应 B 行注释
+\def\TeacherSignatureA{figures/name0.png} % 指导教师签名图片（第一张）
+\def\TeacherSignatureB{figures/name1.png} % 指导教师签名图片（第二张；需要时取消注释）
+\def\MajorSignatureA{figures/name0.png} % 专业负责人签名图片（第一张）
+% \def\MajorSignatureB{figures/name1.png} % 专业负责人签名图片（第二张；需要时取消注释）
+
+% 签字时间：A指导教师（开题答辩前2天）、B专业负责人（开题答辩当天）
+\def\YearA{2026}\def\MonthA{03}\def\DayA{13}
+\def\YearB{2026}\def\MonthB{03}\def\DayB{15}
+
+\begin{document}
+\OpenRep
+\end{document} 

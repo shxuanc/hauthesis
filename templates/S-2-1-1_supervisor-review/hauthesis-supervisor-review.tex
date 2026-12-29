@@ -1,0 +1,42 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业设计（论文）指导老师评语
+
+\documentclass[12pt]{hauthesis-supervisor-review}
+
+\def\YourName{某某某}          % 学生姓名
+\def\YourNumber{112300000000}  % 学号
+\def\YourClass{金融1221}       % 班级
+
+%==============================================%
+%                   基本信息                   %
+%==============================================%
+\def\PaperTitleLa{第一行}          % 题目第1行
+\def\PaperTitleLb{第二行}          % 题目第2行
+
+\def\YearA{2027}                 % 指导时间(年)
+\def\MonthA{6}                  % 指导时间(月)
+\def\DayA{1}                    % 指导时间(日)
+\def\FinalScore{良好（81）} % 综合成绩
+%==============================================%
+
+% 指导评语（日期一般早于答辩7天）
+\def\SupervisorComment{% 仅修改 < > 部分
+  <某某某同学……，已经完成了……，实现了……，
+   论文具有一定的创新性；不足之处在于……。
+   论文结构……，书写……，条理……。
+   建议成绩为良好（81分），可以提交答辩。
+   \par\hspace{2em}注意1：仅修改 < > 部分的内容！
+   \par\hspace{2em}注意2：适当调整评语的字数（不要太少也不要太多），
+   使内容不要超页！
+  >
+}
+
+% 指导老师签名图片（第一张）
+\def\SupervisorSignatureA{figures/name0.png}
+% 指导老师签名图片（第二张；只放一张时留空或删除本行）
+\def\SupervisorSignatureB{figures/name1.png}
+
+\begin{document}
+\CommentA
+\end{document} 

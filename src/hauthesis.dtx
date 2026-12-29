@@ -1,0 +1,6351 @@
+% \iffalse meta-comment
+%
+% Copyright (C) 2027 by ShixuanCheng
+%
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License, either version 1.3c
+% of this license or (at your option) any later version.
+%
+% \fi
+%
+% \iffalse
+%<*driver>
+\ProvidesFile{hauthesis.dtx}[2026/12/28 2.0.1 Huai'an University Thesis Template]
+\documentclass{ltxdoc}
+\usepackage{dtx-style}
+
+\EnableCrossrefs
+\CodelineIndex
+
+\begin{document}
+	\DocInput{\jobname.dtx}
+\end{document}
+%</driver>
+% \fi
+% 
+% \def\indexname{索引}
+% \IndexPrologue{\section{\indexname}}
+%
+% \title{\bfseries\color{haucolor}\hauthesis：淮安大学学位论文模板}
+% \author{刘绪庆 \quad 程世轩\\[5pt] \githubuser{lxq2018} \quad \href{mailto:liuxuqing688@163.com}{liuxuqing688@163.com}\\[5pt] \githubuser{shxuanc} \quad \href{mailto:3058778192@qq.com}{3058778192@qq.com}}
+% \date{2.0.1（2027.1.1）}
+% \maketitle
+% 
+% \vspace{2\baselineskip}
+% \begin{center}
+%   {\Large\bfseries 摘\quad 要}
+% \end{center}
+% \vspace{\baselineskip}
+% 
+% \hauthesis{} 是一套面向淮安大学本科毕业设计（论文）全流程材料的 \LaTeX{} 模板套件。
+% 它依据学校提供的 Word 模板，逐项测量并复现了学位论文的页面设置、字号字体、行距、
+% 标题层级、页眉页脚、图表与公式编号、参考文献著录等格式，以及胶装封面、选题审题表、
+% 任务书、开题报告、开题答辩记录、外文资料翻译、中期检查表、各类评语与评分表、
+% 毕业答辩记录表等工作材料的版式和填写字段。
+% \par
+% 本文档是该模板套件的使用说明与实现记录。
+% 前半部分介绍安装、解包与各模板的编译方法，后半部分逐节说明
+% 学位论文文档类与各项工作材料模板的实现细节，并给出与学校规范中数值的对照，
+% 便于使用者核验与自行调整。
+% 
+% \vspace{2\baselineskip}
+% \begin{center}
+%   {\Large\bfseries 免责声明}
+% \end{center}
+% \vspace{\baselineskip}
+% 
+% \begin{enumerate}
+%   \item 本模板的发布遵守 \href{https://www.latex-project.org/lppl/lppl-1-3c.txt}{\LaTeX{} Project Public License (1.3.c)}
+%         以及其后的最新版本，使用前请认真阅读协议内容。
+% 
+%   \item 本模板为作者根据淮安大学教务处颁发的毕业设计（论文）撰写规范
+%         与学校提供的 Word 模板编写而成，
+%         旨在供淮安大学毕业生撰写毕业设计（论文）使用。
+% 
+%   \item 淮安大学教务处只提供毕业设计（论文）写作规范与 Word 模板，
+%         不提供官方 \LaTeX{} 模板，也不会授权第三方模板为官方模板，
+%         所以此模板仅为写作规范的参考实现，不保证格式审查老师不提意见。
+%         任何由于使用本模板而引起的论文格式审查问题均与本模板作者无关。
+% 
+%   \item 任何个人或组织以本模板为基础进行修改、扩展而生成的新专用模板，
+%         请严格遵守 \href{https://www.latex-project.org/lppl/lppl-1-3c.txt}{\LaTeX{} Project Public License (1.3.c)}
+%         协议以及其后的最新版本。
+%         由于违犯协议而引起的任何纠纷争端均与本模板作者无关。
+% \end{enumerate}
+% 
+% \clearpage
+% \pagestyle{fancy}
+% \begin{multicols}{2}[]
+%   \tableofcontents
+% \end{multicols}
+% \clearpage
+%
+% \section{模板介绍}
+% \hauthesis{}（\textbf{H}uai'\textbf{a}n \textbf{U}niversity \LaTeX{}
+% \textbf{Thesis} Template）是一套面向淮安大学本科毕业设计（论文）
+% 全流程材料的 \LaTeX{} 模板套件。
+% 
+% 本模板套件依据淮安大学教务处发布的本科毕业设计（论文）撰写规范及其配套
+% Word 模板编写，逐项测量并复现了学位论文的页面设置、字号字体、行距、
+% 标题层级、页眉页脚、图表与公式编号、参考文献著录等格式，也覆盖胶装封面、
+% 前期工作材料封面、选题审题表、任务书、开题报告、开题答辩记录、
+% 外文资料翻译、中期检查表、指导老师评语、评阅评语和答辩小组评语、
+% 各类评分表以及毕业答辩记录表等工作材料的版式与填写字段。
+% 规范若有修订，请以教务处发布的内容为准，并据此调整模板中的对应参数。
+% 
+% 学位论文模板覆盖封面、中英文摘要、目录、正文各章、图表与公式、参考文献、
+% 注释、总结与展望、致谢以及附录；章节标题、页码编排、页眉页脚、图表编号
+% 与交叉引用均由文档类自动处理，作者只需专注于内容本身，不必关心版式细节。
+% 各项毕业设计（论文）工作材料也分别提供独立的文档类模板，可单独使用或按需组合。
+% 
+% 全部模板类文件统一收录在 \file{hauthesis.dtx} 中，由 \file{hauthesis.ins}
+% 解包生成。编译使用 \XeLaTeX{}，主论文的参考文献由 biber 处理；
+% 当前在 \TeX{} Live 2026 下开发与验证。
+% 根目录提供 \file{Makefile}、Windows 版 \file{make.bat} 和 \file{latexmkrc}，
+% 可统一完成类文件解包、说明书编译和各模板的批量或单独构建；
+% 每个模板也可以独立编译，按需修改字段内容即可。
+% 
+% \section{贡献者}
+% \label{sec:contributors}
+%
+% \hauthesis{} 的开发过程中，主要的维护者包括：
+%
+% \vspace{0.5em}
+% 
+% \begin{itemize}
+%   \item 刘绪庆，程世轩（\githubuser{shxuanc}）：最早的开发者，2026 年创建 \hauthesis{} 并长期进行维护工作。
+%   \item 后续维护者
+% \end{itemize}
+% 
+% \vspace{0.5em}
+% 
+% \entry{招募维护者}
+% 此外，本模板长期欢迎新的维护者加入。模板涉及版式参数、宏包兼容以及各版本
+% \TeX{} Live 的差异，维护工作繁杂，仅靠个人难以覆盖所有使用场景与反馈。
+% 
+% 有意参与者最好具备以下基础：一是能够读懂 \LaTeX{} 宏包与文档类的源码，
+% 看得懂 \file{.dtx} 与 \file{.cls} 文件的组织方式；二是了解 \pkg{ctex} 宏集的
+% 标题、字号与页面机制，因为本模板由 \pkg{ctexbook} 派生而来；三是会使用
+% Git 进行版本管理并提交修改；四是愿意耐心核对版式细节，并记录每处改动的
+% 依据。其中前两项可以在参与过程中逐步熟悉，并不构成入门门槛。
+% 
+% 联系方式：GitHub \githubuser{shxuanc}，邮箱 \href{mailto:3058778192@qq.com}{3058778192@qq.com}。
+%
+% \section{安装}
+% \label{sec:installation}
+%
+% \StopEventually{\PrintIndex}
+% 
+% \subsection{环境要求}
+% \label{sec:requirements}
+% 
+% 建议使用 \TeX{} Live 发行版，2023 年或更高版本。其他发行版一般也可以使用，
+% 但未经充分测试。编译引擎使用 \XeLaTeX{}，参考文献默认使用 biber 处理，
+% 两者在 \TeX{} Live 中随发行版一同安装，无需另外配置。
+% 
+% 模板通过 \pkg{ctex} 宏集排版中文，在 Windows、macOS 与 Linux 上均可使用，但是还是建议使用 Windows 系统进行写作。
+% 
+% \subsection{获取模板}
+% \label{sec:get-template}
+%
+% \entry{获取模板}
+% 从项目仓库下载源码包并解压，得到 \hauthesis{} 仓库。仓库按职责分为三部分：
+% \file{src/} 存放全部类文件的源码与说明书，\file{templates/} 下每个子目录是一个
+% 可独立编译的模板，根目录则放置构建总控与公共配置。顶层目录与主要文件见下表：
+%
+% {\small
+% \begin{longtable}{ll}
+%   \toprule
+%   文件或目录 & 用途 \\
+%   \midrule
+%   \endfirsthead
+%   \multicolumn{2}{r}{\footnotesize 续表} \\
+%   \toprule
+%   文件或目录 & 用途 \\
+%   \midrule
+%   \endhead
+%   \midrule
+%   \multicolumn{2}{r}{\footnotesize 续下页} \\
+%   \endfoot
+%   \bottomrule
+%   \endlastfoot
+%   \file{.vscode/} & VS Code 配置文件，已预置 \pkg{LaTeX Workshop} 编译配方。 \\
+%   \file{Makefile} & 跨平台构建总控，需安装 GNU Make。 \\
+%   \file{make.bat} & 根构建总控的 Windows 批处理版，无需 GNU Make。 \\
+%   \file{latexmkrc} & \pkg{latexmk} 的公共配置，统一使用 \XeLaTeX{} 引擎。 \\
+%   \file{README.md} & 项目说明与编译方法。 \\
+%   \file{LICENSE} & LPPL 1.3c 许可协议。 \\
+%   \file{CHANGELOG.md} & 项目修改日志。 \\
+%   \file{docs/} & 随仓库分发的说明书副本。 \\
+%   \file{src/} & 类文件源码与说明书，全部模板共用这一份源码。 \\
+%   \file{templates/} & 各阶段材料的模板目录，共 15 个，见下表。 \\
+%   \file{src/hauthesis.dtx} & 全部类文件与说明书的源码，是仓库中唯一的源文件。 \\
+%   \file{src/hauthesis.ins} & 解包脚本，生成 15 个 \file{.cls} 与 \file{dtx-style.sty}。 \\
+%   \file{src/build.bat} & 在 \file{src/} 中解包并编译说明书 \file{hauthesis.pdf}。 \\
+%   \file{src/hauthesis.pdf} & 说明书，由 \file{hauthesis.dtx} 编译产出。 \\
+%   \file{src/hauthesis.cls} 等 & 解包生成的 15 个类文件，是各模板目录类文件的来源。 \\
+% \end{longtable}
+% }
+%
+% \file{templates/} 下的 15 个模板目录及其对应的材料如下：
+%
+% {\small
+% \begin{longtable}{ll}
+%   \toprule
+%   模板目录 & 对应材料 \\
+%   \midrule
+%   \endfirsthead
+%   \multicolumn{2}{r}{\footnotesize 续表} \\
+%   \toprule
+%   模板目录 & 对应材料 \\
+%   \midrule
+%   \endhead
+%   \midrule
+%   \multicolumn{2}{r}{\footnotesize 续下页} \\
+%   \endfoot
+%   \bottomrule
+%   \endlastfoot
+%   \file{S-0\_binding-cover/} & 胶装封面（43.99\,cm $\times$ 29.7\,cm 横向，含书脊） \\
+%   \file{S-1\_prework/} & 前期工作材料封面（含材料目录） \\
+%   \file{S-1-1\_topic-review/} & 选题、审题表 \\
+%   \file{S-1-2\_taskbook/} & 任务书 \\
+%   \file{S-1-3\_proposal/} & 开题报告 \\
+%   \file{S-1-4\_proposal-defense/} & 开题答辩记录表 \\
+%   \file{S-1-5\_translation/} & 外文资料翻译 \\
+%   \file{S-1-6\_midterm-check/} & 中期检查表 \\
+%   \file{S-2\_thesis/} & 毕业论文主模板（封面、摘要、目录、正文、附录等） \\
+%   \file{S-2-1-1\_supervisor-review/} & 指导老师评语 \\
+%   \file{S-2-1-2\_review-defense-comments/} & 评阅评语、答辩小组评语 \\
+%   \file{S-2-2-1\_supervisor-score/} & 指导教师评分表 \\
+%   \file{S-2-2-2\_review-defense-score/} & 评阅和答辩评分表（自动算分版） \\
+%   \file{S-2-2-3\_defense-score/} & 毕业答辩评分表 \\
+%   \file{S-2-3\_defense-record/} & 毕业答辩记录表 \\
+% \end{longtable}
+% }
+%
+% 各模板目录的结构相同：顶层为入口 \file{.tex}、对应的类文件 \file{.cls}、
+% 编译脚本 \file{build.bat}、签名图片目录 \file{figures/}以及已编译的 PDF。主论文模板 \file{S-2\_thesis/} 另含
+% \file{main.tex}（组织全文结构）、\file{contents/}（按章拆分的内容文件）、
+% \file{reference/}（参考文献数据 \file{.bib}）与 \file{code/}（示例代码），
+% 并提供独立的 \file{Makefile} 与 \file{make.bat}。
+% 
+% \subsection{生成文档类}
+% \label{sec:generate-cls}
+% 
+% \file{./src/hauthesis.dtx} 是文档化源码，不能直接供 \cs{documentclass } 调用，
+% 需先用 \texttt{DocStrip} 拆包，生成 \file{hauthesis.cls}：
+% 
+% \begin{shell}
+%   latex hauthesis.ins
+% \end{shell}
+% 
+% \subsection{编译模板}
+% \label{sec:generate-thesis}
+%
+% \hauthesis{} 的每个模板都是独立文档，可分别编译。学位论文的入口为
+% \file{S-2\_thesis/main.tex}，各项毕业设计（论文）工作材料的入口为各自模板
+% 目录下的 \file{hauthesis-*.tex}，两者使用相同的编译方式，区别仅在于主论文
+% 还需要 \pkg{biber} 处理参考文献。项目在根目录提供 \file{latexmkrc}、
+% \file{Makefile}、\file{make.bat} 与 \file{.vscode/settings.json} 等公共配置，
+% 可按使用习惯任选一种方式编译。
+%
+% \subsubsection{latexmk}
+% \label{sec:latexmk}
+%
+% \entry{latexmk}
+% 根目录的 \file{latexmkrc} 是 \pkg{latexmk} 的公共配置：\texttt{\$pdf\_mode = 5}
+% 指定以 \XeLaTeX{} 生成 PDF，\texttt{\$xelatex} 设置 \XeLaTeX{} 的命令行参数，
+% \texttt{\$clean\_ext} 补充清理时认定的扩展名，\texttt{\$makeindex} 指定说明书
+% 索引使用的样式文件 \file{gind.ist}。在项目根目录执行时，用 \texttt{-cd} 切换到
+% 入口文件所在目录编译，用 \texttt{-r} 显式读取根目录的 \file{latexmkrc}：
+%
+% \begin{shell}
+%   latexmk -cd -r latexmkrc templates/S-2_thesis/main.tex
+%   latexmk -cd -r latexmkrc templates/S-0_binding-cover/hauthesis-binding-cover.tex
+% \end{shell}
+% 
+% \pkg{latexmk} 会自动判断需要编译几次，主论文的 \pkg{biber} 流程也会一并完成。
+% 常用参数如下：
+% 
+% \begin{description}
+%   \item[\texttt{-cd}] 切换到源文件所在目录执行编译。
+%   \item[\texttt{-r}] 显式加载根目录的 \file{latexmkrc}。
+%   \item[\texttt{-pvc}] 持续监听源文件，改动后自动重新编译。
+%   \item[\texttt{-c}] 删除编译产生的辅助文件，保留 \file{.pdf}。
+%   \item[\texttt{-C}] 连同 \file{.pdf} 一并删除，即彻底清理。
+% \end{description}
+%
+% \subsubsection{GNU make}
+% \label{sec:make}
+%
+% \entry{GNU make}
+% 若在 Windows 下安装了 GNU Make，则可与 Linux、macOS 一样，在项目根目录直接
+% 使用 \file{Makefile}。它自动发现 \file{templates/} 下的全部模板目录，并以目录名
+% 作为目标名；构建时统一调用 \pkg{latexmk} 和根目录的 \file{latexmkrc}，无需为
+% 单个模板写死路径：
+%
+% \begin{shell}
+%   make help                  # 显示目标与自动发现的模板列表
+%   make cls                   # 解包 src/hauthesis.ins
+%   make doc                   # 解包并编译说明书，得到 src/hauthesis.pdf
+%   make templates             # 编译全部模板
+%   make S-2_thesis            # 编译指定模板
+%   make all                   # 说明书与全部模板
+%   make clean                 # 递归清理辅助文件
+% \end{shell}
+% 参数如下：
+% \begin{description}
+%   \item[\texttt{help}] 显示各目标与模板列表。
+%   \item[\texttt{cls}] 只解包，生成 \file{.cls} 与 \file{dtx-style.sty}。
+%   \item[\texttt{doc}] 解包并编译说明书，使用 \XeLaTeX{} 三遍加 \pkg{makeindex}。
+%   \item[\texttt{templates}] 编译 \file{templates/} 下的全部模板。
+%   \item[\texttt{S-2\_thesis} 等] 只编译指定模板，目标名为模板目录名。
+%   \item[\texttt{all}] 依次完成 \texttt{doc} 与 \texttt{templates}。
+%   \item[\texttt{clean}] 递归删除辅助文件，保留 \file{.pdf}。
+% \end{description}
+% 可以用 \texttt{LATEXMK}、\texttt{LATEXMKRC} 覆盖默认命令与配置文件路径。
+%
+% \subsubsection{make.bat}
+% \label{sec:make-bat}
+%
+% \entry{make.bat}
+% \hauthesis{} 为 Windows 用户提供了根目录的 \file{make.bat}，功能与
+% \file{Makefile} 对应，但无需 GNU Make。在 \env{powershell} 中写作
+% \texttt{.\textbackslash make.bat}，在 \texttt{cmd} 中直接写作 \texttt{make.bat}，
+% 也可以直接双击。
+%
+% 不带参数时执行完整流程：依次解包类文件、把生成的类文件复制到各模板目录、
+% 编译说明书，再逐个编译全部模板，结束后暂停，便于双击查看结果：
+%
+% \begin{shell}
+%   .\make.bat
+% \end{shell}
+% 
+% 带参数时按目标执行，目标与 \file{Makefile} 一一对应：
+% 
+% \begin{shell}
+%   .\make.bat help            # 显示目标与模板列表
+%   .\make.bat cls             # 解包 src\hauthesis.ins
+%   .\make.bat doc             # 解包并编译说明书 src\hauthesis.pdf
+%   .\make.bat templates       # 编译全部模板
+%   .\make.bat S-2_thesis      # 编译指定模板
+%   .\make.bat all             # 说明书与全部模板
+%   .\make.bat clean           # 清理辅助文件
+% \end{shell}
+% 
+% \file{make.bat} 也支持一次传入多个目标，按顺序执行。与 \file{Makefile} 不同的是：
+% 无参数流程会把解包得到的类文件复制到各模板目录并覆盖同名文件，而且该流程结束后
+% 会暂停；带参数时不暂停。\texttt{clean} 通过 \env{powershell} 递归删除辅助文件，
+% 保留 \file{.pdf}。
+%
+% \subsubsection{\XeLaTeX{}}
+% \label{sec:manual-chain}
+%
+% \entry{\XeLaTeX{}}
+% 不使用任何脚本时，也可直接用 \XeLaTeX{} 编译。先解包类文件（全项目只需执行一次）：
+% 
+% \begin{shell}
+%   cd src
+%   latex hauthesis.ins         # 生成 15 个 .cls 与 dtx-style.sty
+%   cd ..
+% \end{shell}
+% 然后在模板目录下编译其顶层入口文件。各项毕业设计（论文）工作材料一般编译两遍
+% 即可，例如胶装封面：
+% 
+% \begin{shell}
+%   cd templates\S-0_binding-cover
+%   xelatex hauthesis-binding-cover.tex
+%   xelatex hauthesis-binding-cover.tex
+% \end{shell}
+% 主论文还需要 \pkg{biber} 处理参考文献，完整顺序为：
+% 
+% \begin{shell}
+%   cd templates\S-2_thesis
+%   xelatex main.tex
+%   biber main
+%   xelatex main.tex
+%   xelatex main.tex
+% \end{shell}
+% 后续编译不能省略：前一次编译写入交叉引用、目录与参考文献数据，后一次才把它们
+% 排入页面；只编译一次时，引用编号与目录页码可能显示为问号或上一次的结果。
+%
+% \subsubsection{VSCode \texttt{settings.json}}
+% \label{sec:vscode}
+%
+% \entry{\file{settings.json}}
+% 若使用 Visual Studio Code 写作，安装 \pkg{LaTeX Workshop} 扩展之后，
+% 还需要一份配置告诉它用什么命令、按什么顺序编译。项目自带的
+% \file{.vscode/settings.json} 已经写好，打开项目即可使用，不必手动配置。
+% 
+% \noindent\file{latex-workshop.latex.tools} 一节列出六条命令：
+% 
+% \begin{description}
+%   \item[\texttt{latexmk}] 自动判断编译次数，统一完成模板编译。
+%   \item[\texttt{xelatex}] 用 \XeLaTeX{} 编译当前文件。
+%   \item[\texttt{biber}] 处理参考文献数据。
+%   \item[\texttt{hauthesis-ins}] 运行 \file{hauthesis.ins} 解包。
+%   \item[\texttt{hauthesis-dtx}] 编译 \file{hauthesis.dtx} 生成说明书。
+%   \item[\texttt{makeindex}] 生成说明书的命令索引。
+% \end{description}
+% 
+% \noindent\file{latex-workshop.latex.recipes} 一节列出六条编译配方：
+% 
+% \begin{description}
+%   \item[\texttt{latexmk (xelatex)}] 用 \pkg{latexmk} 编译当前模板。
+%   \item[\texttt{xelatex}] 单次 \XeLaTeX{} 编译。
+%   \item[\texttt{xelatex} $\to$ \texttt{biber} $\to$ \texttt{xelatex}$\times$2] 主论文的完整编译流程。
+%   \item[\texttt{ins} $\to$ \texttt{unpack cls+sty}] 只解包类文件与样式文件。
+%   \item[\texttt{ins} $\to$ \texttt{xelatex (dtx, 1 pass)}] 解包后单次编译说明书。
+%   \item[\texttt{ins} $\to$ \texttt{xelatex} $\to$ \texttt{makeindex} $\to$ \texttt{xelatex}$\times$2] 解包后完整编译说明书。
+% \end{description}
+% 
+% 各模板的入口 \file{main.tex}、\file{hauthesis-*.tex} 以及
+% \file{src/hauthesis.dtx} 都会被扩展自动识别为根文件，编译前确认当前根文件即可。
+% 通常首选 \texttt{latexmk (xelatex)}；主论文的参考文献需要 \pkg{biber}，可选择
+% \texttt{xelatex} $\to$ \texttt{biber} $\to$ \texttt{xelatex}$\times$2 配方。
+% 后三条以 \texttt{ins} 开头的配方用于 \file{src/hauthesis.dtx}，分别完成解包、
+% 单次编译说明书与完整编译说明书。配置中默认不在保存时自动编译，需要手动触发构建。
+%
+% \subsection{生成说明文档}
+% \label{sec:generate-doc}
+% 
+% 说明文档随模板一起下发，若需自行编译本说明文档，执行 \texttt{make.bat doc} 即可。脚本会先生成文档类，
+% 再用 \XeLaTeX{} 编译 \file{hauthesis.dtx} 并生成命令索引，得到
+% \file{hauthesis.pdf}。
+% 
+% \section{使用说明}
+% \label{sec:usage}
+% 
+% 本手册假定用户已经能处理一般的 \LaTeX{} 文档，并对 BibTeX 有一定了解。如果
+% 从未接触过 \TeX{} 和 \LaTeX，建议先学习相关的基础知识。
+% 
+% \subsection{学位论文}
+% \label{sec:usage-thesis}
+%
+% \subsubsection{文档类选项}
+% \label{sec:options}
+% 
+% \DescribeEnv{documentclass}
+% 文档类选项写在 \cs{documentclass} 的方括号内，多个选项之间用逗号分隔：
+% \begin{latex}
+%   \documentclass[windows]{hauthesis}
+% \end{latex}
+% 其中 [windows] 为不同操作系统选择，见\ref{sec:os}。
+% 
+% \paragraph{操作系统}
+% \label{sec:os}
+% 
+% \entry{操作系统}
+% 不同操作系统自带的中英文字体并不相同，因此提供以下四个选项：
+% \DescribeMacro{windows}
+% \DescribeMacro{macos}
+% \DescribeMacro{linux}
+% \DescribeMacro{none}
+% \begin{description}
+%   \item[\option{windows}] \textbf{默认值}，使用 Windows 自带的中文字体（SimSun、SimHei、
+%     KaiTi、FangSong 等）。
+%   \item[\option{macos}] 使用 macOS 自带的中文字体（Songti SC、Heiti SC、
+%     Kaiti SC 等）。
+%   \item[\option{linux}] 使用 Fandol 系列字体，随 \TeX{} Live 提供，不必另外安装。
+%   \item[\option{none}] 不做任何字体设置，由使用者自行配置。
+% \end{description}
+% 
+% 在 macOS 或 Linux 上写作时，建议显式写出对应选项，避免因缺少 Windows 字体
+% 而回退到默认字形，导致版面与预期不符。
+% 
+% \paragraph{编号方式}
+% \label{sec:numbering}
+% 
+% \entry{编号方式}
+% \DescribeMacro{plainfig}
+% \DescribeMacro{plaintab}
+% \DescribeMacro{plaineqn}
+% \DescribeMacro{plainalg}
+% 图、表、公式、算法四者的编号默认都带章号，形如「图 2-1」「式 (2-3)」。
+% 若需要改为全文连续编号（「图 1」「式 1」），使用下面四个选项，
+% 它们互相独立，可以任意组合：
+% 
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   选项 & 作用 \\
+%   \midrule
+%   \option{plainfig} & 图不带章号 \\
+%   \option{plaintab} & 表不带章号 \\
+%   \option{plaineqn} & 公式不带章号 \\
+%   \option{plainalg} & 算法不带章号 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+% 
+% 例如只让图连续编号，其余三者保持带章：
+% 
+% \begin{latex}
+%   \documentclass[plainfig]{hauthesis}
+% \end{latex}
+% 
+% 四者全部连续编号：
+% 
+% \begin{latex}
+%   \documentclass[plainfig, plaintab, plaineqn, plainalg]{hauthesis}
+% \end{latex}
+% 
+% \textbf{切换编号方式后需要重新编译两遍}，才能让正文中的交叉引用更新。
+% 正文里的引用请一律用 \cs{ref}，不要手写「图 2-1」这样的编号，
+% 否则切换后文字会对不上。
+% 
+% \paragraph{其他选项}
+% \label{sec:other-options}
+% 
+% \entry{ctex}
+% 未被模板占用的选项会原样传给 \cls{ctexbook} 文档类，因此 \pkg{ctex} 宏集支持的
+% 选项都可以直接使用，例如用 \option{zihao=-4} 指定正文字号、用
+% \option{scheme=chinese} 指定章节标题方案。具体取值参见 \pkg{ctex} 宏集的文档。
+% 
+% \subsubsection{论文结构}
+% \label{sec:structure}
+% \entry{main.tex}
+% 论文主文件 \file{main.tex} 按前置、主体、后置三部分组织，顺序不能调换：
+% 
+% \begin{latex}
+%  % !TeX encoding = UTF-8
+%  % !TeX program  = xelatex
+%  
+%  \documentclass{hauthesis}
+%  
+%  \usepackage[backend=biber, style=gb7714-2015]{biblatex}
+%  \addbibresource{reference/reference.bib}
+%  
+%  % 封面字段（正式写论文时替换成自己的信息）
+%  \def\YourName{张三}
+%  \def\YourNumber{112300000000}
+%  \def\YourCollege{电子信息工程学院}
+%  \def\YourMajor{人工智能}
+%  \def\PaperTitleLa{基于多传感器融合的移动机器人}
+%  \def\PaperTitleLb{路径规划与避障算法研究}
+%  \def\SupervisorNameIn{某某某}
+%  \def\SupervisorTitleIn{教授}
+%  \def\SupervisorNameOut{/}
+%  \def\SupervisorTitleOut{/}
+%  \def\PaperYear{2027}
+%  \def\PaperMonth{5}
+%  \def\PaperTitleENa{Path Planning and Obstacle Avoidance
+%  for Mobile Robots}
+%  \def\PaperTitleENb{Based on Multi-Sensor Fusion}
+%  \def\Keywords{关键词，关键词，关键词，关键词}
+%  \def\KeywordsEN{keyword,\ keyword,\ keyword,\ keyword}
+%  
+%  \begin{document}
+%  
+%  \frontmatter % 前置部分（封面、摘要、目录等）
+%  
+%	 \MakeCover
+%	 
+%	 \include{contents/abstract}
+%	 
+%	 \hautocstart
+%	 \tableofcontents
+%	 \hautocend
+%	 
+%	 \mainmatter % 主体部分（章节内容）
+%	 
+%	 \input{./contents/ch01}
+%	 \input{./contents/ch02}
+%	 \input{./contents/ch03}
+%	 
+%	 \include{contents/conclusion}
+%	 \include{contents/acknowledgements}
+%	 \include{contents/notes}
+%	 
+%	 \printbibliography
+%	 
+%	 \include{contents/appendix}
+%	 
+%	 \end{document}
+% \end{latex}
+% 
+% \subsubsection{封面信息}
+% 
+% \entry{Cover}
+% 封面内容通过一组命令定义，写在 \file{main.tex} 的导言区（\cs{begin{document}} 之前）：
+% \begin{latex}
+%   \def\YourName{张三} % 姓名
+%   \def\YourNumber{112300000000} % 学号
+%   \def\YourCollege{电子信息工程学院}  % 学院
+%   \def\YourMajor{人工智能} % 专业
+%   \def\PaperTitleLa{基于多传感器融合的移动机器人} % 中文题目第一行
+%   \def\PaperTitleLb{路径规划与避障算法研究} % 中文题目第二行
+%   \def\SupervisorNameIn{某某某} % 校内导师姓名
+%   \def\SupervisorTitleIn{教授} % 校内导师职称
+%   \def\SupervisorNameOut{/} % 校外导师姓名（没有填 /）
+%   \def\SupervisorTitleOut{/} % 校外导师职称（没有填 /）
+%   \def\PaperYear{2027} % 年份
+%   \def\PaperMonth{5} % 月份
+%   \def\PaperTitleENa{Path Planning and Obstacle Avoidance
+%   for Mobile Robots} % 英文题目第一行
+%   \def\PaperTitleENb{Based on Multi-Sensor Fusion} % 英文题目第二行
+%   \def\Keywords{关键词，关键词，关键词} % 中文关键词
+%   \def\KeywordsEN{keyword,\ keyword,\ keyword} % 英文关键词
+% \end{latex}
+% \DescribeMacro{\MakeCover}
+% 然后在 \cs{frontmatter} 之后调用：
+% \begin{latex}
+%   \MakeCover
+% \end{latex}
+% 
+% 中文题目过长时用 \texttt{La / Lb} 分成两行，英文题目同理用 \texttt{ENa / ENb}。
+% 建议根据语义断行，默认居中，如需更换对齐方式，自行修改类文件。
+% 
+% \subsubsection{中英文摘要}
+% 
+% \DescribeEnv{cnabstract}
+% \DescribeEnv{enabstract}
+% 摘要使用两个环境，分别是中文摘要 \cs{cnabstract} 和英文摘要 \cs{cnabstract}：
+% \begin{latex}
+%   \begin{cnabstract}
+%   摘要是论文内容的简短陈述，应能独立成篇，写明研究目的、方法、结果和结论。
+%   \end{cnabstract}
+% 
+%   \begin{enabstract}
+%   This is the English abstract of the thesis.
+%   \end{enabstract}
+% \end{latex}
+% 
+% \DescribeMacro{\Keywords}
+% \DescribeMacro{\KeywordsEN}
+% 关键词不需要手动写，模板会自动从封面字段的 \cs{Keywords} 和 \cs{KeywordsEN} 中读取并排到摘要末尾。
+% 
+% \subsubsection{目录}
+% \entry{tableofcontents}
+% 目录由两行命令包围：
+% \begin{latex}
+%   \hautocstart
+%   \tableofcontents
+%   \hautocend
+% \end{latex}
+% 
+% \DescribeMacro{\hautocstart}
+% \DescribeMacro{\hautocend}
+% \cs{hautocstart} 负责前置部分的页码与页眉设置，
+% \cs{hautocend} 负责收尾并跳到主体部分，两行都不能省略。
+% 章、节、条三级标题会自动进入目录，致谢、注释、参考文献等无编号部分也会顶格列入。
+% 
+% \subsubsection{章节标题}
+% 
+% \entry{章节标题}
+% \DescribeMacro{\chapter}
+% \DescribeMacro{\section}
+% \DescribeMacro{\subsection}
+% 标题不需要手动编号，模板会自动生成。
+% 
+% \begin{latex}
+%   \chapter{绪论}									% 一级标题，编号为 1
+%   \section{研究背景与意义}				% 二级标题，编号 1.1
+%   \subsection{路径规划研究现状}		% 三级标题，编号 1.1.1
+% \end{latex}
+% 
+% \subsubsection{字体与字号}
+% \label{sec:fonts}
+% 
+% \paragraph{中文字体}
+% 
+% \entry{xeCJK}
+% 模板在 \pkg{xeCJK} 中登记了 5 种中文字体，并各给一个同名命令，
+% 可以随时切换：
+% \begin{center}
+% \begin{tabular}{lll}
+%   \toprule
+%   命令 & 字体 & 主要用途 \\
+%   \midrule
+%   \cs{songti}   & 宋体     & 正文默认字体 \\
+%   \cs{heiti}    & 黑体     & 各级标题 \\
+%   \cs{kaishu}   & 楷体     & 封面 \\
+%   \cs{fangsong} & 仿宋     & \\
+%   \cs{lishu}    & 隶书     & \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+% \entry{font}
+% 用法是把命令写在文字前面，作用范围到当前分组结束：
+% 
+% \begin{latex}
+%   {\heiti 这几个字是黑体}
+% \end{latex}
+% 字体随操作系统而定，由 \option{windows}、\option{macos}、\option{linux}
+% 三个选项控制，详见 \ref{sec:options} 节。
+% 
+% \paragraph{字号}
+% 
+% \entry{fontsize}
+% 中文字号沿用国内习惯，用 \cs{zihao} 指定，负号表示「小」字：
+% \begin{latex}
+%   {\zihao{3} 三号}    {\zihao{-3} 小三}
+%   {\zihao{4} 四号}    {\zihao{-4} 小四}
+%   {\zihao{5} 五号}    {\zihao{-5} 小五}
+% \end{latex}
+% 正文由模板固定为小四号，不必手动设置；各级标题、图表标题与页眉
+% 页脚的字号也由模板控制，具体数值见 \ref{sec:headings} 节。
+% 
+% \paragraph{西文}
+% 
+% \entry{西文}
+% 西文使用与中文搭配的衬线字体，加粗与斜体都可以正常使用：
+% 
+% \begin{latex}
+%   \textbf{加粗} \quad \textit{斜体} \quad \textbf{\textit{加粗斜体}}
+% \end{latex}
+% 
+% 西文字母与数字默认使用 Times New Roman，不会与中文的宋体冲突。
+% 
+% \subsubsection{段落与列表}
+% \label{sec:paragraph}
+% 
+% \paragraph{段落}
+% 
+% \entry{分段}
+% 正常分段即可，段与段之间用一个空行隔开：
+% 
+% \begin{latex}
+%   第一段的文字。
+% 
+%   第二段的文字。
+% \end{latex}
+% 
+% \DescribeMacro{\ par}
+% \cs{par}与空行等价，都是结束当前段落、另起一段：
+% 
+% \begin{latex}
+%   第一段的文字。\par
+%   第二段的文字。
+% \end{latex}
+% 
+% 需要留意的是 \cs{par} 与 \texttt{\textbackslash\textbackslash} 的区别。
+% 空行与 \cs{par} 的作用是结束当前段落、开始新的一段，新段的第一行带两个
+% 汉字的首行缩进。
+% 
+% \texttt{\textbackslash\textbackslash} 则只在当前段落内强制断行，不产生新
+% 段落，因此断行后的那一行没有首行缩进，行距也可能与前一行不同。需要额外
+% 间距时可以写成 \texttt{\textbackslash\textbackslash[6pt]}，在断行处留出
+% 6\,pt。
+% 
+% \DescribeMacro{\noindent}
+% 若某一段需要临时取消首行缩进，在该段开头写 \cs{noindent} 即可：
+% 
+% \begin{latex}
+%   \noindent 这一段顶格开始，不缩进。本段之后的其他段落
+%   仍然保持两个汉字的首行缩进。
+% \end{latex}
+% 
+% \cs{noindent} 只作用于紧跟其后的那一段，且必须写在段落的开头；
+% 写在段落中间不会起作用。常见的用法是放在标题之后的第一段，
+% 或者放在需要顶格的图表说明文字之前。
+% 
+% \paragraph{列表}
+% 
+% \DescribeEnv{enumerate}
+% \DescribeEnv{itemize}
+% 有序列表用 \env{enumerate}，无序列表用 \env{itemize}：
+% 
+% \begin{latex}
+%   \begin{enumerate}
+%     \item 第一项；
+%     \item 第二项。
+%   \end{enumerate}
+% 
+%   \begin{itemize}
+%     \item 要点一；
+%     \item 要点二。
+%   \end{itemize}
+% \end{latex}
+% 
+% \DescribeMacro{\topsep}
+% \DescribeMacro{\partopsep}
+% \DescribeMacro{\itemsep}
+% 标准文档类为列表预设了一组间距：列表与上下文的 \cs{topsep}（8\,pt）、
+% 列表作为新段落开头时附加的 \cs{partopsep}（2\,pt）、条目之间的
+% \cs{itemsep}（4\,pt），以及条目内段落之间的 \cs{parsep}（4\,pt）。
+% 本模板的正文段间距为零，若沿用这些默认值，列表会显得格外松散。
+% 
+% \DescribeMacro{\setlist}
+% 因此在加载 \pkg{enumitem} 之后统一归零：
+% 
+% \begin{latex}
+%   \setlist{
+%     topsep		= 0pt,
+%     partopsep	= 0pt,
+%     parsep		= 0pt,
+%     itemsep		= 0pt,
+%   }
+% \end{latex}
+% 
+% 这样列表与正文的间距完全一致，作者不需要为列表做任何额外调整。
+% 若希望条目之间略微分开，把 \texttt{itemsep} 改成 2\,pt 至 4\,pt 即可。
+% 
+% \entry{嵌套列表}
+% 列表可以嵌套，第二层默认改用其他编号形式，以免与第一层混淆。
+% 
+% \begin{latex}
+% \begin{enumerate}
+%   \item 第一层要点一。
+%   \item 第一层要点二：
+%     \begin{enumerate}[label=(\alph*)]
+%       \item 第二层要点 a。
+%       \item 第二层要点 b。
+%     \end{enumerate}
+%   \item 第一层要点三。
+% \end{enumerate}
+% \end{latex}
+% 
+% \subsubsection{插图}
+% \label{sec:figures}
+% 
+% \DescribeMacro{\includegraphics}
+% \DescribeEnv{figure}
+% 插图使用 \env{figure} 环境，配合 \cs{includegraphics} 插入图片文件：
+% 
+% \begin{latex}
+%   \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.6\linewidth]{example}
+%     \caption{图片标题}
+%     \label{fig:example}
+%   \end{figure}
+% \end{latex}
+% 
+% 图片文件统一放在项目根目录的 \file{./figures/} 下。模板已把该目录加入图片
+% 搜索路径，所以写文件名时\textbf{不必再写 \texttt{figures/} 或
+% \texttt{./figures/}}，直接写文件名即可。
+% 
+% 扩展名方面，模板没有额外配置图片格式的匹配规则：\textbf{PDF 可以省略扩展名，
+% 其他格式必须写全}。例如 \file{duck.pdf} 写成 \texttt{duck} 也能找到，
+% 但 \file{photo.png} 必须写成 \texttt{photo.png}。
+% 
+% \texttt{width=0.6\cs{linewidth}} 表示图片宽度取版心宽度的六成，按比例缩放，
+% 不会失真。
+% 
+% \DescribeMacro{\includegraphics}
+% 图题写在 \env{figure} 内部、\cs{includegraphics} 之后，模板会自动排在图片
+% 下方，用五号宋体居中，并按「图 1-1」「图 2-3」的形式编号，其中前者是章号、
+% 后者是本章内的序号。编号由 \cs{caption} 负责，不需要手工填写。
+% 
+% \DescribeMacro{\label}
+% \cs{label} 给出一个标签供正文交叉引用，写法是 \cs{ref\{fig:example\}}，
+% 编译两遍后即显示为正确的编号。
+% 
+% \paragraph{并排子图}
+% \label{sec:subfigures}
+% 
+% \DescribeEnv{subfigure}
+% 使用 \pkg{subcaption} 宏包提供的 \env{subfigure}
+% 环境实现并排子图：
+% 
+% \begin{latex}
+%   \begin{figure}[htbp]
+%     \centering
+%     \begin{subfigure}[b]{0.45\linewidth}
+%       \centering
+%       \includegraphics[width=\linewidth]{example-image-a}
+%       \caption{左图}
+%       \label{fig:sub-a}
+%     \end{subfigure}
+%     \hfill
+%     \begin{subfigure}[b]{0.45\linewidth}
+%       \centering
+%       \includegraphics[width=\linewidth]{example-image-b}
+%       \caption{右图}
+%       \label{fig:sub-b}
+%     \end{subfigure}
+%     \caption{总图题}
+%     \label{fig:both}
+%   \end{figure}
+% \end{latex}
+% 
+% \DescribeMacro{\hfill}
+% 两幅子图各占版心宽度的 45\%，中间的 \cs{hfill} 把它们推向两侧。子图自动
+% 编号为 (a)、(b)，与总图题各占一级：总图题排在下方居中，子图题排在各幅小图
+% 下方，字号比总图题略小。
+% 
+% 引用时 \cs{ref\{fig:both\}} 得到总图编号，\cs{ref\{fig:sub-a\}} 得到子图
+% 编号，可按需要选择。
+% 
+% \paragraph{用 TikZ 绘图}
+% \label{sec:tikz}
+% 
+% \DescribeEnv{tikzpicture}
+% 示意图、函数曲线这类图形可以直接用 \pkg{tikz} 画，不必在外部做好再插入：
+% 
+% \begin{latex}
+%	 \begin{figure}[htbp]
+%	   \centering
+%	   \begin{tikzpicture}[scale=1.5, font=\fontsize{10.5pt}{12.6pt}\selectfont]
+%	     \draw[-latex] (-1.3,0) -- (1.9,0) node[right] {$x$};
+%	     \draw[-latex] (0,-0.3) -- (0,1.5) node[left] {$y$};
+%	     \draw[very thick, red] (-1.3,0) -- (0,0) -- (1.4,1.4);
+%	   \end{tikzpicture}
+%	   \caption{ReLU 激活函数图像}
+%	   \label{fig:relu}
+%	 \end{figure}
+% \end{latex}
+% 
+% \subsubsection{数学公式}
+% \label{sec:math}
+% 
+% 公式分两类：与文字排在同一行的称为行内公式，独立成行、居中排版的称为
+% 行间公式。下面分别说明可用的写法。
+% 
+% \paragraph{行内公式}
+% \label{sec:inline-math}
+% 
+% \entry{行内公式}
+% 行内公式有两种写法，效果完全相同：
+% 
+% \begin{latex}
+%   设输入为 $x$、权重为 $\theta$。
+%   设输入为 \(x\)、权重为 \(\theta\)。
+% \end{latex}
+% 
+% \texttt{\$...\$} 是 \TeX{} 的写法，\texttt{\textbackslash(...\textbackslash)}
+% 是 \LaTeX{} 的原生写法，两者可以混用。习惯上用美元符号更省事，
+% 但要注意\textbf{美元符号必须成对出现}，少一个会导致整段文字变成公式。
+% 
+% \paragraph{行间公式与编号}
+% 
+% \entry{行间公式}
+% 不需要编号的行间公式用 \cs{\textbackslash[...\textbackslash]}：
+% 
+% \begin{latex}
+%   \[
+%     \sigma(z) = \frac{1}{1 + e^{-z}}
+%   \]
+% \end{latex}
+% 
+% \DescribeEnv{equation}
+% 需要编号时用 \env{equation} 环境，模板会自动编号：
+% 
+% \begin{latex}
+%   \begin{equation}
+%     \sigma(z) = \frac{1}{1 + e^{-z}}, \qquad z = \theta^{\top} x
+%     \label{eq:sigmoid}
+%   \end{equation}
+% \end{latex}
+% 
+% 编号形式为「(1-1)」「(2-5)」，前者是章号、后者是本章内的序号，与图表编号
+% 规则一致，不需要手工填写。加上星号的 \env{equation*} 环境则只排版、不编号。
+% 
+% \texttt{\$\$...\$\$} 也能排出不编号的行间公式，但那是 plain \TeX{} 的写法，
+% 在 \LaTeX{} 里会带来额外的垂直间距、且与 \env{equation*} 的间距不一致，
+% \textbf{不建议使用}，需要不编号的行间公式时请用
+% \texttt{\textbackslash[...\textbackslash]} 或 \env{equation*}。
+% 
+% \paragraph{多行公式}
+% 
+% \DescribeEnv{align}
+% 需要分步推导、要求等号对齐时用 \env{align} 环境，
+% \texttt{\&} 标出对齐位置，\texttt{\textbackslash\textbackslash} 换行：
+% 
+% \begin{latex}
+%   \begin{align}
+%     \theta^{(t+1)}
+%       &= \theta^{(t)} - \eta \, \nabla J(\theta^{(t)}) \\
+%       &= \theta^{(t)} - \frac{\eta}{m} \sum_{i=1}^{m}
+%          \left( h(x^{(i)}) - y^{(i)} \right) x^{(i)}
+%     \label{eq:gd}
+%   \end{align}
+% \end{latex}
+% 
+% 整组公式共用一个编号，编号排在最后一行的右侧。\env{align*} 环境不编号，
+% 若希望每一行分别编号，在换行符前加上 \cs{notag} 的相反操作即可，
+% 具体可查 \pkg{amsmath} 宏包的文档。
+% 
+% \DescribeEnv{gather}
+% 只要求多行居中、不要求对齐时用 \env{gather} 环境，它没有对齐位置：
+% 
+% \begin{latex}
+%   \begin{gather}
+%     a = b + c \\
+%     d = e + f
+%   \end{gather}
+% \end{latex}
+% 
+% \DescribeEnv{multline}
+% 一个很长的公式需要折断、但不需要对齐时用 \env{multline} 环境，
+% 第一行左对齐、最后一行右对齐，中间各行居中：
+% 
+% \begin{latex}
+%   \begin{multline}
+%     f(x) = a_0 + a_1 x + a_2 x^2 + \cdots \\
+%       + a_{n-1} x^{n-1} + a_n x^n
+%   \end{multline}
+% \end{latex}
+% 
+% \DescribeEnv{split}
+% 若希望整组公式只占一个编号、又需要对齐，可以把 \env{split} 环境嵌在
+% \env{equation} 里面，用法与 \env{align} 相同。
+% 
+% \paragraph{分段函数}
+% 
+% \DescribeEnv{cases}
+% 分段函数用 \env{cases} 环境，各分支之间用 \texttt{\&} 隔开：
+% 
+% \begin{latex}
+%   \begin{equation}
+%     \mathrm{ReLU}'(x) =
+%     \begin{cases}
+%       1, & x > 0 \\
+%       0, & x \le 0
+%     \end{cases}
+%     \label{eq:relu}
+%   \end{equation}
+% \end{latex}
+% 
+% \env{cases} 只是 \env{array} 环境的一种预设，需要自行指定列对齐方式时
+% 可以直接用 \env{array}，例如矩阵：
+% 
+% \begin{latex}
+%   \[
+%     A = \begin{pmatrix}
+%       a_{11} & a_{12} \\
+%       a_{21} & a_{22}
+%     \end{pmatrix}
+%   \]
+% \end{latex}
+% 
+% \paragraph{公式中的文本}
+% 
+% \DescribeMacro{\text}
+% 公式环境中不能直接写中文，需要时用 \cs{text} 包起来，否则会报错：
+% 
+% \begin{latex}
+%   \begin{equation}
+%     \text{目标函数} = \sum_{i=1}^{n} w_i x_i
+%   \end{equation}
+% \end{latex}
+% 
+% \subsubsection{算法与伪代码}
+% \label{sec:algorithm-usage}
+% 
+% \DescribeEnv{algorithm}
+% 伪代码用 \env{algorithm} 浮动体承载，与图表一样有独立编号，形式为
+% 「算法 1-1」。具体的步骤写在里面的 \env{algorithmic} 环境中：
+% 
+% \begin{latex}
+%   \begin{algorithm}[htbp]
+%     \caption{梯度下降}
+%     \label{alg:gd}
+%     \begin{algorithmic}[1]
+%       \Require 训练集 $D$，学习率 $\eta$，迭代次数 $T$
+%       \Ensure 参数 $\theta$
+%       \State 随机初始化 $\theta$
+%       \For{$t = 1$ \textbf{to} $T$}
+%         \State 计算梯度 $\nabla J(\theta)$
+%         \State 更新参数 $\theta \gets \theta - \eta \nabla J(\theta)$
+%       \EndFor
+%       \State \Return $\theta$
+%     \end{algorithmic}
+%   \end{algorithm}
+% \end{latex}
+% 
+% \DescribeMacro{\Start}
+% \DescribeMacro{\Require}
+% \DescribeMacro{\Ensure}
+% \DescribeMacro{\For}
+% \DescribeMacro{\EndWhile}
+% \DescribeMacro{\Repeat}
+% \DescribeMacro{\Until}
+% \DescribeMacro{\If}
+% \DescribeMacro{\ElsIf}
+% \DescribeMacro{\Else}
+% \DescribeMacro{\EldIf}
+% \DescribeMacro{\Function}
+% \DescribeMacro{\EndFuction}
+% \DescribeMacro{\Return}
+% \DescribeMacro{\Comment}
+% 算法名称写在 \cs{caption} 中，\env{algorithmic} 的方括号参数 \texttt{[1]} 表示
+% 给每一行加行号，不写就不加。
+% 常用的语句如下：
+% 
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   语句 & 作用 \\
+%   \midrule
+%   \cs{State}                        & 一条普通语句 \\
+%   \cs{Require}、\cs{Ensure}          & 输入与输出 \\
+%   \cs{For} \dots{} \cs{EndFor}       & 计数循环 \\
+%   \cs{While} \dots{} \cs{EndWhile}   & 当型循环 \\
+%   \cs{Repeat} \dots{} \cs{Until}     & 直到型循环 \\
+%   \cs{If} \dots{} \cs{ElsIf} \dots{} \cs{Else} \dots{} \cs{EndIf} & 分支 \\
+%   \cs{Function} \dots{} \cs{EndFunction} & 函数定义 \\
+%   \cs{Return}                        & 返回 \\
+%   \cs{Comment\{...\}}                & 右对齐的注释 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+% 
+% \env{algorithm} 是浮动体，位置由 \LaTeX{} 安排，因此一个算法不会被拆到两页上。
+% 正文中要用 \cs{ref} 指向它，例如「如算法~\cs{ref\{alg:gd\}} 所示」，
+% 不要写成「见下」。
+% 
+% 需要列出真实代码时请用前节的代码环境，不要用算法环境：代码环境提供语法
+% 高亮与等宽字体，算法环境是为伪代码设计的。
+% 
+% \subsubsection{交叉引用}
+% \label{sec:crossref}
+% 
+% \DescribeMacro{\ref}
+% 给需要引用的对象起一个标签，再用 \cs{ref} 引用它。标签写在 \cs{caption}
+% 或 \cs{label} 之后即可：
+% 
+% \begin{latex}
+%   如图~\ref{fig:example} 所示
+%   如表~\ref{tab:example} 所示
+%   由式~\ref{eq:sigmoid} 可见
+%   见第~\ref{sec:math} 节
+% \end{latex}
+% 
+% 波浪号 \texttt{\textasciitilde} 是一个不断行的空格，写在「图」和编号之间
+% 可以避免它们被拆到两行。
+% 
+% 引用需要\textbf{编译两遍}才能显示正确编号：第一遍把标签的位置写入辅助文件，
+% 第二遍才把它排进正文。只编译一遍时，引用处会显示为两个问号。
+% 
+% \subsubsection{总结与展望}
+% \label{sec:conclusion}
+% 
+% \DescribeEnv{conclusion}
+% 总结与展望使用 \env{conclusion} 环境，写在 \file{contents/conclusion.tex} 中：
+% 
+% \begin{latex}
+%   \begin{conclusion}
+% 
+%   本文围绕……完成了以下工作。……
+% 
+%   \end{conclusion}
+% \end{latex}
+% 
+% 环境的标题、页眉、分页与目录条目都由模板处理，正文只写内容即可。
+% 
+% 按模板的要求，这一部分建议覆盖四点：完成了哪些相关工作、得到了什么结果
+% 或结论、相对于任务书要求还存在哪些不足、以及后续的建议与研究设想。
+% 
+% \subsubsection{致谢}
+% \label{sec:acknowledgements}
+% 
+% \DescribeEnv{acknowledgements}
+% 致谢使用 \env{acknowledgements} 环境，写在
+% \file{contents/acknowledgements.tex} 中：
+% 
+% \begin{latex}
+%   \begin{acknowledgements}
+% 
+%   感谢我的指导教师……
+% 
+%   \end{acknowledgements}
+% \end{latex}
+% 
+% 格式与总结与展望完全一致，不需要额外设置。
+% 
+% \subsubsection{注释}
+% \label{sec:notes}
+% 
+% 注释用于补充说明正文中不便展开的内容，集中排在正文之后，与脚注不同。
+% 
+% \DescribeMacro{\notemark}
+% 正文中需要注释的位置用 \cs{notemark} 标出，参数是注释的序号：
+% 
+% \begin{latex}
+%   机器学习模型的训练依赖大量样本\notemark{1}。
+% \end{latex}
+% 
+% \DescribeEnv{notes}
+% 编译后显示为上标 [1]。对应的注释条目按顺序写在
+% \file{contents/notes.tex} 中：
+% 
+% \begin{latex}
+%   \begin{notes}
+% 
+%   \item 这里是第 1 条注释的内容。
+% 
+%   \item 这里是第 2 条注释的内容。
+% 
+%   \end{notes}
+% \end{latex}
+% 
+% \subsubsection{参考文献}
+% \label{sec:bib}
+% 
+% \entry{biber,biblatex}
+% 参考文献使用 \pkg{biblatex} 宏包配合 biber 处理，数据文件是
+% \file{reference/reference.bib}。新增文献时按 BibTeX 格式写入即可：
+% 
+% \begin{latex}
+%   @article{qin2018vins,
+%     author   = {Qin, Tong and Li, Peiliang and Shen, Shaojie},
+%     title    = {VINS-Mono: A robust and versatile ...},
+%     journal  = {IEEE Transactions on Robotics},
+%     volume   = {34},
+%     number   = {4},
+%     pages    = {1004--1020},
+%     year     = {2018},
+%     language = {en}
+%   }
+% \end{latex}
+% 
+% \DescribeMacro{\cite}
+% \textbf{中文文献要加 \texttt{language = \{zh\}}}，否则著录格式会按西文处理。
+% 
+% 正文中引用文献用 \cs{cite}，多个键之间用逗号隔开：
+% 
+% \begin{latex}
+%   单条引用\cite{hart1968formal}
+%   范围引用\cite{zhang2014loam,shan2018lego}
+%   多条引用\cite{tan2013robot,wang2004parallel}
+% \end{latex}
+% 
+% \DescribeMacro{\printbibliography}
+% 模板会自动合并编号：连续编号排成 [2-3]，不连续的排成 [1,7]，
+% 文献表由 \cs{printbibliography} 生成，
+% 排在注释之后、附录之前。表中只列出正文引用过的文献，编号按引用顺序排列。
+% 
+% \subsubsection{附录}
+% \label{sec:appendix}
+% 
+% \DescribeEnv{appendix}
+% 附录写在 \file{contents/appendix.tex} 中：
+% 
+% \begin{latex}
+%   \appendix
+%   \chapter{补充推导}
+%   \section{梯度下降的推导}
+%   \chapter{补充数据}
+%   \section{实验参数}
+% \end{latex}
+% 
+% \cs{appendix} 之后的章自动编号为附录 A、附录 B，其中的公式、图、表编号也
+% 随之改为 A.1、A.2 等形式，与正文区分开。
+% 
+% \subsubsection{代码环境}
+% \label{sec:code-usage}
+% 
+% 论文中列出代码有三种做法，都不需要额外加载宏包。三者的选项都直接透传给
+% \pkg{listings}，因此凡是 \pkg{listings} 支持的键都可以用。
+% 
+% \paragraph{在正文中写代码}
+% 
+% \DescribeEnv{lstlisting}
+% 用 \env{lstlisting} 环境，把代码直接写在正文里：
+% 
+% \begin{latex}
+%   \begin{lstlisting}[language=Python]
+%   for (int i = 0; i < n; i++) {
+%       sum += a[i] * w[i];
+%   }
+%   \end{lstlisting}
+% \end{latex}
+% 
+% \DescribeMacro{language}
+% \DescribeMacro{numbers}
+% 默认字形是西文 Roman、中文宋体，行号排在左侧。方括号里的选项按块生效，
+% 可以覆盖全局默认值，例如不要行号就写：
+% 
+% \begin{latex}
+%   \begin{lstlisting}[language=Python, numbers=none]
+%   ...
+%   \end{lstlisting}
+% \end{latex}
+% 
+% \entry{JavaScript}
+% 语言名取自 \pkg{listings} 内置的定义，常用的有 \texttt{python}、\texttt{c}、
+% \texttt{c++}、\texttt{java}、\texttt{matlab} 与 \texttt{verilog}。
+% 模板另外加了一份 \texttt{JavaScript} 的关键字定义，可以直接使用。
+% 
+% \paragraph{等宽字体}
+% 
+% \entry{codeMono}
+% 需要严格等宽对齐时，加上 \texttt{style=codeMono}。西文用等宽字体、
+% 中文用仿宋，列能对齐：
+% 
+% \begin{latex}
+%   \begin{lstlisting}[language=JavaScript, style=codeMono]
+%   ...
+%   \end{lstlisting}
+% \end{latex}
+% 
+% \paragraph{引入代码文件}
+% 
+% \DescribeMacro{\codeinputhl}
+% 用 \cs{codeinputhl} 引入代码文件，括号里是文件路径，
+% 相对项目根目录；方括号里是选项：
+% 
+% \begin{latex}
+%   \codeinputhl[language=python]{code/test.py}
+% \end{latex}
+% 
+% 选项可以叠加，顺序无所谓：
+% 
+% \begin{latex}
+%   \codeinputhl[language=python, numbers=none]{code/test.py}
+%   \codeinputhl[language=python, style=codeMono]{code/test.py}
+% \end{latex}
+% 
+% \entry{code}
+% 模板里已经放了一份 \file{code/test.py} 作为示例，可以直接换成自己的文件。
+% 
+% \paragraph{配色}
+% 
+% \DescribeMacro{\hautocodestyle}
+% 代码的配色可以切换，用 \cs{hautocodestyle}：
+% 
+% \begin{latex}
+%   \hautocodestyle[vscode]
+% \end{latex}
+% 
+% 不写参数时使用默认的黑色方案。可选的方案有四种：
+% 
+% \begin{center}
+% \begin{tabular}{lll}
+%   \toprule
+%   方案 & 特点 & 适用场合 \\
+%   \midrule
+%   \texttt{black}   & 关键字、注释、字符串全黑 & 默认；黑白打印 \\
+%   \texttt{vscode}  & 亮蓝、草绿、橙粉         & 屏幕阅读 \\
+%   \texttt{classic} & 深蓝、翠绿、橙褐         & 传统配色 \\
+%   \texttt{print}   & 黑、深灰、中灰           & 黑白打印时靠灰阶区分 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+% 
+% 切换命令写在 \cs{begin\{document\}} 之后，\textbf{影响其后的所有代码块}，
+% 包括用 \cs{codeinputhl} 引入的文件。方案名写错时会给出提示。
+% 
+%
+% \subsection{选题审题表}
+% \label{sec:usage-topic-review}
+%
+% 选题审题表模板位于 \file{templates/S-1-1\_topic-review/}，主文件为
+% \file{hauthesis-topic-review.tex}，用 \XeLaTeX{} 编译一次即可得到一页 PDF。
+% 与学位论文不同，本表没有正文，全部内容由导言区的一组宏填写，
+% 正文里只调用一次 \cs{MakeTopicForm}：
+%
+% \begin{latex}
+%   \documentclass[12pt]{hauthesis-topic-review}
+%
+%   \def\TopicCollege{数理学院}        % 学院
+%   \def\FitMajor{金融数学}            % 专业
+%   \def\TopicName{申报课题名称}       % 申报课题名称
+%   % 其余字段见下文各小节
+%
+%   \begin{document}
+%   \MakeTopicForm
+%   \end{document}
+% \end{latex}
+%
+% 文档类基于 \cls{ctexart}，方括号中未被模板占用的选项会原样传给
+% \cls{ctexart}；示例中的 \option{12pt} 控制整张表格的正文字号，可按需修改或省略。
+%
+% \subsubsection{基本信息}
+% \label{sec:topic-review-basic}
+%
+% \entry{选题审题表}
+% 表格前几栏由下列宏填写，均写在 \cs{begin\{document\}} 之前：
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{TopicCollege} & 学院 \\
+%   \cs{FitMajor} & 专业 \\
+%   \cs{TopicName} & 申报课题名称 \\
+%   \cs{SupervisorNameIn} & 校内指导老师姓名 \\
+%   \cs{SupervisorTitleIn} & 校内指导老师专业技术职务 \\
+%   \cs{SupervisorNameOut} & 校外指导老师姓名 \\
+%   \cs{SupervisorTitleOut} & 校外指导老师专业技术职务 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 没有校外指导老师时，姓名与职务两栏均填斜杠 \texttt{/}。
+% 申报课题名称较长时会自动换行，不需要手工断行。
+%
+% \subsubsection{课题分类与勾选}
+% \label{sec:topic-review-check}
+%
+% 课题性质、课题来源、课题类型、完成课题需要的实践过程，以及工作量、
+% 难易程度六项均通过一个字母宏选择，表格据此自动打勾：
+%
+% \begin{center}
+% \begin{tabular}{lll}
+%   \toprule
+%   宏 & 栏目 & 可选值 \\
+%   \midrule
+%   \cs{TopicNature} & 课题性质 & A--F \\
+%   \cs{TopicSource} & 课题来源 & A--E \\
+%   \cs{TopicType} & 课题类型 & A--D \\
+%   \cs{TopicProcess} & 完成课题需要的实践过程 & A--E \\
+%   \cs{WorkLoad} & 课题预计工作量大小 & A（大）、B（适中）、C（小） \\
+%   \cs{Difficulty} & 课题预计难易程度 & A（难）、B（一般）、C（易） \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 这些宏只接受单个大写字母，类文件用 \cs{pdfstrcmp} 与该栏各选项逐一比较，
+% 相等时才在对应选项下打印“√”。例如：
+%
+% \begin{latex}
+%   \def\TopicNature{C}  % 课题性质选 C
+%   \def\TopicSource{D}  % 课题来源选 D
+% \end{latex}
+%
+% 各字母的含义印在表格下方的注中：课题性质有理工农类与经管文法类两套
+% （如理工农类 A 为工程设计、B 为工程研究、C 为理论研究），其余各栏的
+% 选项见注 3 至注 5。留空或写了不存在的字母时，该栏不勾选任何选项，
+% 编译也不会报错。
+%
+% \subsubsection{课题简介与设计要求}
+% \label{sec:topic-review-text}
+%
+% \cs{TopicIntroduction} 填“课题简介”，\cs{TopicRequirement} 填
+% “设计（论文）要求（应具备的条件）”。两者都是多行文本，直接写在花括号内：
+%
+% \begin{latex}
+%   \def\TopicRequirement{%
+%   \noindent 1、查阅相关的技术资料，完成文献综述以及外文资料的翻译工作；
+%   \par\noindent 2、构建数据集与仿真环境，完成算法的训练与验证；
+%   }
+% \end{latex}
+%
+% 这两栏在表格中各占 3.5\,cm 高，内容过长会顶出下框线，填写时请控制篇幅。
+% 需要分段时用 \cs{par}，不要用空行——\cs{def} 的定义体中空行会被当作
+% 段落结束，导致编译报错。标题行里的 \cs{fontsize} 设定了 12pt 字号与
+% 15.6pt 固定行距，可按需调整或删去。
+%
+% \subsubsection{审定意见与签名}
+% \label{sec:topic-review-sign}
+%
+% “所在专业审定意见”由 \cs{MajorReviewOpinion} 填写，日期由
+% \cs{TopicYear}、\cs{TopicMonth}、\cs{TopicDay} 三个宏给出：
+%
+% \begin{latex}
+%   \def\MajorReviewOpinion{该毕业设计（论文）选题要求明确，符合本专业人才培养要求，同意选题。}
+%   \def\TopicYear{2026}
+%   \def\TopicMonth{11}
+%   \def\TopicDay{24}
+% \end{latex}
+%
+% \DescribeMacro{\MajorSignatureA}
+% \DescribeMacro{\MajorSignatureB}
+% 专业负责人签名支持一至两张图片，由 \cs{MajorSignatureA} 与
+% \cs{MajorSignatureB} 指定图片路径，路径相对于本模板目录：
+%
+% \begin{latex}
+%   \def\MajorSignatureA{figures/name0.png} % 第一张签名
+%   \def\MajorSignatureB{figures/name1.png} % 第二张签名；只用一张时留空或删去本行
+% \end{latex}
+%
+% 签名图片高度固定为 \texttt{0.03\textbackslash textwidth}。两个宏都未定义
+% 或都留空时，签名处只保留下划线空白，留给手写签名；只放一张时，让
+% \cs{MajorSignatureB} 留空即可。模板目录中的 \file{figures/name0.png} 与
+% \file{figures/name1.png} 为示例签名，正式使用前请换成自己的图片。
+%
+% \subsubsection{编译}
+% \label{sec:topic-review-build}
+%
+% 进入模板目录后运行自带的 \file{build.bat}，或直接执行一次 \XeLaTeX{}：
+%
+% \begin{shell}
+%   cd templates/S-1-1_topic-review
+%   build.bat
+%   # 或： xelatex hauthesis-topic-review.tex
+% \end{shell}
+%
+% 也可以回到仓库根目录使用统一入口：
+%
+% \begin{shell}
+%   make S-1-1_topic-review        # GNU Make
+%   make.bat S-1-1_topic-review   # Windows 批处理
+% \end{shell}
+%
+% 输出为单页 \file{hauthesis-topic-review.pdf}，普通模板一次 \XeLaTeX{} 即可，
+% 不需要 \texttt{biber}。若编译后版面有变动，清理辅助文件或使用
+% \pkg{latexmk} 重新编译即可。
+%
+% \subsection{任务书}
+% \label{sec:usage-taskbook}
+%
+% 任务书模板位于 \file{templates/S-1-2\_taskbook/}，主文件为
+% \file{hauthesis-taskbook.tex}。全部内容由导言区的宏填写，正文只调用一次
+% \cs{ProjectPlan}：
+%
+% \begin{latex}
+%   \documentclass[12pt]{hauthesis-taskbook}
+%   % ... 各字段
+%   \begin{document}
+%   \ProjectPlan
+%   \end{document}
+% \end{latex}
+%
+% 任务书共 5 页（封面、任务正文、进度计划与审核意见连续排版），需编译两遍以
+% 稳定分页；模板目录下的 \file{build.bat} 已自动执行两遍。
+%
+% \subsubsection{封面信息}
+% \label{sec:taskbook-cover}
+%
+% 封面（第 1 页）的字段如下：
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{YourName}、\cs{YourNumber} & 学生姓名、学号 \\
+%   \cs{YourCollege}、\cs{YourMajor} & 学院、专业 \\
+%   \cs{PaperTitleLa}、\cs{PaperTitleLb} & 设计（论文）题目两行 \\
+%   \cs{FrYear}、\cs{FrMonth}、\cs{FrDay} & 起始日期的年、月、日 \\
+%   \cs{ToYear}、\cs{ToMonth}、\cs{ToDay} & 结束日期的年、月、日 \\
+%   \cs{PaperSite} & 设计（论文）地点 \\
+%   \cs{SupervisorNameIn} & 校内指导老师（文字） \\
+%   \cs{SupervisorNameOut} & 校外指导老师（文字） \\
+%   \cs{SupervisorSignatureInA} 等 & 指导老师签名图片（A、B 两张） \\
+%   \cs{MajorResp} & 封面专业负责人（文字） \\
+%   \cs{MajorRespSignatureA} 等 & 封面专业负责人签名图片 \\
+%   \cs{ProPlanYear}、\cs{ProPlanMonth}、\cs{ProPlanDay} & 发任务书日期 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 指导老师与专业负责人两栏都是「文字 / 图片」二选一：定义了签名图片宏
+% （如 \cs{SupervisorSignatureInA}、\cs{MajorRespSignatureA}）时显示图片，
+% 否则显示文字宏（\cs{SupervisorNameIn}、\cs{MajorResp}）的内容。
+% 示例默认校内指导老师与专业负责人使用图片，校外指导老师使用文字 \texttt{/}。
+%
+% \subsubsection{任务正文}
+% \label{sec:taskbook-body}
+%
+% 正文四个部分依次由 \cs{PlanPurpose}、\cs{PlanContReq}、\cs{OutcomeReq}
+% 与 \cs{MainRef} 填写：
+%
+% \begin{description}
+%   \item[1．应达到的目的] \cs{PlanPurpose}。
+%   \item[2．任务的内容和要求] \cs{PlanContReq}。
+%   \item[3．对成果的要求] \cs{OutcomeReq}。
+%   \item[4．主要参考文献] \cs{MainRef}，在 \cs{newcommand} 定义体里用
+%     \cs{RefItem} 逐条添加，类文件会自动编号为 [1]、[2]……。
+% \end{description}
+%
+% 前三个宏都是多行文本，分段用 \cs{par}，不要用空行。示例的
+% \cs{OutcomeReq} 用 \cs{textcolor} 标出了需按专业修改的文字，正式提交前
+% 请删去这些红色标注。
+%
+% \subsubsection{进度计划与审核意见}
+% \label{sec:taskbook-plan}
+%
+% 进度计划共 11 行。第 $n$ 行的起止日期与内容分别由 \cs{FrYearA}～\cs{FrDayA}、
+% \cs{ToYearA}～\cs{ToDayA}、\cs{ContentA} 给出，字母从 A 排到 K
+% （如第 5 行用 \cs{FrYearE}、\cs{ToYearE}、\cs{ContentE}）：
+%
+% \begin{latex}
+%   \def\FrYearA{2025}\def\FrMonthA{12}\def\FrDayA{20}
+%   \def\ToYearA{2026}\def\ToMonthA{01}\def\ToDayA{14}
+%   \def\ContentA{查阅资料，明确任务，外文资料翻译}
+% \end{latex}
+%
+% 行的数量写死在类文件的 \file{longtblr} 中，增减行数需同时修改类文件。
+% 末尾的审核意见分两栏：
+%
+% \begin{description}
+%   \item[所在专业审查意见] \cs{MajorReviewOpinion}；签名 \cs{MajorSignatureA}、
+%     \cs{MajorSignatureB}；日期 \cs{StageOneYear}、\cs{StageOneMonth}、\cs{StageOneDay}。
+%   \item[学院意见] \cs{CollegeReviewOpinion}；签名 \cs{CollegeSignatureA}、
+%     \cs{CollegeSignatureB}；日期 \cs{StageTwoYear}、\cs{StageTwoMonth}、\cs{StageTwoDay}。
+% \end{description}
+%
+% \subsection{前期工作材料}
+% \label{sec:usage-prework}
+%
+% 前期工作材料封面位于 \file{templates/S-1\_prework/}，主文件
+% \file{hauthesis-prework.tex}，正文只调用 \cs{PreWorkMaterials}，编译一次
+% 即得一页。字段如下：
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{YourName}、\cs{YourNumber} & 学生姓名、学号 \\
+%   \cs{YourCollege}、\cs{YourMajor} & 学院、专业 \\
+%   \cs{PaperTitleLa}、\cs{PaperTitleLb} & 设计（论文）题目两行 \\
+%   \cs{SupervisorNameIn}、\cs{SupervisorTitleIn} & 校内指导老师、专业技术职务 \\
+%   \cs{SupervisorNameOut}、\cs{SupervisorTitleOut} & 校外指导老师、专业技术职务 \\
+%   \cs{SupervisorSignatureInA} 等 & 可选签名图片；默认不启用，显示文字 \\
+%   \cs{PreWorkYear}、\cs{PreWorkMonth} & 封面日期 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 指导老师默认显示姓名文字；需要签名图片时取消 \cs{SupervisorSignatureInA}、
+% \cs{SupervisorSignatureInB}、\cs{SupervisorSignatureOutA}、\cs{SupervisorSignatureOutB}
+% 对应行的注释，只放一张时只启用 A 宏。
+%
+% 下半部分的「材料目录」共 6 行，每行的「数量」与「备注」分别由
+% \cs{QuantityA}～\cs{QuantityF} 与 \cs{RemarkA}～\cs{RemarkF} 填写：
+%
+% \begin{center}
+% \begin{tabular}{cll}
+%   \toprule
+%   序号 & 名称 & 数量 / 备注宏 \\
+%   \midrule
+%   1 & 选题、审题表 & \cs{QuantityA} / \cs{RemarkA} \\
+%   2 & 任务书 & \cs{QuantityB} / \cs{RemarkB} \\
+%   3 & 开题报告〔含文献综述〕 & \cs{QuantityC} / \cs{RemarkC} \\
+%   4 & 开题答辩记录表 & \cs{QuantityD} / \cs{RemarkD} \\
+%   5 & 外文资料翻译〔含原文〕 & \cs{QuantityE} / \cs{RemarkE} \\
+%   6 & 中期检查表 & \cs{QuantityF} / \cs{RemarkF} \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 示例的默认值是数量 1、备注「√」，可按实际材料份数修改；名称列写死在类文件中，
+% 若学校目录有变化需修改 \file{hauthesis-prework.cls}。
+%
+% \subsection{开题报告}
+% \label{sec:usage-proposal}
+%
+% 开题报告模板位于 \file{templates/S-1-3\_proposal/}，主文件为
+% \file{hauthesis-proposal.tex}，正文只调用 \cs{OpenRep}；输出 6 页左右，
+% 需编译两遍（自带的 \file{build.bat} 已执行两遍）。
+%
+% \subsubsection{封面与时间}
+% \label{sec:proposal-cover}
+%
+% 封面字段与选题审题表类似：\cs{YourName}、\cs{YourNumber}、\cs{YourCollege}、
+% \cs{YourMajor}、\cs{PaperTitleLa}、\cs{PaperTitleLb}；校内、校外指导老师用
+% \cs{SupervisorNameIn}/\cs{SupervisorNameOut}（文字）或
+% \cs{SupervisorSignatureInA/B}、\cs{SupervisorSignatureOutA/B}（签名图片）二选一；
+% 开题日期由 \cs{OpenYear}、\cs{OpenMonth}、\cs{OpenDay} 给出。
+%
+% \subsubsection{文献综述与研究手段}
+% \label{sec:proposal-content}
+%
+% 第 1 项「文献综述」由 \cs{LiteratureSummary} 填写，其中：
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   命令 & 作用 \\
+%   \midrule
+%   \cs{LiteratureSubsection} & 综述小标题，自动编为 1.1、1.2…… \\
+%   \cs{LiteratureReferences} & 生成「参考文献」小标题，须放在综述最后 \\
+%   \cs{ReferenceItem} & 一条参考文献，自动编号为 [1]、[2]…… \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 例如：
+%
+% \begin{latex}
+%   \def\LiteratureSummary{%
+%     \LiteratureSubsection{研究背景与意义}
+%     正文……
+%     \LiteratureReferences
+%     \ReferenceItem{作者. 题名[J]. 刊名, 年, 卷(期): 页码.}%
+%   }
+% \end{latex}
+%
+% 类文件会做两项检查：\cs{ReferenceItem} 出现在 \cs{LiteratureReferences}
+% 之前会报错；使用过 \cs{LiteratureReferences} 之后若继续使用
+% \cs{LiteratureSubsection} 也会报错。按学校要求，文献综述约 2000 字，
+% 参考文献不少于 15 篇，其中外文不少于 2 篇。
+%
+% 第 2 项「本课题要研究或解决的问题和拟采用的研究手段」由 \cs{ResearchTool}
+% 填写，小标题用 \cs{ResearchSubsection}，自动编为 2.1、2.2……。
+%
+% \subsubsection{指导教师意见与专业审查}
+% \label{sec:proposal-review}
+%
+% 第 3 页的两段意见分别由 \cs{LiteratureSummaryReview}（对文献综述的评语）
+% 和 \cs{ResearchResultPrediction}（对本课题深度、广度、工作量及结果的预测）
+% 填写；指导教师签名用 \cs{TeacherSignatureA/B}，日期用
+% \cs{YearA}/\cs{MonthA}/\cs{DayA}（一般写开题答辩前 2 天）。
+% 所在专业审查意见由 \cs{MajorReviewOpinion} 填写，签名
+% \cs{MajorSignatureA/B}，日期 \cs{YearB}/\cs{MonthB}/\cs{DayB}（开题答辩当天）。
+%
+% \subsection{开题答辩记录}
+% \label{sec:usage-proposal-defense}
+%
+% 模板位于 \file{templates/S-1-4\_proposal-defense/}，主文件
+% \file{hauthesis-proposal-defense.tex}，正文只调用 \cs{OpenReport}，编译一次。
+% 记录框使用可跨页的 \pkg{tcolorbox}，内容较多时会自动续页。
+%
+% 表头与基本信息字段：
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{SeqNum} & 答辩序号 \\
+%   \cs{YourName}、\cs{YourNumber} & 学生姓名、学号 \\
+%   \cs{YourCollege}、\cs{YourClass} & 学院、班级 \\
+%   \cs{ProjectTitle} & 课题名称（单行） \\
+%   \cs{Members}、\cs{Recorder} & 答辩组成员、记录人 \\
+%   \cs{OpenYear}、\cs{OpenMonth}、\cs{OpenDay} & 开题日期 \\
+%   \cs{Records} & 答辩记录正文 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% \cs{Records} 按「3 至 6 个问题及学生回答」书写。示例已经给出排版格式：
+% 问题用 \cs{noindent} 起行，回答用 \cs{hspace} 缩进，问题之间用
+% \cs{par}\cs{vspace} 拉开间距：
+%
+% \begin{latex}
+%   \def\Records{
+%     \par\noindent
+%     1. 请说明……？
+%     \par\hspace*{1.25em}
+%     答：……
+%   }
+% \end{latex}
+%
+% 示例开头的红色提示语与「问题 1」等占位文字在正式使用时全部删掉。
+%
+% \subsection{外文资料翻译}
+% \label{sec:usage-translation}
+%
+% 模板位于 \file{templates/S-1-5\_translation/}，主文件为
+% \file{hauthesis-translation.tex}，正文只调用 \cs{EnglishTranslation}，编译一次
+% 即可，共 4 页左右（封面、附件 1 译文、附件 2 原文）。
+%
+% \subsubsection{封面与评语}
+% \label{sec:translation-cover}
+%
+% 封面字段：\cs{YourName}、\cs{YourNumber}、\cs{YourCollege}、\cs{YourMajor}；
+% 外文出处两行 \cs{EnglishFromA}、\cs{EnglishFromB}（用外文书写）；
+% 评阅时间 \cs{ReviewYear}/\cs{ReviewMonth}/\cs{ReviewDay}；指导老师评语
+% \cs{ReviewTranslatedPaper}；签名图片 \cs{SupervisorSignatureA/B}。
+%
+% \subsubsection{译文与原文}
+% \label{sec:translation-body}
+%
+% 附件 1「外文资料翻译译文」由 \cs{TranslatedPaper} 填写。按要求译文不少于
+% 3000 汉字，标题用三号黑体居中、正文用小四号宋体 1.5 倍行距；外文中的作者、
+% 单位信息与参考文献无需翻译。示例中已用 \cs{fontsize} 与 \cs{heitiBF} 排好格式：
+%
+% \begin{latex}
+%   \def\TranslatedPaper{%
+%     {\heitiBF\fontsize{16pt}{20pt}\selectfont
+%      \begin{center} 译文标题 \end{center}}
+%     {\songti\linespread{1}\fontsize{12pt}{23.4pt}\selectfont
+%      \par 正文…… \par}
+%   }
+% \end{latex}
+%
+% 附件 2「外文原文（复印件）」由 \cs{OriginalPaper} 填写，可直接写文字，也可
+% 在末尾用 \cs{includepdf} 引入原文 PDF（类文件已加载 \pkg{pdfpages}）。
+% 另外提供两个便捷字段：\cs{OrigEP} 指定原文 PDF 路径，\cs{IfInsertOrigPDF}
+% 设为 1 时类文件会在附件 2 末尾自动插入整份 PDF；默认值为 0，由
+% \cs{OriginalPaper} 自行 \cs{includepdf}。示例中的红色提示文字请删去。
+%
+% \subsection{中期检查表}
+% \label{sec:usage-midterm-check}
+%
+% 模板位于 \file{templates/S-1-6\_midterm-check/}，主文件
+% \file{hauthesis-midterm-check.tex}，正文调用 \cs{MidChkForm}，编译一次得一页。
+%
+% 基本信息：\cs{YourName}、\cs{YourNumber}、\cs{SupervisorNameIn}（指导教师）、
+% \cs{ProjectTitle}（课题名称）。六个勾选栏与一个成绩栏如下：
+%
+% \begin{center}
+% \begin{tabular}{lll}
+%   \toprule
+%   宏 & 栏目 & 可选值 \\
+%   \midrule
+%   \cs{Difficulty} & 难易程度 & A 偏难、B 适中、C 偏易 \\
+%   \cs{WorkLoad} & 工作量 & A 较大、B 合理、C 较小 \\
+%   \cs{TranslationQuality} & 外文翻译质量 & A 优、B 良、C 中、D 差 \\
+%   \cs{WorkStatus} & 学习态度、出勤情况 & A 好、B 一般、C 差 \\
+%   \cs{WorkRate} & 工作进度 & A 快、B 按计划进行、C 慢 \\
+%   \cs{MidRep} & 中期工作汇报及解答问题情况 & A 优、B 良、C 中、D 差 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 这些宏只接受单个大写字母，由类文件用 \cs{pdfstrcmp} 比较后自动打「√」。
+% \cs{MidScore} 是文字（如「良好」），不是字母。其余字段：
+% \cs{ReviewComment}（指导老师意见，多行文本）、\cs{MajorSignatureA/B}
+% （专业负责人签名图）、\cs{MidYear}/\cs{MidMonth}/\cs{MidDay}（检查日期）。
+%
+% 表格中「任务书」「开题报告」两行的「有」是类文件写死的固定打勾，所在专业
+% 意见也预置为「符合毕业设计进度，审核通过！」，如需不同结论要修改
+% \file{hauthesis-midterm-check.cls}。
+%
+% \subsection{指导老师评语}
+% \label{sec:usage-supervisor-review}
+%
+% 模板位于 \file{templates/S-2-1-1\_supervisor-review/}，主文件
+% \file{hauthesis-supervisor-review.tex}，正文调用 \cs{CommentA}，编译一次得一页。
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{YourName}、\cs{YourNumber}、\cs{YourClass} & 姓名、学号、班级 \\
+%   \cs{PaperTitleLa}、\cs{PaperTitleLb} & 题目两行 \\
+%   \cs{FinalScore} & 综合成绩（文字，如「良好（81）」） \\
+%   \cs{SupervisorComment} & 指导老师评语正文 \\
+%   \cs{SupervisorSignatureA}、\cs{SupervisorSignatureB} & 签名图片（一至两张） \\
+%   \cs{YearA}、\cs{MonthA}、\cs{DayA} & 指导时间（一般早于答辩 7 天） \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% \cs{SupervisorComment} 的示例用尖括号标出需要改写的部分，只替换尖括号内的
+% 内容，尖括号与末尾的「注意」说明一并删去。评语框高约 10\,cm，字数过多会
+% 顶出版面，请在编译后目视检查。
+%
+% \subsection{评阅评语、答辩小组评语}
+% \label{sec:usage-review-defense-comments}
+%
+% 模板位于 \file{templates/S-2-1-2\_review-defense-comments/}，主文件
+% \file{hauthesis-review-defense-comments.tex}，正文调用 \cs{CommentBC}，
+% 编译一次得一页。本表不含姓名等学生信息栏，学生信息直接写在评语里。
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{ReviewerComment} & 评阅老师评语正文 \\
+%   \cs{ReviewerSignatureA}、\cs{ReviewerSignatureB} & 评阅老师签名图片 \\
+%   \cs{YearB}、\cs{MonthB}、\cs{DayB} & 评阅时间（一般早于答辩 2 天） \\
+%   \cs{FinalComment} & 答辩委员会（小组）评语正文 \\
+%   \cs{DefenseChairSignatureA}、\cs{DefenseChairSignatureB} & 答辩小组负责人签名图片 \\
+%   \cs{YearC}、\cs{MonthC}、\cs{DayC} & 答辩时间（答辩当天） \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 两段评语同样只替换示例尖括号内的文字并删去「注意」说明；
+% 评阅框约 10\,cm、答辩框约 6\,cm 高，注意控制篇幅。
+%
+% \subsection{指导教师评分表}
+% \label{sec:usage-supervisor-score}
+%
+% 模板位于 \file{templates/S-2-2-1\_supervisor-score/}，主文件
+% \file{hauthesis-supervisor-score.tex}，正文调用 \cs{SupervisorScoreForm}，
+% 编译一次得一页。
+%
+% 基本信息：\cs{YourClass}、\cs{YourName}、\cs{YourNumber}、\cs{YourCollege}、
+% \cs{ProjectTitle}（单行）；校内指导教师 \cs{SupervisorNameIn}、
+% \cs{SupervisorTitleIn}、\cs{SupervisorWhereIn}（工作单位），校外为对应的
+% \cs{SupervisorNameOut}、\cs{SupervisorTitleOut}、\cs{SupervisorWhereOut}；
+% 签名 \cs{SupervisorSignatureA/B}，日期 \cs{YearA}/\cs{MonthA}/\cs{DayA}。
+%
+% 评分表共 4 个评价项目、12 个评分项（满分依次 20、50、20、10，合计 100）。
+% 评分数据由类文件的 \cs{xlsread} 按三级顺序读取（路径由 \cs{TableDir} 与
+% \cs{ScoreFile} 决定，默认 \file{RFs/评分表}）：
+%
+% \begin{enumerate}
+%   \item \file{RFs/评分表.xlsx}：通过系统脚本调用 Excel 导出为 CSV，
+%     需要本机安装 MS Office，且编译命令加 \texttt{--shell-escape}；
+%   \item \file{RFs/评分表.csv}：在 Excel/WPS 中另存为 CSV（UTF-8），不需要 Office；
+%   \item 前两者都读不到时，回退到主文件中手填的 \cs{AAa}～\cs{ADa}
+%     （12 个数值，默认示例合计 88 分）。
+% \end{enumerate}
+%
+% 使用 CSV 时按 12 个评分项的顺序把分值填入第 1 列（每行一个数）。小计
+% \cs{AA}、\cs{AB}、\cs{AC}、\cs{AD} 与合计 \cs{SumA} 由类文件自动计算，
+% 不要手改。读不到数据时编译日志会给出 \texttt{hyit} 警告并自动回退到手填，
+% 不会中断编译。
+%
+% \subsection{评阅老师评分表}
+% \label{sec:usage-review-defense-score}
+%
+% 模板位于 \file{templates/S-2-2-2\_review-defense-score/}，主文件
+% \file{hauthesis-review-defense-score.tex}，正文调用 \cs{ReviewerScoreForm}，
+% 编译一次得一页。
+%
+% 基本信息：\cs{YourClass}、\cs{YourName}、\cs{YourNumber}、\cs{YourCollege}、
+% \cs{ProjectTitle}；评阅老师 \cs{ReviewerName}、\cs{ReviewerTitle}、
+% \cs{ReviewerWhere}（工作单位）；签名 \cs{ReviewerSignatureA/B}；
+% 日期 \cs{YearB}/\cs{MonthB}/\cs{DayB}。
+%
+% 评分读取机制与指导教师评分表相同（\cs{TableDir}、\cs{ScoreFile}、三级回退），
+% 区别在于本表读 \file{RFs/评分表.csv} 的\textbf{第 2 列}前 10 行，共 4 个项目、
+% 10 个评分项（满分 20、50、20、10）。手填兜底字段为 \cs{BAa}～\cs{BDa}；
+% 小计 \cs{BA}、\cs{BB}、\cs{BC}、\cs{BD} 与合计 \cs{SumB} 自动计算。
+% 三张评分表可以共用同一份 \file{RFs/评分表.csv}：第 1、2、3 列分别存放
+% 指导教师、评阅教师、答辩组的分数。
+%
+% \subsection{毕业答辩评分表}
+% \label{sec:usage-defense-score}
+%
+% 模板位于 \file{templates/S-2-2-3\_defense-score/}，主文件
+% \file{hauthesis-defense-score.tex}，正文调用 \cs{FinalScoreForm}，编译一次得一页。
+%
+% 基本信息：\cs{YourClass}、\cs{YourName}、\cs{YourNumber}、\cs{YourCollege}、
+% \cs{ProjectTitle}；答辩组成员 \cs{Members}、记录人 \cs{Recorder}；答辩组组长
+% 签名 \cs{DefenseChairSignatureA/B}；答辩日期 \cs{YearC}/\cs{MonthC}/\cs{DayC}。
+%
+% 答辩组评分读取 \file{RFs/评分表.csv} 的\textbf{第 3 列}前 9 行，共 4 个项目、
+% 9 个评分项（满分 10、30、40、20），手填兜底字段为 \cs{CAa}～\cs{CDb}；
+% 小计 \cs{CA}、\cs{CB}、\cs{CC}、\cs{CD} 与合计 \cs{SumC} 自动计算。
+%
+% 本表还会自动汇总总成绩与等级：总成绩 $=$ 指导教师评分 $\times 0.3$
+% $+$ 评阅教师评分 $\times 0.3$ $+$ 答辩成绩 $\times 0.4$；等级按
+% 90 分及以上优秀、80～89 良好、70～79 中等、60～69 及格、60 分以下不及格
+% 自动判断。读到 CSV 时，指导教师与评阅教师评分分别取第 1、2 列的合计；
+% 读不到时使用主文件中的手填备用值 \cs{ScoreA}、\cs{ScoreB}（默认 88、85）。
+% 总成绩 \cs{FinalScore}、等级 \cs{FinalGrade} 与各等级后的「√」均由类文件
+% 自动生成，不要手改。
+%
+% \subsection{毕业答辩记录表}
+% \label{sec:usage-defense-record}
+%
+% 模板位于 \file{templates/S-2-3\_defense-record/}，主文件
+% \file{hauthesis-defense-record.tex}，正文调用 \cs{FinalReport}，编译一次；
+% 记录框可跨页，内容较多时自动续页。
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{YourClass}、\cs{YourName}、\cs{YourNumber}、\cs{YourCollege} & 班级、姓名、学号、学院 \\
+%   \cs{ProjectTitle} & 课题名称（单行） \\
+%   \cs{Members}、\cs{Recorder}、\cs{SeqNum} & 答辩组成员、记录人、答辩序号 \\
+%   \cs{StateA}、\cs{StateB}、\cs{StateC} & 陈述评价三项的等级字母 \\
+%   \cs{FinalYear}、\cs{FinalMonth}、\cs{FinalDay} & 答辩日期 \\
+%   \cs{Records} & 答辩记录正文 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 陈述评价三项的可选值为 A 优、B 良、C 中、D 一般、E 差，类文件据此自动
+% 在对应等级下打「√」：\cs{StateA} 对应第一条（课题依据、现状及发展趋势），
+% \cs{StateB} 对应第二条（思路、语言、概念、论点），\cs{StateC} 对应第三条
+% （准备工作、报告资料、自述时间）。
+%
+% \cs{Records} 写 3 至 6 个问题及回答，格式与开题答辩记录相同；示例在末尾用
+% \cs{includegraphics} 插入了一张答辩现场图片（\file{figures/答辩现场图片.png}），
+% 可换图、删去或改成多张，宽度可自行调整。
+%
+% \subsection{胶装封面}
+% \label{sec:usage-binding-cover}
+%
+% 胶装封面模板位于 \file{templates/S-0\_binding-cover/}，主文件
+% \file{hauthesis-binding-cover.tex}，正文调用 \cs{MakeBindingCover}，编译一次
+% 得一页。纸张为 43.99\,cm $\times$ 29.7\,cm 横向，版面分三栏：左侧封底留白、
+% 中间书脊、右侧封面，内容与材料目录写死在类文件中。
+%
+% 封面与书脊字段：
+%
+% \begin{center}
+% \begin{tabular}{ll}
+%   \toprule
+%   宏 & 含义 \\
+%   \midrule
+%   \cs{YourName}、\cs{YourNumber} & 学生姓名、学号 \\
+%   \cs{YourCollege}、\cs{YourMajor} & 学院、专业 \\
+%   \cs{YourClassA} & 班级汉字部分（书脊逐字竖排） \\
+%   \cs{YourClassB} & 班级数字或字母部分（书脊旋转 90°） \\
+%   \cs{PaperTitleLa}、\cs{PaperTitleLb} & 设计（论文）题目两行 \\
+%   \cs{SupervisorNameIn} & 校内指导教师（文字） \\
+%   \cs{SupervisorNameOut} & 校外指导教师（文字） \\
+%   \cs{SupervisorSignatureInA} 等 & 校内外指导教师签名图片（各 A、B 两张） \\
+%   \cs{PaperYear}、\cs{PaperMonth} & 完成时间 \\
+%   \bottomrule
+% \end{tabular}
+% \end{center}
+%
+% 书脊上依次排「班级」「姓名」「学号」三组：汉字逐字直立，数字与字母整体旋转
+% 90°，因此班级要拆成 \cs{YourClassA}（汉字）与 \cs{YourClassB}（数字或字母）
+% 两个宏，例如「人工智能 1231」写作 \cs{YourClassA} 为「人工智能」、
+% \cs{YourClassB} 为「1231」。
+%
+% 指导教师栏同样支持文字与图片二选一：定义了签名图片宏时显示图片，否则显示
+% 姓名文字；图片高度固定为 0.75\,cm。示例默认校内用图片
+% \file{figures/name0.png}、校外用文字 \texttt{/}；需要改为文字或启用校外图片
+% 时，按主文件中的注释切换即可。
+%
+% \section{实现细节}
+% 
+% 本节按模板说明文档类的主要实现。学位论文的格式要求最细，下面先完整记录
+% 其页面、字体、标题、图表与参考文献等设置；其余材料模板均以 \cls{ctexart}
+% 为基础，只记录版式、表格与自动处理中较重要的部分，不再逐项展开。
+%
+% \subsection{学位论文}
+% \label{sec:impl-thesis}
+%
+% \subsubsection{基本信息}
+% 
+% \iffalse
+%<*cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis}
+[2026/10/01 1.0 Huai'an University Thesis Template]
+
+\def\hau@fontset{windows}
+
+\DeclareOption{windows}{\def\hau@fontset{windows}}
+\DeclareOption{macos}  {\def\hau@fontset{macos}}
+\DeclareOption{linux}  {\def\hau@fontset{linux}}
+\DeclareOption{none}   {\def\hau@fontset{none}}
+
+\newif\ifhau@num@fig   \hau@num@figtrue
+\newif\ifhau@num@tab   \hau@num@tabtrue
+\newif\ifhau@num@eqn   \hau@num@eqntrue
+\newif\ifhau@num@alg   \hau@num@algtrue
+
+\DeclareOption{plainfig}{\hau@num@figfalse}
+\DeclareOption{plaintab}{\hau@num@tabfalse}
+\DeclareOption{plaineqn}{\hau@num@eqnfalse}
+\DeclareOption{plainalg}{\hau@num@algfalse}
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexbook}}
+\ProcessOptions\relax
+
+\LoadClass[UTF8, a4paper, zihao=-4, openany, oneside, fontset=none]{ctexbook}
+%    \end{macrocode}
+% 
+% \subsubsection{页面设置}
+% 本科生毕业设计（论文）所有页面的页边距均设置为：
+% A4纵向，上2.2cm，下2.2cm，左2.5cm，右2cm，
+% 装订线0.9cm（靠左），页眉顶端距边界1.5cm，页脚底端距边距1.75cm。
+
+% \entry{页面设置}
+% \DescribeMacro{\headheight}
+% \DescribeMacro{\headsep}
+% \DescribeMacro{\footskip}
+% \DescribeMacro{\includeheadfoot}
+% 而 Word 与 \LaTeX{} 的页眉页脚度量基准不同，
+% 如图~\ref{fig:headfoot-metrics} 所示，
+% Word 的页眉页脚是以页边距为基准，
+% 而 \LaTeX{} 的页眉页脚是以版心边界为基准。此外，在 Word 中，
+% 页眉页脚的高度由字体大小、行高、段前段后间距等因素决定，
+% 同时页眉段后距离还会挤压版心，导致版心高度缩小；
+% 而在 \LaTeX{} 中，页眉页脚的高度由
+% \cs{headheight}、\cs{headsep}、\cs{footskip} 等参数决定，
+% 版心高度不会被挤压，但存在参数 \cs{includeheadfoot}
+% 可以控制页眉页脚是否计入版心高度。
+% 
+% 因此根据以上规则，\LaTeX{} 的页眉页脚高度需要单独设置，
+% 以保证与 Word 的版式一致。
+% 
+%
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.9\linewidth]{figures/fig-headfoot.pdf}
+%   \caption{Word 与 \LaTeX{} 页眉页脚度量基准对照}
+%   \label{fig:headfoot-metrics}
+% \end{figure}
+% 
+%    \begin{macrocode}
+\RequirePackage{geometry}
+
+\geometry{
+	showframe=false,         % 显示排版边框
+	verbose=true,           % 显示调试信息
+	a4paper,                % A4（210mm × 297mm）
+	includeheadfoot=false,  % 页眉页脚不计入版心
+	bindingoffset=0.9cm,    % 装订线宽度
+	left=2.5cm,             % 左边距
+	right=2cm,              % 右边距
+	top=2.74cm,             % 上边距
+	bottom=2.2cm,           % 下边距
+	headheight=0.7cm,       % 页眉区域高度
+	headsep=8bp,            % 页眉下边界到版心上边界的距离
+	footskip=0.45cm,        % 版心下边界到页脚基线的距离
+}
+%    \end{macrocode}
+%    
+% \subsubsection{字体与段落}
+% 
+% \paragraph{字体集}
+% 
+% 定义七个中文字体切换命令，供正文中随时调用。
+% 
+%    \begin{macrocode}
+\newcommand\songti  {\CJKfamily{zhsong}}
+\newcommand\heiti   {\CJKfamily{zhhei}}
+\newcommand\kaishu  {\CJKfamily{zhkai}}
+\newcommand\fangsong{\CJKfamily{zhfs}}
+\newcommand\lishu   {\CJKfamily{zhli}}
+%    \end{macrocode}
+%
+%    \begin{macrocode}
+\newcommand\hau@set@fonts@none{}
+%    \end{macrocode}
+%    
+% 字体集简易自动检测
+% 
+%    \begin{macrocode}
+\newcommand\hau@set@fonts@auto{%
+	\IfFontExistsTF{SimSun}%
+		{\hau@set@fonts@windows}%
+		{\IfFontExistsTF{Songti SC}%
+			 {\hau@set@fonts@macos}%
+			 {\hau@set@fonts@linux}}%
+}
+%    \end{macrocode}
+%    
+%    Windows 字体集
+%    
+%    \begin{macrocode}
+\newcommand\hau@set@fonts@windows{%
+	\IfFontExistsTF{SimSun}
+		{%
+			\setmainfont{Times New Roman}%
+			\setCJKmainfont{SimSun}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhsong}{SimSun}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhkai}{KaiTi}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhfs}{FangSong}[AutoFakeBold=2]%
+			\setCJKfamilyfont{zhli}{LiSu}[AutoFakeBold=2]%
+			\newCJKfontfamily{\bfkai}{KaiTi}[FakeBold=2]%
+		}%
+		{%
+			\PackageWarning{hauthesis}{'windows' fonts not found; switching to 'auto'}%
+			\hau@set@fonts@auto
+		}%
+}
+%    \end{macrocode}
+%    
+%    MacOS 字体集
+%    
+%    \begin{macrocode}
+\newcommand\hau@set@fonts@macos{%
+	\IfFontExistsTF{Songti SC}
+		{%
+			\setmainfont{Times New Roman}%
+			\setCJKmainfont{Songti SC}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhsong}{Songti SC}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhhei}{Heiti SC}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhkai}{Kaiti SC}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhfs}{STFangsong}[AutoFakeBold=2]%
+			\setCJKfamilyfont{zhli}{STLiti}[AutoFakeBold=2]%
+			\newCJKfontfamily{\bfkai}{Kaiti SC}[FakeBold=2]%
+		}%
+		{%
+			\PackageWarning{hauthesis}{'macos' fonts not found; switching to 'auto'}%
+			\hau@set@fonts@auto
+		}%
+}
+%    \end{macrocode}
+%    
+%    Linux 字体集
+%    
+%    \begin{macrocode}
+\newcommand\hau@set@fonts@linux{%
+	\IfFontExistsTF{FandolSong-Regular.otf}
+		{%
+			\setmainfont{texgyretermes}[%
+				Extension      = .otf,%
+				UprightFont    = *-regular,%
+				BoldFont       = *-bold,%
+				ItalicFont     = *-italic,%
+				BoldItalicFont = *-bolditalic,%
+			]%
+			\setCJKmainfont{FandolSong-Regular.otf}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhsong}{FandolSong-Regular.otf}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhhei}{FandolHei-Regular.otf}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhkai}{FandolKai-Regular.otf}[AutoFakeBold=2, AutoFakeSlant=0.2]%
+			\setCJKfamilyfont{zhfs}{FandolFang-Regular.otf}[AutoFakeBold=2]%
+			\setCJKfamilyfont{zhli}{FandolKai-Regular.otf}[AutoFakeBold=2]%
+			\newCJKfontfamily{\bfkai}{FandolKai-Regular.otf}[FakeBold=2]%
+		}%
+		{%
+			\PackageError{hauthesis}{No usable CJK fonts found}{%
+				Install Fandol fonts (they ship with TeX Live), or pass [none] and set fonts yourself.}%
+		}%
+}
+%    \end{macrocode}
+%    
+%    选择 字体集
+%    
+%    \begin{macrocode}
+\@ifundefined{hau@set@fonts@\hau@fontset}%
+	{\PackageError{hauthesis}{Unknown fontset '\hau@fontset'}{}}%
+	{\expandafter\let\expandafter\hau@set@fonts
+		 \csname hau@set@fonts@\hau@fontset\endcsname}%
+\hau@set@fonts
+%    \end{macrocode}
+% 
+% \paragraph{字号与段落间距}
+% 
+% \entry{声明}
+% 本节所有内容说明以及图表均参考自 \pkg{zhlineskip} 宏包说明文档。
+% 
+% 西文排版里，相邻两行基线（baseline）之间的距离称为行距（leading）。
+% 西文字母四周与字框之间空隙较大，因此行距通常为字号的 1.2 至 1.45 倍。
+% 
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.9\linewidth,page=1]{figures/fig-metrics}
+%   \caption{西文字体。绿色方框即为 em-box，它在纸上的实际边长就是西文字号}
+%   \label{fig:latinmetrics}
+% \end{figure}
+% 
+% 中文排版没有基线概念，对应的是底线（ideographic baseline）。
+% 相邻两行底线之间的距离与西文行距等价；
+% 而上一行底线到下一行顶线之间的距离称为行间距（linegap）。
+% 汉字字面几乎占满字框，
+% 因此需要更大的行间距 —— 中文书刊的行距一般为字号的 1.5 至 1.67 倍。
+% 
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.7\linewidth,page=2]{figures/fig-metrics}
+%   \caption{中文字体。汉字字面几乎占满整个字框，字框的边长即为中文字号}
+%   \label{fig:cjkmetrics}
+% \end{figure}
+% 
+% Microsoft Word 的“单倍行距”由字体的上伸部、
+% 下伸部与行间隙共同决定，因此同一个字号在不同字体下，
+% 单倍行距并不相同。
+% 
+% \begin{table}[htbp]
+%   \centering
+%   \caption{Microsoft Word 中「单倍行距」的值取决于字体}
+%   \label{tab:wordsinglespace}
+%   \begin{tabular}{ll}
+%     \toprule
+%     字体名称 & 「单倍行距」$\div$ 字号 \\
+%     \midrule
+%     Arial                            & 2355/2048 = 1.14990234375 \\
+%     Times New Roman                  & 2355/2048 = 1.14990234375 \\
+%     中易系列（宋体、黑体、楷体、仿宋）  & 332/256 = 1.296875 \\
+%     华文中宋（Windows）               & 1479/1000 = 1.479 \\
+%     微软雅黑 Light（Windows）         & 3400/2048 = 1.66015625 \\
+%     微软雅黑 Regular/Bold            & 3513/2048 = 1.71533203125 \\
+%     华文中宋（macOS）                 & 1723/1000 = 1.723 \\
+%     微软雅黑 Light（macOS）           & 3542/2048 = 1.7294921875 \\
+%     苹方（macOS）                     & 1820/1000 = 1.82 \\
+%     思源宋体 1.001                    & 1869/1000 = 1.869 \\
+%     思源黑体 2.000                    & 1882/1000 = 1.882 \\
+%     思源黑体 1.004                    & 1924/1000 = 1.924 \\
+%     \bottomrule
+%   \end{tabular}
+%   \par\smallskip
+%   \footnotesize 数据来源：\pkg{zhlineskip} 宏包说明文档表 2。
+% \end{table}
+% 
+% 学校提供的模板里，正文要求小四号宋体、1.5 倍行距，首行缩进两个汉字
+% （并且在模板段落格式可以观察到段前 0 磅、段后 8 磅），
+% 正文使用中易系列字体，其单倍行距为字号的 1.296875 倍，
+% 故目标行距为 1.296875 $\times$ 1.5 = 1.9453125 倍字号，
+% 而本模板取 1.2 $\times$ 1.625 = 1.95 倍字号，
+% 相对误差 0.24\%（12bp 字号下为 23.4bp 对 23.34bp）
+% 
+% 在 LaTeX 中，基础行距由 \cs{fontsize} 的第二个参数给出：
+% 
+%    \begin{macrocode}
+\renewcommand{\normalsize}{\fontsize{12bp}{14.4bp}\selectfont}
+\linespread{1.625}
+
+\setlength{\parindent}{2\ccwd}
+\setlength{\parskip}{0bp}
+\raggedbottom %\flushbottom
+%    \end{macrocode}
+%    
+% 其中 14.4bp = 12bp × 1.2，
+% 即基础行距为字号的 1.2 倍。
+% 而 \cs{linespread} 乘的是基础行距，不是字号；
+% 段后 8 磅来自学校模板 Word文件。\cs{raggedbottom} 允许各页高度不一致，
+% 避免 \LaTeX{} 为了凑满整页而拉伸段落间距；
+% 注释掉的 \cs{flushbottom} 是相反的选择。
+% 
+% \begin{table}[htbp]
+%   \centering
+%   \caption{各文档类选项设置的基础行距倍数}
+%   \label{tab:baseskip}
+%   \begin{tabular}{lcc}
+%     \toprule
+%     文档类选项 & 正文基础行距 & 脚注基础行距 \\
+%     \midrule
+%     \option{zihao=5}  & 1.2        & 1.2   \\
+%     \option{zihao=-4} & 1.2        & 1.2   \\
+%     \option{10pt}     & 12/10      & 9.5/8 \\
+%     \option{11pt}     & 13.6/10.95 & 11/9  \\
+%     \option{12pt}     & 14.5/12    & 12/10 \\
+%     \bottomrule
+%   \end{tabular}
+%   \par\smallskip
+%   \footnotesize 数据来源：\pkg{zhlineskip} 宏包说明文档表 1。
+% \end{table}
+% 
+% \subparagraph{为什么不用 \pkg{zhlineskip}}
+% 
+% \pkg{zhlineskip} 宏包正是为解决中西文混排的行距差异而作，
+% 并提供了两个与本模板需求直接对口的选项：
+% \option{MSWordLineSpacingMultiple} 与 \option{restoremathleading}。
+% 本模板不引入它，有两个原因。
+% 
+% 第一，它对 \LaTeX{} 内核的要求过新。
+% 宏包声明 \cs{NeedsTeXFormat}\{LaTeX2e\}[2026/06/01]，
+% 即内核不早于 2026 年 6 月 1 日才能加载；
+% 它还用到 \cs{ProcessKeyOptions} 这类较新的 \pkg{expl3} 接口。
+% TeX Live 按年发行，因此实际上只有 \textbf{TeX Live 2026 及更新}的发行版可用。
+% 本模板当前正是在 TeX Live 2026 上编译的，
+% 其内核日期 \texttt{2026-06-01} 恰好是该宏包的下限，
+% 较早的发行版（如 TeX Live 2025）若想使用该宏包，
+% 若确需该宏包，须先升级发行版。
+% 
+% 第二，它会重新计算全文的竖直间距。
+% 本模板的段后 8 磅、图表浮动间距、公式上下间距都是逐项测量调校的结果，
+% 替换行距模型等于把它们全部重做。
+% 
+% \subparagraph{代价}
+% 
+% 扩大全文行距会一并放大数学公式的行距。
+% 数学公式主要由西文字符构成，按中文行距排版会显得松散。
+% 本模板在需要紧凑行距的位置就地指定：
+% 
+% \begin{table}[htbp]
+%   \centering
+%   \caption{行距放大的影响与处理办法}
+%   \label{tab:mathleading}
+%   \begin{tabular}{ll}
+%     \toprule
+%     位置 & 做法 \\
+%     \midrule
+%     注释条目     & \cs{linespread}\{1\} 后接 \cs{fontsize}\{12pt\}\{18pt\} \\
+%     英文摘要标题 & 用 \cs{rule}\{0pt\}\{\cs{hautitleline}\} 固定行高 \\
+%     图表标题     & \cs{DeclareCaptionFont} 内前置 \cs{linespread}\{1\} \\
+%     行间公式     & 多行数学环境统一恢复西文行距，见\ref{sec:mathenv}节 \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+% 
+% 在 Word 中，段落文字的实际除了字号、基础行距、多倍行距之外，
+% 还手段前段后间距的影响。
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=0.9\linewidth]{figures/text.pdf}
+%   \caption{Word 中字体行高}
+%   \label{fig:text}
+% \end{figure}
+% 
+% 最后要注意，学校规范中正文写作「1.5 倍行距」，
+% 而注释写作「行距 18 磅」，这两者不是同一套换算：
+% 
+% \begin{table}[htbp]
+%   \centering
+%   \caption{规范中两处行距要求的换算}
+%   \label{tab:leadingcompare}
+%   \begin{tabular}{llll}
+%     \toprule
+%     位置 & 规范原文 & 换算 & 12bp 下 \\
+%     \midrule
+%     正文 & 1.5 倍行距 & Word 单倍 $\times$ 1.5 = 1.945 $\times$ 字号 & 23.4bp \\
+%     注释 & 行距 18 磅 & 1.5 $\times$ 字号 & 18bp \\
+%     \bottomrule
+%   \end{tabular}
+% \end{table}
+% 
+% 因此模板中注释用 \cs{fontsize}\{12pt\}\{18pt\}，正文用 \cs{linespread}\{1.625\}。
+% 两者不是笔误，而是两条不同的规定。
+% 
+% \subsubsection{标题层级}
+% \label{sec:headings}
+% 
+% \DescribeMacro{\chapter}
+% \DescribeMacro{\section}
+% \DescribeMacro{\subsection}
+% 标题一共三个级别（章、节、条），分别对应
+% \cs{chapter}、\cs{section}、\cs{subsection}。
+% 在 Word 中，一级标题（章）为小三号黑体，加粗，段前 0.5 行，
+% 段后 0.5 行，1.5 倍数行距；二级标题（节）为四号黑体，
+% 加粗，段前 0 磅，段后 8 磅，1.5 倍行距；
+% 三级标题（条）为小四号黑体，不加粗，段前 0 磅，
+% 段后 8 磅，1.5倍啊行距。
+% 
+%    \begin{macrocode}
+\renewcommand\chapter{%
+	%\par\penalty-\@highpenalty
+	\global\@topnum\z@
+	\@afterindenttrue
+	\secdef\@chapter\@schapter}
+
+\ctexset{
+	chapter = {
+		name       = {},
+		number     = \arabic{chapter},
+		format     = \heiti\bfseries\zihao{-3},
+		aftername  = \hspace{1\ccwd},
+		fixskip    = true,
+		beforeskip = 22.5bp,
+		afterskip  = 22.5bp,
+	},
+	section = {
+		format    = \heiti\bfseries\zihao{4},
+		aftername = \hspace{1\ccwd},
+		beforeskip = .2\baselineskip,
+		afterskip  = .2\baselineskip,
+	},
+	subsection = {
+		format    = \heiti\zihao{-4},
+		aftername = \hspace{1\ccwd},
+		beforeskip = .2\baselineskip,
+		afterskip  = .2\baselineskip,
+	},
+}
+%    \end{macrocode}
+%  
+% \subsubsection{页眉页脚与页码}
+% 
+%    \begin{macrocode}
+\RequirePackage{fancyhdr}
+\RequirePackage{lastpage}
+
+\pagestyle{fancy}
+\fancyhf{}
+\newcommand{\hautotalpages}{\pageref{LastPage}}
+
+\let\haudefaultCJKglue\CJKglue
+\newcommand{\hauheaderspace}{%
+	\xeCJKsetup{CJKglue={\haudefaultCJKglue\hskip 3pt}}%
+}
+
+\fancyhead[L]{{\bfseries\zihao{-2}\hauheaderspace \ 淮安大学毕业设计（论文）}}
+\fancyhead[R]{\songti\zihao{-4}第 \thepage 页\quad 共 \hautotalpages 页}
+\renewcommand{\headrulewidth}{0.5pt}
+%    \end{macrocode}
+% 
+% \subsubsection{封面}
+% 
+% \entry{封面}
+% 封面信息一律采用三号楷体、Times New Roman，居中排版。封面信息包括：学校名称、论文类型、学生姓名、学号、学院、专业、论文题目、指导教师姓名及职称、论文提交日期。
+% 
+%    \begin{macrocode}
+\RequirePackage{tabularray}
+\RequirePackage{graphicx}
+
+\def\YourName{}
+\def\YourNumber{}
+\def\YourCollege{}
+\def\YourMajor{}
+\def\PaperTitleLa{}
+\def\PaperTitleLb{}
+\def\SupervisorNameIn{}
+\def\SupervisorTitleIn{}
+\def\SupervisorNameOut{}
+\def\SupervisorTitleOut{}
+\def\PaperYear{}
+\def\PaperMonth{}
+\def\PaperTitleENa{}
+\def\PaperTitleENb{}
+\def\Keywords{}
+\def\KeywordsEN{}
+
+\newcommand{\MakeCover}{%
+	\vspace*{2\baselineskip}%
+	\thispagestyle{empty}%
+	\begin{center}%
+		{\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[5.5em]
+		{\heiti\fontsize{38pt}{47.5pt}\selectfont 毕业设计（论文）}\\[7.5em]
+		\kaishu\zihao{3}%
+		\begin{tblr}{
+				colspec = {Q[b,j,wd=2.9cm]Q[b,c,wd=0.9cm]Q[b,c,wd=2.1cm]Q[b,c,wd=1.4cm]
+									 Q[b,c,wd=0.6cm]Q[b,c,wd=2.9cm]Q[b,c,wd=0.9cm]},
+				colsep = 6pt,
+				row{1-Z} = {ht=1cm, abovesep=10pt, belowsep=0pt},
+				hspan = minimal, vspan = minimal,
+			}
+			\bfkai 学 \ 生 \ 姓 \ 名： & \SetCell[c=2]{b,c}\YourName &&
+				\SetCell[c=2]{b,c}\bfkai 学\hspace{1em}号： &&
+				\SetCell[c=2]{b,c}\YourNumber & \\
+			\cline{2-3}\cline{6-7}
+			\bfkai 学\hspace{2.7em}院： & \SetCell[c=6]{b,c}\YourCollege &&&&&& \\
+			\cline{2-7}
+			\bfkai 专\hspace{2.7em}业： & \SetCell[c=6]{b,c}\YourMajor &&&&&& \\
+			\cline{2-7}
+			\bfkai\scalebox{0.6}[1]{设计（论文）题目}： &
+				\SetCell[c=6]{b,c}\PaperTitleLa &&&&&& \\
+			\cline{2-7}
+			\rule{0pt}{20pt} & \SetCell[c=6]{b,c}\PaperTitleLb &&&&&& \\
+			\cline{2-7}
+			\bfkai\scalebox{0.8}[1]{校内指导老师}： &&
+				\SetCell[c=2]{b,c}\SupervisorNameIn &&
+				\SetCell[c=2]{b,c}\SupervisorTitleIn &&\\
+			\cline{2-7}
+			\bfkai\scalebox{0.8}[1]{校外指导老师}： &&
+				\SetCell[c=2]{b,c}\SupervisorNameOut &&
+				\SetCell[c=2]{b,c}\SupervisorTitleOut &&\\
+			\cline{2-7}
+		\end{tblr}%
+		\par\vspace{6em}%
+		{\heiti\fontsize{16pt}{20pt}\selectfont
+			\PaperYear\hspace{1em}年\hspace{1em}\PaperMonth\hspace{1em}月}%
+	\end{center}%
+}
+%    \end{macrocode}
+% 
+% \subsubsection{摘要}
+% 
+% 摘要分中文与外文两部分，两者都不编号、各自另起一页，
+% 标题（页眉）字体为三号宋体，居中，适当拉宽。
+% 
+% 整页的版式交给 \env{hauabstractpage} 环境处理：
+% 它负责换页、重设页边距、切换页眉样式，
+% 并把整页内容装进一个带外框的 \env{minipage} 中，
+% 中英文摘要页的外框尺寸与位置完全一致。
+% 
+%    \begin{macrocode}
+\newcommand{\abstracthead}{}
+\newsavebox{\abstractbox}
+
+\fancypagestyle{hauabstract}{%
+	\fancyhf{}%
+	\fancyhead[C]{{\zihao{3}\hauheaderspace\abstracthead}}%
+	\renewcommand{\headrulewidth}{0pt}%
+}
+
+\newenvironment{hauabstractpage}[1]{%
+	\renewcommand{\abstracthead}{#1}%
+	\clearpage
+	\newgeometry{
+		showframe=false,        % 显示排版边框
+		includeheadfoot=false,  % 页眉页脚不计入版心
+		bindingoffset=0.9cm,    % 装订线宽度
+		left=2.5cm,             % 左边距
+		right=2cm,              % 右边距
+		top=2.74cm,             % 上边距
+		bottom=2.2cm,           % 下边距
+		headheight=0.7cm,       % 页眉区域高度
+		headsep=0.25cm,         % 页眉下边界到版心上边界的距离
+		footskip=0.45cm,        % 版心下边界到页脚基线的距离
+	}%
+	\thispagestyle{hauabstract}%
+	\setlength{\fboxsep}{0.5em}%
+	\setlength{\fboxrule}{1bp}%
+	\begin{lrbox}{\abstractbox}%
+		\begin{minipage}[c][\dimexpr\textheight-2\fboxsep-2\fboxrule][t]%
+										{\dimexpr\textwidth-2\fboxsep-2\fboxrule}%
+			\songti\zihao{-4}%
+}{%
+		\end{minipage}%
+	\end{lrbox}%
+	\noindent\fbox{\usebox{\abstractbox}}%
+	\clearpage
+	\restoregeometry
+}
+%    \end{macrocode}
+% 
+% \paragraph{中文摘要}
+% 
+% \DescribeEnv{cnabstract}
+% 中文摘要使用 \env{cnabstract} 环境，
+% 正文为小四号宋体，首行缩进两个汉字。
+% 关键词在摘要末尾间隔两行另起一行，
+% 以「关键词」三字起头，“关键词”为小四号加粗黑体，
+% 并用 2 个空格隔开，后面关键词使用全角都好“，”隔开，
+% 最后一个关键词后面不加逗号。
+% 
+%    \begin{macrocode}
+
+\newcommand{\keywordsCN}[1]{%
+	\par\vspace{2\baselineskip}\noindent
+	{\heiti 关键词}\hspace{1\ccwd}#1\par
+}
+\newenvironment{cnabstract}%
+	{\begin{hauabstractpage}{毕业设计（论文）中文摘要}%
+	 \vspace*{\baselineskip}% 先空一行
+	 \parindent=2\ccwd}%      每段首行缩进两个汉字
+	{\keywordsCN{\Keywords}%
+	 \end{hauabstractpage}}
+%    \end{macrocode}
+% 
+% \paragraph{英文摘要}
+% 
+% \DescribeEnv{enabstract}
+% 英文摘要使用 \env{enabstract} 环境。
+% 标题块由 \cs{hauabstracttitle} 排版：
+% 左侧固定放 \textbf{Title} 标签（三号），
+% 右侧两行分别是英文题名（四号）的第一行与第二行，
+% 每行下方各有一条横线；两行的行高由 \cs{hautitleline} 统一控制。
+% 标题块之后是空一行是 \textbf{Abstract} 标签与摘要正文。
+% 
+% 英文摘要正文的行距比中文摘要紧凑（\cs{linespread}\{1.2\}），
+% 因为西文按排版惯例不需要中文那么大的行间距。关键词以
+% \textbf{Keywords} 起头，格式与中文摘要的关键词对应（逗号为半角逗号“,”）。
+% 
+%    \begin{macrocode}
+\newlength{\hautitlelabelwd}
+\newlength{\hautitletextwd}
+\newlength{\hautitleline}
+
+% 行高 = 三号 16bp × 1.3 × 1.5= 31.2bp
+\setlength{\hautitleline}{31.2bp}
+
+\newcommand{\hauabstracttitle}[2]{%
+	\begingroup
+	\parskip=0pt
+	\par\noindent
+		\settowidth{\hautitlelabelwd}{\zihao{3}\bfseries Title\hspace{0.5em}}%
+		\setlength{\hautitletextwd}{\dimexpr\linewidth-\hautitlelabelwd\relax}%
+		\begin{tabular}{@{}l@{}p{\hautitletextwd}@{}}
+			\noindent\rule[-6bp]{0pt}{\hautitleline}\zihao{3}\bfseries Title\hspace{0.5em} &
+			\noindent\rule[-6bp]{0pt}{\hautitleline}\makebox[\hautitletextwd][c]{\zihao{4}#1} \\ \cline{2-2}
+			\noalign{\vskip 26.4bp}%
+			\noindent\rule[-6bp]{0pt}{\hautitleline} &
+			\noindent\rule[-6bp]{0pt}{\hautitleline}\makebox[\hautitletextwd][c]{\zihao{4}#2} \\ \cline{2-2}
+		\end{tabular}%
+	\par\vspace{26bp}%
+	\noindent{\zihao{3}\bfseries\rule{0pt}{\hautitleline}Abstract}\par
+	\vspace{23.2bp}%
+	\endgroup
+}
+
+\newcommand{\keywordsEN}[1]{%
+	\par\vspace{2\baselineskip}%
+	{\bfseries Keywords}\hspace{1\ccwd}#1\par
+}
+
+\newenvironment{enabstract}%
+	{\begin{hauabstractpage}{毕业设计（论文）外文摘要}%
+	 \hauabstracttitle{\PaperTitleENa}{\PaperTitleENb}%
+	 \linespread{1.2}\selectfont}%
+	{\keywordsEN{\KeywordsEN}%
+	 \end{hauabstractpage}}
+%    \end{macrocode}
+% 
+% \subsubsection{目录}
+% \DescribeEnv{hautocstart}
+% \DescribeEnv{hautocend}
+% 目录采用 \cs{hautocstart} 和 \cs{hautocend} 控制，
+% 标题为“目\hspace{1.5em}录”（之间三个空格），
+% 居中，三号黑体，接着空一行（四行的 Word 参数为宋体，
+% 四号，1.5 倍行距，段前 0 磅，段后 8 磅），
+% 然后开始目录条目：小四号宋体，固定行距 18 磅
+% （每个条目为一个段落，注意叠加上段后 8 磅，即 18 + 8 = 26 磅），
+% 编号到三级标题，编号与标题之间一个空格，
+% 目录条目与页码之间用点线连接，页码右对齐。
+% 
+%    \begin{macrocode}
+\newcommand{\hautocstart}{%
+	\clearpage
+	\pagenumbering{Roman}%
+	\renewcommand{\hautotalpages}{\pageref{hauctocend}}%
+	\pagestyle{fancy}%
+}
+
+\newcommand{\hautocend}{%
+	\label{hauctocend}%
+	\clearpage
+	\renewcommand{\hautotalpages}{\pageref{LastPage}}%
+}
+
+\renewcommand{\tableofcontents}{%
+	\clearpage
+	\begingroup
+	\parskip=0pt \topsep=0pt \partopsep=0pt
+	\vspace*{70.6bp}%
+	\begin{center}%
+		{\linespread{1}\heiti\fontsize{14pt}{21pt}\selectfont 目\hspace{1.5em}录}%
+	\end{center}%
+	\vspace*{43.3bp}%
+		\linespread{1}\songti\fontsize{12bp}{26bp}\selectfont
+		\@starttoc{toc}%
+	\endgroup
+}
+
+\renewcommand{\@dotsep}{2.5}
+\renewcommand*\l@chapter{\@dottedtocline{0}{0em}{1.0em}}
+\renewcommand*\l@section{\@dottedtocline{1}{0em}{2.0em}}
+\renewcommand*\l@subsection{\@dottedtocline{2}{0em}{2.8em}}
+\renewcommand*\l@subsubsection{\@dottedtocline{3}{0em}{4.0em}}
+%    \end{macrocode}
+%
+% 不编号的章（总结与展望、致谢、注释、参考文献）：缩进与编号宽度都为零，目录里顶格：
+% 
+%    \begin{macrocode}
+\newcommand*\l@unnumbered{\@dottedtocline{0}{0em}{0em}}
+%    \end{macrocode}
+% 
+% \subsubsection{图表}
+% 
+% \entry{figures \& table}
+% 加载图片路径
+% 
+%    \begin{macrocode}
+\graphicspath{{figures/}}
+%    \end{macrocode}
+% 
+% 图表可以通过参数选择是否包含章节号，默认包含。
+% 
+%    \begin{macrocode}
+\RequirePackage{caption}
+
+\ifhau@num@fig
+  \counterwithin{figure}{chapter}
+  \renewcommand{\thefigure}{\thechapter-\arabic{figure}}
+\else
+  \counterwithout{figure}{chapter}
+  \renewcommand{\thefigure}{\arabic{figure}}
+\fi
+\ifhau@num@tab
+  \counterwithin{table}{chapter}
+  \renewcommand{\thetable}{\thechapter-\arabic{table}}
+\else
+  \counterwithout{table}{chapter}
+  \renewcommand{\thetable}{\arabic{table}}
+\fi
+%    \end{macrocode}
+%    
+% 标题样式
+%    
+%    \begin{macrocode}
+\DeclareCaptionLabelFormat{haucapfmt}{#1#2}
+\DeclareCaptionLabelSeparator{haucapsep}{\hspace{1\ccwd}}
+\DeclareCaptionFont{haucapfont}{\linespread{1}\songti\fontsize{10.5pt}{12.6pt}\selectfont}
+\captionsetup{
+	font          = haucapfont,
+	labelformat   = haucapfmt,
+	labelsep      = haucapsep,
+	justification = centering,
+}
+\captionsetup[table]{position=top}
+\captionsetup[figure]{position=bottom}
+%    \end{macrocode}
+%    
+%    段落间距
+% 
+%    \begin{macrocode}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}   % 浮动体在页顶/页底时
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}      % 浮动体夹在正文中间时
+\setlength{\floatsep}{12pt plus 2pt minus 2pt}       % 两个浮动体之间
+
+\captionsetup[table]{skip=6pt, aboveskip=6pt}   % 表题：与表格之间 6pt，上方 6pt
+\captionsetup[figure]{skip=6pt, belowskip=6pt}  % 图题：与图片之间 6pt，下方 6pt
+
+\g@addto@macro\@floatboxreset{%
+	\linespread{1}%
+	\songti\fontsize{10.5pt}{12.6pt}\selectfont
+	\renewcommand\arraystretch{1.35}%
+}
+%    \end{macrocode}
+% 
+% \subsubsection{列表环境}
+% 
+% 正文里的无序列表（\env{itemize}）、有序列表（\env{enumerate}）与描述列表
+% （\env{description}）由 \pkg{enumitem} 宏包排版。
+% 
+% 标准文档类为列表预设了一组间距：列表与上下文的 \cs{topsep}（8\,pt）、
+% 列表作为新段落开头时额外附加的 \cs{partopsep}（2\,pt）、条目之间的
+% \cs{itemsep}（4\,pt），以及条目内段落之间的 \cs{parsep}（4\,pt）。
+% 本模板的正文段间距为 0，若沿用这些默认值，列表会显得格外松散。
+% 
+% 因此在加载宏包之后统一归零，让列表与正文的间距保持一致：
+% 
+%    \begin{macrocode}
+\RequirePackage{enumitem}
+
+\setlist{
+	topsep    = 0pt,
+	partopsep = 0pt,
+	parsep    = 0pt,
+	itemsep   = 0pt,
+}
+%    \end{macrocode}
+% 
+% \subsubsection{数学环境}\label{sec:mathenv}
+% 
+% \paragraph{数学字体}
+% 
+% \entry{TeX Gyre Termes}
+% 数学环境下的字体使用 TeX Gyre Termes。
+% 
+%    \begin{macrocode}
+\RequirePackage{unicode-math}
+\setmathfont{texgyretermes-math.otf}
+
+% 多行公式、矩阵、cases 等环境内部恢复西文行距。
+% 否则 \linespread{1.625} 给出的 23.4pt 行距会一并放大公式的行间
+% （amsmath 的多行环境以 \baselineskip 为行间基准）。
+\RequirePackage{etoolbox}
+\newcommand{\hau@mathleading}{\linespread{1}\selectfont}
+\newcommand{\hau@setmathleading}[1]{%
+	\AtBeginEnvironment{#1}{\hau@mathleading}}
+\forcsvlist{\hau@setmathleading}{%
+	align,align*,alignat,alignat*,flalign,flalign*,
+	gather,gather*,multline,multline*,
+	split,aligned,alignedat,gathered,
+	array,matrix,pmatrix,bmatrix,Bmatrix,vmatrix,Vmatrix,cases,dcases}
+%    \end{macrocode}
+% 
+% \paragraph{公式段落编号}
+% 
+%    \begin{macrocode}
+\ifhau@num@eqn
+  \counterwithin{equation}{chapter}
+  \renewcommand{\theequation}{\thechapter-\arabic{equation}}
+\else
+  \counterwithout{equation}{chapter}
+  \renewcommand{\theequation}{\arabic{equation}}
+\fi
+
+\setlength{\abovedisplayskip}{10pt plus 2pt minus 5pt}
+\setlength{\belowdisplayskip}{10pt plus 2pt minus 5pt}
+\setlength{\abovedisplayshortskip}{0pt plus 3pt}
+\setlength{\belowdisplayshortskip}{6pt plus 3pt minus 3pt}
+% 多行公式（align/gather）两行之间的距离
+\setlength{\jot}{6pt}
+%    \end{macrocode}
+% 
+% \subsubsection{算法与伪代码}
+% \label{sec:algorithm}
+% 
+% 伪代码用 \pkg{algorithm} 与 \pkg{algpseudocode} 两个宏包排版。前者提供
+% 浮动体与编号，后者提供 \cs{State}、\cs{For}、\cs{If} 等语句。
+% 
+%    \begin{macrocode}
+\RequirePackage{algorithm}
+\RequirePackage{algpseudocode}
+%    \end{macrocode}
+% 
+% 默认排出的是英文的「Algorithm 1」「Require:」，需要改成中文：
+% 
+%    \begin{macrocode}
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入：}}
+\renewcommand{\algorithmicensure}{\textbf{输出：}}
+\renewcommand{\algorithmiccomment}[1]{\hfill/* #1 */}
+%    \end{macrocode}
+% 
+% 编号与图表公式一致，采用「算法 1-1」的形式：
+% 
+%    \begin{macrocode}
+\ifhau@num@alg
+  \counterwithin{algorithm}{chapter}
+  \renewcommand{\thealgorithm}{\thechapter-\arabic{algorithm}}
+\else
+  \counterwithout{algorithm}{chapter}
+  \renewcommand{\thealgorithm}{\arabic{algorithm}}
+\fi
+%    \end{macrocode}
+% 
+% 算法的正文与标题都用五号字，与图表一致。正文的字号在环境开始时统一设定，
+% 上下留白的四处公式间距也一并收紧：
+% 
+%    \begin{macrocode}
+\AtBeginEnvironment{algorithm}{%
+  \fontsize{10.5pt}{12.6pt}\selectfont
+  \setlength{\abovedisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\abovedisplayshortskip}{6pt plus 2pt minus 2pt}%
+  \setlength{\belowdisplayshortskip}{6pt plus 2pt minus 2pt}%
+}
+%    \end{macrocode}
+% 
+% 标题归 \pkg{caption} 宏包管，需要先注册一个五号的字体设置再套用：
+% 
+%    \begin{macrocode}
+\DeclareCaptionFont{hauwuhao}{\fontsize{10.5pt}{12.6pt}\selectfont}
+\captionsetup[algorithm]{font={hauwuhao}}
+%    \end{macrocode}
+% 
+% \env{algorithm} 是浮动体，位置由 \LaTeX{} 安排，因此一个算法不会被拆到
+% 两页上；正文中需要用 \cs{ref} 指向它。
+% 
+% \subsubsection{总结与展望}
+% 
+% \DescribeEnv{conclusion}
+% 总结与展望使用 \env{conclusion} 环境，开头空两行之后是标题，
+% 为“总结与展望”，居中，小三号黑体，接着空一行（前四行的 Word 参数为宋体，
+% 四号，1.5 倍行距，段前 0 磅，段后 8 磅），
+% 然后开始正文：小四号宋体，1.5 倍行距，段前 0 磅，段后 8 磅。
+%    \begin{macrocode}
+\newenvironment{conclusion}{%
+	\clearpage
+	\begingroup
+		\parskip=0pt \topsep=0pt \partopsep=0pt
+		\vspace*{56.5bp}%
+		\phantomsection
+		\addcontentsline{toc}{unnumbered}{总结与展望}%
+		\begin{center}%
+			{\linespread{1}\heiti\fontsize{15bp}{22.5bp}\selectfont 总结与展望}%
+		\end{center}%
+		\vspace*{27.25bp}%
+	\endgroup
+}{%
+	\clearpage
+}
+%    \end{macrocode}
+
+% \subsubsection{致谢}
+% 
+% \DescribeEnv{acknowledgements}
+% 致谢部分格式与总结与展望类似，
+% “致谢”两个字之间两个空格。
+% 
+%    \begin{macrocode}
+\newenvironment{acknowledgements}{%
+	\clearpage
+	\begingroup
+		\parskip=0pt \topsep=0pt \partopsep=0pt
+		\vspace*{56.5bp}%
+		\phantomsection
+		\addcontentsline{toc}{unnumbered}{致谢}%
+		\begin{center}%
+			{\linespread{1}\heiti\fontsize{15bp}{22.5bp}\selectfont 致 \quad 谢}%
+		\end{center}%
+		\vspace*{27.25bp}%
+	\endgroup
+}{%
+	\clearpage
+}
+%    \end{macrocode}
+
+% \subsubsection{注释}
+
+%    \begin{macrocode}
+% 注释列表的可调数值
+\newlength{\hau@note@itemsep}
+\newlength{\hau@note@line}
+\setlength{\hau@note@itemsep}{6pt}
+\setlength{\hau@note@line}{18pt}
+
+\newcommand{\notemark}[1]{%
+	\hyperlink{note@#1}{\textsuperscript{[#1]}}%
+}
+
+\newlist{notelist}{enumerate}{1}
+\setlist[notelist]{%
+	label       = [\arabic*],
+	labelindent = 0pt,
+	leftmargin  = *,
+	labelsep    = 0.5em,
+	widest      = 99,
+	topsep      = 0pt,
+	partopsep   = 0pt,
+	parsep      = 0pt,
+	itemsep     = \hau@note@itemsep,
+	before      = \vspace{0pt},
+	after       = \vspace{0pt},
+}
+
+\newenvironment{notes}{%
+	\clearpage
+	\begingroup
+		\parskip=0pt \topsep=0pt \partopsep=0pt
+		\vspace*{56.5bp}%
+		\phantomsection
+		\addcontentsline{toc}{unnumbered}{注释}%
+		\begin{center}%
+			{\linespread{1}\heiti\fontsize{15bp}{22.5bp}\selectfont 注 \quad 释}%
+		\end{center}%
+		\vspace*{27.25bp}%
+	\endgroup
+	\songti\linespread{1}\fontsize{12pt}{\hau@note@line}\selectfont
+	\begin{notelist}%
+	\let\hau@noteitem\item
+	\renewcommand{\item}{\hau@noteitem\hypertarget{note@\arabic{notelisti}}{}}%
+}{%
+	\end{notelist}%
+	\clearpage
+}
+%    \end{macrocode}
+%    
+% \subsubsection{参考文献}
+
+% 标题区与「总结与展望」「致谢」完全一致：另起一页，空两行、标题居中、
+% 空一行，四行均为小三号黑体、1.5 倍行距、段前 0 磅、段后 8 磅。
+%
+% 用哪种方案由用户加载的宏包决定，两种都自动识别，用户不需要设置任何选项：
+%   biblatex        —— \cs{printbibliography}
+%   BibTeX + natbib —— \cs{bibliography}
+% 标题文字固定为「参考文献」，不接受 \cs{printbibliography} 的 title 选项覆盖。
+
+%    \begin{macrocode}
+\RequirePackage{filehook}
+\RequirePackage{etoolbox}
+
+% biblatex
+\AtEndOfPackageFile*{biblatex}{
+	\defbibheading{bibliography}[\bibname]{%
+		\clearpage
+		\begingroup
+			\parskip=0pt \topsep=0pt \partopsep=0pt
+			\vspace*{56.5bp}%
+			\phantomsection
+			\addcontentsline{toc}{unnumbered}{参考文献}%
+			\begin{center}%
+				{\linespread{1}\heiti\fontsize{15bp}{22.5bp}\selectfont 参\ 考\ 文\ 献}%
+			\end{center}%
+		\vspace*{19.25bp}%
+		\endgroup
+	}
+	\renewcommand\bibfont{\linespread{1}\fontsize{12bp}{18bp}\selectfont}%
+	\setlength{\bibitemsep}{0pt plus 2pt}%
+	\setlength{\bibhang}{1cm}%
+}
+
+% BibTeX + natbib
+\AtEndOfPackageFile*{natbib}{
+	\patchcmd{\thebibliography}{\chapter*{\bibname}}{%
+		\clearpage
+		\begingroup
+			\parskip=0pt \topsep=0pt \partopsep=0pt
+			\vspace*{56.5bp}%
+			\phantomsection
+			\addcontentsline{toc}{unnumbered}{参考文献}%
+			\begin{center}%
+				{\linespread{1}\heiti\fontsize{15bp}{22.5bp}\selectfont 参\ 考\ 文\ 献}%
+			\end{center}%
+		\vspace*{19.25bp}%
+		\endgroup
+	}{}{\PackageError{hauthesis}{\string\thebibliography\space 的内部结构已变，标题补丁失败}{}}
+	\renewcommand\bibfont{\linespread{1}\fontsize{12bp}{18bp}\selectfont}%
+	\setlength{\bibsep}{0pt plus 2pt}%
+	\setlength{\bibhang}{1cm}%
+}
+%    \end{macrocode}
+% \subsubsection{附录}
+% 附录章节标题采用默认格式。
+% 
+% \subsubsection{代码环境}
+% \label{sec:code}
+% 
+% \paragraph{代码字体}
+% 
+% 代码块的西文默认使用 Times New Roman 的 \TeX{} 替代字体
+% TeX Gyre Termes，中文使用宋体 FandolSong，两者都随 \TeX{} Live 提供，
+% 各平台一致，不受操作系统影响。
+% 
+% 另提供一个等宽组合 \cs{codeMono}：西文用 Consolas，中文用仿宋，
+% 用于需要严格等宽对齐的代码。若系统中没有 Consolas，自动改用
+% DejaVu Sans Mono。
+% 
+%    \begin{macrocode}
+\RequirePackage{listings}
+\RequirePackage{xcolor}
+
+\IfFontExistsTF{TeX Gyre Termes}
+  {\newfontfamily\codeLatin{TeX Gyre Termes}}
+  {\newfontfamily\codeLatin{DejaVu Serif}}
+\IfFontExistsTF{FandolSong-Regular.otf}
+  {\setCJKfamilyfont{codeCJK}{FandolSong-Regular.otf}}
+  {\setCJKfamilyfont{codeCJK}{SimSun}}
+\IfFontExistsTF{Consolas}
+  {\newfontfamily\codeMonoLatin{Consolas}}
+  {\newfontfamily\codeMonoLatin{DejaVu Sans Mono}}
+\IfFontExistsTF{FandolFang-Regular.otf}
+  {\setCJKfamilyfont{codeMonoCJK}{FandolFang-Regular.otf}}
+  {\setCJKfamilyfont{codeMonoCJK}{FangSong}}
+\newcommand{\codeMono}{\CJKfamily{codeMonoCJK}\codeMonoLatin}
+%    \end{macrocode}
+% 
+% \paragraph{配色}
+% 
+% 配色做成具名的方案，用 \cs{hautocodestyle} 挑选，不写参数时用默认的
+% 黑白方案。要新增一套方案，照下面的样子加一个 \cs{hau@codestyle@名字}
+% 即可，其余部分不必改动。
+% 
+%    \begin{macrocode}
+\newcommand{\hau@codestyle@black}{%
+  \definecolor{hlkw}{RGB}{0, 0, 0}%
+  \definecolor{hlcm}{RGB}{0, 0, 0}%
+  \definecolor{hlstr}{RGB}{0, 0, 0}%
+  \definecolor{codebg}{RGB}{255, 255, 255}%
+  \definecolor{hlbasic}{RGB}{0, 0, 0}%
+}
+\newcommand{\hau@codestyle@vscode}{%
+  \definecolor{hlkw}{RGB}{86, 156, 214}%
+  \definecolor{hlcm}{RGB}{106, 153, 85}%
+  \definecolor{hlstr}{RGB}{206, 145, 120}%
+  \definecolor{codebg}{RGB}{255, 255, 255}%
+  \definecolor{hlbasic}{RGB}{0, 0, 0}%
+}
+\newcommand{\hau@codestyle@classic}{%
+  \definecolor{hlkw}{RGB}{0, 64, 180}%
+  \definecolor{hlcm}{RGB}{0, 140, 70}%
+  \definecolor{hlstr}{RGB}{205, 85, 0}%
+  \definecolor{codebg}{RGB}{246, 248, 251}%
+  \definecolor{hlbasic}{RGB}{0, 0, 0}%
+}
+\newcommand{\hau@codestyle@print}{%
+  \definecolor{hlkw}{RGB}{0, 0, 0}%
+  \definecolor{hlcm}{RGB}{90, 90, 90}%
+  \definecolor{hlstr}{RGB}{150, 150, 150}%
+  \definecolor{codebg}{RGB}{255, 255, 255}%
+  \definecolor{hlbasic}{RGB}{0, 0, 0}%
+}
+\newcommand{\hautocodestyle}[1][black]{%
+  \ifcsname hau@codestyle@#1\endcsname
+    \csname hau@codestyle@#1\endcsname
+  \else
+    \PackageError{hauthesis}{未知的配色方案：\@backslashchar#1}{%
+      可用方案：black、vscode、classic、print}%
+  \fi
+}
+\hautocodestyle
+%    \end{macrocode}
+% 
+% \paragraph{带高亮的代码块}
+% 
+% \cs{codeinputhl} 引入文件并做语法高亮，行号排在左侧；\texttt{codeblock}
+% 样式用于在正文中直接写一段不带行号的高亮代码。
+% 
+%    \begin{macrocode}
+\lstset{
+  basicstyle=\CJKfamily{codeCJK}\codeLatin\color{hlbasic}\fontsize{10pt}{10pt}\selectfont,
+  columns=fullflexible,
+  keepspaces=true,
+  numbers=left,
+  numberstyle=\scriptsize\color{gray},
+  frame=none,
+  numbersep=0.5em,
+  xleftmargin=1em,
+  xrightmargin=1em,
+  keywordstyle=\bfseries\color{hlkw},
+  commentstyle=\itshape\color{hlcm},
+  stringstyle=\color{hlstr},
+  showstringspaces=false,
+  breaklines=true,
+  backgroundcolor=\color{codebg},
+}
+\lstdefinestyle{codeMono}{
+  basicstyle=\CJKfamily{codeMonoCJK}\codeMonoLatin\color{hlbasic}\fontsize{10pt}{10pt}\selectfont,
+  columns=fullflexible,
+  keepspaces=true,
+  numbers=left,
+  numberstyle=\scriptsize\color{gray},
+  frame=none,
+  numbersep=0.5em,
+  xleftmargin=1em,
+  xrightmargin=1em,
+  keywordstyle=\bfseries\color{hlkw},
+  commentstyle=\itshape\color{hlcm},
+  stringstyle=\color{hlstr},
+  showstringspaces=false,
+  breaklines=true,
+  backgroundcolor=\color{codebg},
+}
+\newcommand{\codeinputhl}[2][]{%
+  \lstinputlisting[#1]{#2}%
+}
+%    \end{macrocode}
+% 
+% \paragraph{JavaScript 语法支持}
+% 
+% \pkg{listings} 自带常见语言的定义，模板另加一份 JavaScript 的
+% 关键字与注释、字符串规则：
+% 
+%    \begin{macrocode}
+\lstdefinelanguage{JavaScript}{
+  keywords={break,case,catch,class,const,continue,debugger,default,delete,do,
+            else,export,extends,finally,for,function,if,import,in,instanceof,
+            let,new,return,super,switch,this,throw,try,typeof,var,void,while,
+            with,yield,async,await,of,static,get,set},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]{"},
+  morestring=[b]{'},
+  morestring=[b]{`},
+}
+%    \end{macrocode}
+%
+% \subsubsection{其他宏包的设置}
+% 
+%    \begin{macrocode}
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{subcaption}
+\RequirePackage{booktabs}
+\RequirePackage{tikz}
+\RequirePackage{fancyvrb}
+\RequirePackage{listings}
+\RequirePackage{longtable}
+%    \end{macrocode}
+%    
+%    
+%    
+%    
+% \iffalse
+%</cls>
+% \fi
+% 
+%
+% \subsection{选题审题表}
+% \label{sec:impl-topic-review}
+%
+% \subsubsection{页面与表格}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，上下边距 2\,cm，左 2.5\,cm、右 2\,cm，
+% 装订线 0.4\,cm，不排页眉页脚，整张表由 \cs{MakeTopicForm} 一次输出。
+% 原表用 \pkg{tabularray} 的 \texttt{tblr} 拆成 31 个定宽列，靠跨行、跨列
+% 还原合并单元格，并逐行设定行高；内线为 0.4\,pt，外框为 1\,pt。
+%
+% \subsubsection{勾选与签名}
+%
+% 六组字母宏分别用 \cs{pdfstrcmp} 与各选项比较，相等时在对应位置打印“√”，
+% 留空或写错字母时该栏留空而不报错。专业负责人签名支持一至两张图片，高度
+% 统一为 0.03\cs{textwidth}，都不定义时保留下划线空白供手写。
+%
+% \iffalse
+%<*topic-review-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-topic-review}
+[2026/12/27 0.1 Huai'an University Topic Review Template]
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+\RequirePackage{geometry}
+\geometry{
+  a4paper,
+  top=2cm,
+  bottom=2cm,
+  left=2.5cm,
+  right=2cm,
+  bindingoffset=0.4cm
+}
+\RequirePackage{array}
+\RequirePackage{amssymb}
+\RequirePackage{tabularray}
+\UseTblrLibrary{booktabs}
+\RequirePackage{makecell}
+\RequirePackage{graphicx}
+\setmainfont{Times New Roman}
+\pagestyle{empty}
+
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=1]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=1]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=1]
+
+\newcommand{\ChkTopicNature}[1]{%
+\ifnum\pdfstrcmp{#1}{\TopicNature}=0 √\fi
+}
+\newcommand{\ChkTopicSource}[1]{%
+\ifnum\pdfstrcmp{#1}{\TopicSource}=0 √\fi
+}
+\newcommand{\ChkTopicType}[1]{%
+\ifnum\pdfstrcmp{#1}{\TopicType}=0 √\fi
+}
+\newcommand{\ChkTopicProcess}[1]{%
+\ifnum\pdfstrcmp{#1}{\TopicProcess}=0 √\fi
+}
+\newcommand{\ChkWorkLoad}[1]{%
+\ifnum\pdfstrcmp{#1}{\WorkLoad}=0 √\fi
+}
+\newcommand{\ChkDifficulty}[1]{%
+\ifnum\pdfstrcmp{#1}{\Difficulty}=0 √\fi
+}
+
+\newcommand{\hau@signature}[1]{%
+\includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}{%
+\qquad
+\ifdefined\MajorSignatureA
+\ifx\MajorSignatureA\@empty\else
+\hau@signature{\MajorSignatureA}%
+\fi
+\fi
+\ifdefined\MajorSignatureB
+\ifx\MajorSignatureB\@empty\else
+\hspace{9pt}\hau@signature{\MajorSignatureB}%
+\fi
+\fi
+\qquad
+}
+
+\newcommand{\MakeTopicForm}{%
+\thispagestyle{empty}%
+\begin{center}
+%<<HAUCOMMENT
+% {\kaishu\zihao{1} 淮 \ \ 安 \ \ 大 \ \ 学}\\[1em]
+%HAUCOMMENT
+{\kaishu\zihao{1}\ziju{0.5} 淮安大学}\\[1em]
+{\heiti\zihao{2} 毕业设计（论文）选题、审题表}\\[0.5em]
+\songti\zihao{-4}
+\begin{tblr}{
+colspec = {
+*{01}{Q[c,m,wd=2.7cm]}
+*{12}{Q[c,m,wd=2.5mm]}
+*{03}{Q[c,m,wd=7.9mm]}
+*{15}{Q[c,m,wd=1.1mm]}
+},
+colsep=3pt,
+hlines = {0.4pt}, hline{1,Z} = {1pt},
+vlines = {0.4pt}, vline{1,Z} = {1pt},
+row{1-2} = {ht=0.8cm},
+row{3-4} = {ht=0.6cm},
+row{5-8,11,12} = {ht=0.5cm, abovesep=0pt, belowsep=0pt, rowsep=0pt},
+row{9-10} = {ht=3.5cm},
+hspan = minimal,
+vspan = minimal,
+}
+
+学 \ \ 院 &
+\SetCell[c=12]{c}\TopicCollege &&&&&&&&&&&&
+\SetCell[c=3]{c}专 \ \ 业 &&&
+\SetCell[c=15]{c,wd=4.6cm}\FitMajor &&&&&&&&&&&&&&\\
+
+申报课题名称 &
+\SetCell[c=30]{c}\TopicName &&&&&&&&&&&&&&&&&&&&&&&&&&&&& \\
+
+\SetCell[r=2]{c} 选题教师 &
+\SetCell[c=8]{c} 校内指导老师 &&&&&&&&
+\SetCell[c=6]{c}\SupervisorNameIn &&&&&&
+\SetCell[c=7]{c} 专业技术职务 &&&&&&&
+\SetCell[c=9]{c}\SupervisorTitleIn &&&&&&&&\\ &
+\SetCell[c=8]{c} 校外指导老师 &&&&&&&&
+\SetCell[c=6]{c}\SupervisorNameOut &&&&&&
+\SetCell[c=7]{c} 专业技术职务 &&&&&&&
+\SetCell[c=9]{c}\SupervisorTitleOut &&&&&&&&\\
+
+\SetCell[r=2]{c} 课题性质 &
+\SetCell[c=2]{c} A && \SetCell[c=2]{c} B && \SetCell[c=2]{c} C &&
+\SetCell[c=2]{c} D && \SetCell[c=2]{c} E && \SetCell[c=2]{c} F &&
+
+\SetCell[r=2,c=3]{c} 课题来源 &&&
+\SetCell[c=3]{c} A &&& \SetCell[c=3]{c} B &&& \SetCell[c=3]{c} C &&&
+\SetCell[c=3]{c} D &&& \SetCell[c=3]{c} E && \\ &
+
+\SetCell[c=2]{c} \ChkTopicNature{A} && \SetCell[c=2]{c} \ChkTopicNature{B} &&
+\SetCell[c=2]{c} \ChkTopicNature{C} && \SetCell[c=2]{c} \ChkTopicNature{D} &&
+\SetCell[c=2]{c} \ChkTopicNature{E} && \SetCell[c=2]{c} \ChkTopicNature{F} &&&&&
+\SetCell[c=3]{c} \ChkTopicSource{A} &&& \SetCell[c=3]{c} \ChkTopicSource{B} &&&
+\SetCell[c=3]{c} \ChkTopicSource{C} &&& \SetCell[c=3]{c} \ChkTopicSource{D} &&&
+\SetCell[c=3]{c} \ChkTopicSource{E} &&\\
+
+\SetCell[r=2]{c} 课题类型 &
+\SetCell[c=3]{c} A &&& \SetCell[c=3]{c} B &&&
+\SetCell[c=3]{c} C &&& \SetCell[c=3]{c} D &&&
+
+\SetCell[r=2,c=3]{c,wd=2.6cm} 完成课题需要的实践过程 &&&
+\SetCell[c=3]{c} A &&& \SetCell[c=3]{c} B &&& \SetCell[c=3]{c} C &&&
+\SetCell[c=3]{c} D &&& \SetCell[c=3]{c} E && \\ &
+
+\SetCell[c=3]{c} \ChkTopicType{A} &&& \SetCell[c=3]{c} \ChkTopicType{B} &&&
+\SetCell[c=3]{c} \ChkTopicType{C} &&& \SetCell[c=3]{c} \ChkTopicType{D} &&&&&&
+\SetCell[c=3]{c} \ChkTopicProcess{A} &&& \SetCell[c=3]{c} \ChkTopicProcess{B} &&&
+\SetCell[c=3]{c} \ChkTopicProcess{C} &&& \SetCell[c=3]{c} \ChkTopicProcess{D} &&&
+\SetCell[c=3]{c} \ChkTopicProcess{E} &&\\
+
+课题简介 &
+\SetCell[c=30]{j,h,cmd=\hspace*{1.6em}}
+\TopicIntroduction &&&&&&&&&&&&&&&&&&&&&&&&&&&&& \\
+
+设计（论文）要求（应具备的条件） &
+\SetCell[c=30]{j,h}
+\TopicRequirement &&&&&&&&&&&&&&&&&&&&&&&&&&&&& \\
+
+\SetCell[r=2]{c} \makecell[c]{课题预计\\工作量大小} &
+\SetCell[c=4]{c} 大 &&&&
+\SetCell[c=4]{c} 适中 &&&&
+\SetCell[c=4]{c} 小 &&&&
+
+\SetCell[r=2,c=3]{c,wd=2.6cm} \makecell[c]{课题预计\\难易程度} &&&
+\SetCell[c=5]{c} 难 &&&&&
+\SetCell[c=5]{c} 一般 &&&&&
+\SetCell[c=5]{c} 易 &&&& \\ &
+
+\SetCell[c=4]{c} \ChkWorkLoad{A} &&&&
+\SetCell[c=4]{c} \ChkWorkLoad{B} &&&&
+\SetCell[c=4]{c} \ChkWorkLoad{C} &&&&&&&
+\SetCell[c=5]{c} \ChkDifficulty{A} &&&&&
+\SetCell[c=5]{c} \ChkDifficulty{B} &&&&&
+\SetCell[c=5]{c} \ChkDifficulty{C} &&&& \\
+
+\SetCell[c=31]{j,h}
+\makecell[l]{\noindent 所在专业审定意见：\\
+\hspace*{2em}\MajorReviewOpinion\\[1.25ex]
+\noindent\hfill 专业负责人（签名）：$\underline{\hau@signatureline}$\\[0.5ex]
+\hspace*{30.5em}\TopicYear 年 \TopicMonth 月 \TopicDay 日}
+\end{tblr}
+\end{center}
+\vspace{-8.5pt}
+\raggedright
+\noindent
+\zihao{-5}{\songtiBF 注}：
+\fontsize{9pt}{8pt}\selectfont
+1．该表作为学生毕业设计（论文）选题申报时专用，
+由选题教师填写，经专业论证，专业负责人签名后生效。\\
+\par\hspace*{1.75em}
+2．“课题性质”一栏：\\
+\par\hspace*{3.75em}
+理工农类专业 A．工程设计；B．工程研究；C．理论研究；D．实验研究；E．软件开发；F．其它。
+\par\hspace*{3.75em}
+经管文法类专业A．专题类；B．论辩类；C．综述类；D．综合类；E．实证研究；F．其它。
+\par\hspace*{1.75em}
+3．“课题来源”一栏：A．来自企业生产、经济、管理、社会发展等实际问题；B．教师立项科研课题；
+\par\hspace*{3.75em}
+C．来自教师在工程实践中与专业紧密结合的课题；D．来自学科竞赛、实践创新训练项目；E．其他。
+\par\hspace*{1.75em}
+4．“课题类型”一栏：A．毕业设计；B．毕业论文；C．涉密论文；D．其他
+\par\hspace*{1.75em}
+5．完成课题需要的实践过程：A．实验；B．实习；C．工程实践；D．社会实践；E．其他。
+\par\hspace*{1.75em}
+6．以上内容，请在表中相应栏内打“√”。
+
+\clearpage
+}
+%    \end{macrocode}
+% \iffalse
+%</topic-review-cls>
+% \fi
+%
+% \subsection{任务书}
+% \label{sec:impl-taskbook}
+%
+% \subsubsection{页面与字体}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，左 2.8\,cm、右 2\,cm、上下 2.54\,cm，
+% 页眉距正文 20\,pt。页眉居中排任务书标题，页码从封面之后起算；正文
+% \cs{normalsize} 重定义为 12\,bp/14.4\,bp，任务长文用 1.625 倍行距，
+% 数学字体也由 \pkg{mathspec} 改为 Times New Roman。
+%
+% \subsubsection{长表格与自动编号}
+%
+% 任务正文、进度计划和审核意见都用 \env{longtblr} 排版，可跨页；进度计划
+% 固定为 A--K 共 11 行。参考文献由 \cs{RefItem} 逐条插入，内部计数器自动
+% 编成 [1]、[2]，并设 2\,em 悬挂缩进。封面上的指导老师、专业负责人栏目由
+% 辅助宏判断：定义了签名图片宏就显示图片，否则显示姓名文字；文末审核意见
+% 的签名则只放图片。
+%
+% \iffalse
+%<*taskbook-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-taskbook}
+[2026/12/27 0.1 Huai'an University Task Book Template]
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+\RequirePackage{geometry}
+\geometry{a4paper,left=2.8cm,right=2cm,top=2.54cm,bottom=2.54cm,headsep=20pt}
+\RequirePackage{amssymb}
+\RequirePackage{tabularray}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor}
+\RequirePackage{makecell}
+\RequirePackage{enumitem}
+\setmainfont{Times New Roman}
+\RequirePackage{mathspec}
+\setmathsfont(Digits){Times New Roman}
+\setmathsfont(Latin){Times New Roman}
+
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+\renewcommand{\normalsize}{\fontsize{12bp}{14.4bp}\selectfont}
+
+\newcommand{\hautasklisttitlefont}{%
+\linespread{1}\fontsize{14bp}{18bp}\selectfont}
+
+\newcommand{\hau@signature}[1]{%
+\includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+\ifdefined#1
+\ifx#1\@empty\else
+\hau@signature{#1}%
+\fi
+\fi
+\ifdefined#2
+\ifx#2\@empty\else
+\hspace{9pt}\hau@signature{#2}%
+\fi
+\fi
+}
+
+\newcommand{\hau@coverfield}[3]{%
+\ifdefined#1
+\ifx#1\@empty
+#3%
+\else
+\hau@signatureline{#1}{#2}%
+\fi
+\else
+#3%
+\fi
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\songtiBF\zihao{2}\ziju{0.5}毕业设计（论文）任务书}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0mm}
+\fancyfoot[C]{\thepage}
+\setcounter{page}{0}
+
+\newcounter{hau@ref}
+\newcommand{\hau@refitem}[1]{%
+\stepcounter{hau@ref}%
+\noindent\hangindent=2em\hangafter=1
+\makebox[2em][l]{[\thehau@ref]}\hbox{}#1\par}
+\newcommand{\RefItem}[1]{\hau@refitem{#1}\\}
+
+\newcommand{\ProjectPlan}{%
+\vspace*{\baselineskip}
+\thispagestyle{empty}%
+\begin{center}
+{\kaishu\fontsize{26pt}{32.5pt}\selectfont\ziju{0.25} 淮安大学}\\[3em]
+{\heiti\fontsize{39pt}{48.75pt}\selectfont 毕业设计（论文）任务书}\\[7.5em]
+\kaishu\zihao{3}
+\begin{tblr}{
+colspec = {
+Q[b,j,wd=2.9cm]
+Q[b,c,wd=3.2cm]
+Q[b,c,wd=2.2cm]
+Q[b,c,wd=4.0cm]
+},
+colsep=6pt,
+row{1-Z} = {ht=0.8cm, abovesep=10pt, belowsep=0pt},
+hspan = minimal,
+vspan = minimal,
+}
+\kaishuBF 学 \ 生 \ 姓 \ 名： & \YourName &
+\kaishuBF 学\hspace{1em}号： & \YourNumber \\
+\cline{2-2}\cline{4-4}
+
+\kaishuBF 学\hspace{2.7em}院： & \SetCell[c=3]{b,c}\YourCollege & & \\
+\cline{2-4}
+
+\kaishuBF 专\hspace{2.7em}业： & \SetCell[c=3]{b,c}\YourMajor & & \\
+\cline{2-4}
+
+\kaishuBF\scalebox{0.6}[1]{设计（论文）题目}： & \SetCell[c=3]{b,c}\PaperTitleLa & & \\
+\cline{2-4}
+\rule{0pt}{20pt} & \SetCell[c=3]{b,c}\PaperTitleLb & & \\
+\cline{2-4}
+
+\kaishuBF 起 \ 迄 \ 日 \ 期： &
+\SetCell[c=3]{b,c}\FrYear 年 \FrMonth 月 \FrDay 日~$\sim$~\ToYear 年 \ToMonth 月 \ToDay 日 & &
+\\
+\cline{2-4}
+
+\kaishuBF\scalebox{0.6}[1]{设计（论文）地点}： & \SetCell[c=3]{b,c}\PaperSite & & \\
+\cline{2-4}
+
+\kaishuBF\scalebox{0.8}[1]{校内指导老师}： & \SetCell[c=3]{b,c}\hau@coverfield{\SupervisorSignatureInA}{\SupervisorSignatureInB}{\SupervisorNameIn} & & \\
+\cline{2-4}
+\kaishuBF\scalebox{0.8}[1]{校外指导老师}： & \SetCell[c=3]{b,c}\hau@coverfield{\SupervisorSignatureOutA}{\SupervisorSignatureOutB}{\SupervisorNameOut} & & \\
+\cline{2-4}
+
+\kaishuBF\scalebox{0.96}[1]{专业负责人}： & \SetCell[c=3]{b,c}\hau@coverfield{\MajorRespSignatureA}{\MajorRespSignatureB}{\MajorResp} & & \\
+\cline{2-4}
+\end{tblr}
+
+\par\vspace{6em}
+\heiti\fontsize{16pt}{20pt}\selectfont
+发任务书日期：
+\hspace*{0.5em}
+\ProPlanYear\hspace{1em}年\hspace{1em}\ProPlanMonth\hspace{1em}月\hspace{1em}\ProPlanDay\hspace{1em}日
+\end{center}
+
+\SetTblrInner{split=true}
+\SetTblrOuter{footline=false,headline=false}
+\SetTblrTemplate{caption}{empty}
+\SetTblrTemplate{contfoot}{empty}
+\SetTblrTemplate{conthead}{empty}
+\SetTblrTemplate{head}{empty}
+\linespread{1.625}\songti\normalsize
+\clearpage
+
+\begin{longtblr}[expand=\MainRef\RefItem]{
+colspec = {Q[h,j,wd=0.975\textwidth]},
+rowhead = 0,
+hline{1,3,5,7,Z} = {1pt}, hline{2,4,6,8} = {0.5pt},
+vlines = {0.5pt}, vline{1,Z} = {1pt},
+row{2} = {ht=3cm, abovesep=3pt, belowsep=3pt},
+row{4} = {ht=3cm, abovesep=3pt, belowsep=3pt},
+row{6} = {ht=3cm, abovesep=3pt, belowsep=3pt},
+}
+\hautasklisttitlefont\vspace{-\baselineskip}
+\begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+\item[1．]本毕业设计（论文）课题应达到的目的：
+\end{itemize}\\
+\SetCell{j,h,cmd=\hspace*{1.75em}}\PlanPurpose\\
+
+\hautasklisttitlefont\vspace{-\baselineskip}
+\begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+\item[2．]本毕业设计（论文）课题任务的内容和要求（包括原始数据、技术要求、工作要求等）：
+\end{itemize}\\
+\SetCell{j,h,cmd=\hspace*{1.75em}}\PlanContReq\\
+
+\hautasklisttitlefont\vspace{-\baselineskip}
+\begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+\item[3．]对本毕业设计（论文）课题成果的要求〔包括毕业设计论文、图表、实物样品等〕：
+\end{itemize}\\
+\SetCell{j,h,cmd=\hspace*{1.75em}}\OutcomeReq\\
+
+\hautasklisttitlefont\vspace{-\baselineskip}
+\begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+\item[4．]主要参考文献：
+\end{itemize}\\
+\setcounter{hau@ref}{0}%
+\MainRef
+\end{longtblr}
+
+\vspace{-37bp}
+\SetTblrTemplate{caption}{empty}
+\linespread{1.625}\songti\normalsize
+\begin{longtblr}{
+colspec = {Q[m,c,wd=0.46\textwidth] Q[m,j,wd=0.488\textwidth]},
+colsep = 6pt,
+rowhead = 0,
+hline{1,14,Z} = {1pt}, hline{2} = {0.5pt},
+vline{1,Z} = {1pt}, vline{2} = {14}{0.5pt},
+hspan = minimal,
+vspan = minimal,
+rows = {abovesep=6pt, belowsep=6pt},
+row{1} = {ht=0.45cm, abovesep=6pt, belowsep=0pt},
+row{Z} = {ht=3cm},
+}
+\SetCell[c=2]{h,j}
+\parbox{\linewidth}{\hautasklisttitlefont\vspace{-0.5\baselineskip}
+\begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+\item[5．]本毕业设计（论文）课题工作进度计划：
+\end{itemize}} & \\
+\zihao{4}起 \ \ 讫 \ \ 日 \ \ 期 &
+\SetCell{c}\zihao{4}工 \ \ 作 \ \ 内 \ \ 容 \\
+\FrYearA 年\FrMonthA 月\FrDayA 日\,～\,\ToYearA 年\ToMonthA 月\ToDayA 日 & \ContentA \\
+\FrYearB 年\FrMonthB 月\FrDayB 日\,～\,\ToYearB 年\ToMonthB 月\ToDayB 日 & \ContentB \\
+\FrYearC 年\FrMonthC 月\FrDayC 日\,～\,\ToYearC 年\ToMonthC 月\ToDayC 日 & \ContentC \\
+\FrYearD 年\FrMonthD 月\FrDayD 日\,～\,\ToYearD 年\ToMonthD 月\ToDayD 日 & \ContentD \\
+\FrYearE 年\FrMonthE 月\FrDayE 日\,～\,\ToYearE 年\ToMonthE 月\ToDayE 日 & \ContentE \\
+\FrYearF 年\FrMonthF 月\FrDayF 日\,～\,\ToYearF 年\ToMonthF 月\ToDayF 日 & \ContentF \\
+\FrYearG 年\FrMonthG 月\FrDayG 日\,～\,\ToYearG 年\ToMonthG 月\ToDayG 日 & \ContentG \\
+\FrYearH 年\FrMonthH 月\FrDayH 日\,～\,\ToYearH 年\ToMonthH 月\ToDayH 日 & \ContentH \\
+\FrYearI 年\FrMonthI 月\FrDayI 日\,～\,\ToYearI 年\ToMonthI 月\ToDayI 日 & \ContentI \\
+\FrYearJ 年\FrMonthJ 月\FrDayJ 日\,～\,\ToYearJ 年\ToMonthJ 月\ToDayJ 日 & \ContentJ \\
+\FrYearK 年\FrMonthK 月\FrDayK 日\,～\,\ToYearK 年\ToMonthK 月\ToDayK 日 & \ContentK \\
+\SetCell{t,l}\makecell[tl]{\noindent 所在专业审查意见：\\ \\
+\parbox[t][2\baselineskip][t]{\linewidth}{\zihao{-4}\setlength{\parindent}{2em}\MajorReviewOpinion}\\[1.25ex]\\
+\hspace*{0em}专业负责人（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\MajorSignatureA}{\MajorSignatureB}}}$\\[0.5ex]
+\hspace*{8em}\StageOneYear~~年~~\StageOneMonth~~月~~\StageOneDay~~日
+} &
+\SetCell{t,l}\makecell[tl]{\noindent 学院意见：\\ \\
+\parbox[t][2\baselineskip][t]{\linewidth}{\zihao{-4}\setlength{\parindent}{2em}\CollegeReviewOpinion}\\[1.25ex]\\
+\hspace*{0em}学院领导（签名）：$\underline{\makebox[10em][c]{\hau@signatureline{\CollegeSignatureA}{\CollegeSignatureB}}}$\\[0.5ex]
+\hspace*{9em}\StageTwoYear~~年~~\StageTwoMonth~~月~~\StageTwoDay~~日
+}
+\end{longtblr}
+\clearpage
+}
+%    \end{macrocode}
+% \iffalse
+%</taskbook-cls>
+% \fi
+%
+% \subsection{前期工作材料}
+% \label{sec:impl-prework}
+%
+% \subsubsection{页面与封面}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，上下边距 2\,cm，左 2.54\,cm、右 2.2\,cm，
+% 装订线 0.4\,cm。封面信息用固定宽度的居中列拼排，签名图片高度为
+% 0.025\cs{textwidth}；相应图片宏未定义或留空时显示姓名文字。
+%
+% \subsubsection{材料目录}
+%
+% 下半部分的目录用 \pkg{tabularray} 排版，四列宽度为 1、7.8、1、2\,cm；
+% 表头为 14\,pt 宋体加粗、行高 1\,cm，正文为 16\,pt 楷体、行高 0.68\,cm。
+% 六行材料名称直接写在类文件中，数量与备注由 \cs{QuantityA}--\cs{QuantityF}、
+% \cs{RemarkA}--\cs{RemarkF} 填入。
+%
+% \iffalse
+%<*prework-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-prework}
+[2026/12/27 0.2 Huai'an University Pre-work Materials Template]
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+\RequirePackage{geometry}
+\geometry{a4paper,top=2cm,bottom=2cm,left=2.54cm,right=2.2cm,bindingoffset=0.4cm}
+\RequirePackage{array}
+\RequirePackage{amssymb}
+\RequirePackage{tabularray}
+\RequirePackage{graphicx}
+\setmainfont{Times New Roman}
+
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+\newcommand{\hau@signature}[1]{%
+\includegraphics[height=0.025\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+\ifdefined#1
+\ifx#1\@empty\else
+\hau@signature{#1}%
+\fi
+\fi
+\ifdefined#2
+\ifx#2\@empty\else
+\hspace{6pt}\hau@signature{#2}%
+\fi
+\fi
+}
+\newcommand{\hau@coverfield}[3]{%
+\ifdefined#1
+\ifx#1\@empty
+#3%
+\else
+\hau@signatureline{#1}{#2}%
+\fi
+\else
+#3%
+\fi
+}
+
+\newcommand{\PreWorkMaterials}{%
+\thispagestyle{empty}%
+\begin{center}
+{\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[2.5em]
+{\heiti\fontsize{33pt}{41.25pt}\selectfont 毕业设计（论文）前期工作材料}\\[4em]
+\kaishu\zihao{3}
+
+\begin{tabular}{
+>{\centering\arraybackslash}m{2.5cm}%
+>{\centering\arraybackslash}m{3.6cm}%
+>{\centering\arraybackslash}m{2.2cm}%
+>{\centering\arraybackslash}m{4.0cm}}
+\kaishuBF 学生姓名： & \YourName &
+\kaishuBF 学\:\quad\:号： & \YourNumber \\
+\cline{2-2}\cline{4-4}
+\end{tabular}
+
+\par\vspace{4mm}
+\begin{tabular}{
+>{\centering\arraybackslash}m{2.5cm}%
+>{\centering\arraybackslash}m{10.65cm}}
+\kaishuBF 学\hspace{2em}院： & \YourCollege \\
+\cline{2-2}
+\end{tabular}
+
+\par\vspace{4mm}
+\begin{tabular}{
+>{\centering\arraybackslash}m{2.5cm}%
+>{\centering\arraybackslash}m{10.65cm}}
+\kaishuBF 专\hspace{2em}业： & \YourMajor \\
+\cline{2-2}
+\end{tabular}
+
+\par\vspace{4mm}
+\begin{tabular}{
+>{\centering\arraybackslash}b{4.5cm}%
+>{\centering\arraybackslash}b{8.65cm}}
+\kaishuBF 设计（论文）题目： & \PaperTitleLa \\
+\cline{2-2}
+\rule{0pt}{26pt} & \PaperTitleLb \\
+\cline{2-2}
+\end{tabular}
+
+\par\vspace{6mm}
+\begin{tabular}{
+>{\centering\arraybackslash}m{3.6cm}%
+>{\centering\arraybackslash}m{2.6cm}%
+>{\centering\arraybackslash}m{3.6cm}%
+>{\centering\arraybackslash}m{2.5cm}}
+\kaishuBF 校内指导老师： & \hau@coverfield{\SupervisorSignatureInA}{\SupervisorSignatureInB}{\SupervisorNameIn} &
+\kaishuBF 专业技术职务： & \SupervisorTitleIn \\
+\cline{2-2}\cline{4-4}
+\end{tabular}
+
+\par\vspace{4mm}
+\begin{tabular}{
+>{\centering\arraybackslash}m{3.6cm}%
+>{\centering\arraybackslash}m{2.6cm}%
+>{\centering\arraybackslash}m{3.6cm}%
+>{\centering\arraybackslash}m{2.5cm}}
+\kaishuBF 校外指导老师： & \hau@coverfield{\SupervisorSignatureOutA}{\SupervisorSignatureOutB}{\SupervisorNameOut} &
+\kaishuBF 专业技术职务： & \SupervisorTitleOut \\
+\cline{2-2}\cline{4-4}
+\end{tabular}
+\end{center}
+
+\par\vspace{1.75em}
+\begin{center}
+{\heiti\fontsize{18pt}{22.5pt}\selectfont 材 \ 料 \ 目 \ 录}\\[1em]
+\begin{tblr}{
+hlines   = {0.4pt}, hline{1,Z} = {1pt},
+vlines   = {0.4pt}, vline{1,Z} = {1pt},
+colspec  = {Q[c,wd=1cm] Q[l,wd=7.8cm] Q[c,wd=1cm] Q[c,wd=2cm]},
+row{1}   = {ht=1cm, font=\songtiBF\fontsize{14pt}{17.5pt}},
+row{2-Z} = {ht=0.68cm,font=\kaishu\fontsize{16pt}{18pt}},
+}
+{\songtiBF\fontsize{14pt}{17.5pt}序号} & \SetCell{c}
+{\songtiBF\fontsize{14pt}{17.5pt}名\hspace{2.5em}称} &
+{\songtiBF\fontsize{14pt}{17.5pt}数量} &
+{\songtiBF\fontsize{14pt}{17.5pt}备\hspace{1.2em}注} \\
+1 & 选题、审题表            & \QuantityA & \RemarkA \\
+2 & 任务书                  & \QuantityB & \RemarkB \\
+3 & 开题报告〔含文献综述〕  & \QuantityC & \RemarkC \\
+4 & 开题答辩记录表          & \QuantityD & \RemarkD \\
+5 & 外文资料翻译〔含原文〕  & \QuantityE & \RemarkE \\
+6 & 中期检查表              & \QuantityF & \RemarkF \\
+\end{tblr}
+
+\par\vspace{2.5em}
+\heiti\fontsize{16pt}{20pt}\selectfont
+\PreWorkYear\hspace{1em}年\hspace{1em}\PreWorkMonth\hspace{1em}月
+\end{center}
+}
+%    \end{macrocode}
+% \iffalse
+%</prework-cls>
+% \fi
+%
+% \subsection{开题报告}
+% \label{sec:impl-proposal}
+%
+% \subsubsection{页面设置}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，上下 2.54\,cm，左 2.5\,cm、右 2\,cm，
+% 装订线 0.5\,cm，页眉居中排开题报告标题，页码从封面之后起算。封面后的
+% 正文另用 \cs{newgeometry} 把页眉间距改为 10\,mm，正文内容以
+% 12\,bp/23.4\,bp 排版，段首缩进 2\,em。
+%
+% \subsubsection{分节与自动检查}
+%
+% 综述小标题、研究手段小标题分别由 \cs{LiteratureSubsection}、
+% \cs{ResearchSubsection} 生成，内部计数器自动打印 1.1、2.1 等编号；
+% “参考文献”与综述小节共用计数器，保证它接在综述最后一节。类内用布尔开关
+% 记录是否已进入参考文献：在它之前使用 \cs{ReferenceItem}，或在之后继续
+% 使用综述小标题，都会触发 \cs{ClassError}。参考文献条目自动编号并悬挂缩进。
+%
+% \iffalse
+%<*proposal-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-proposal}
+[2026/12/28 0.2 Huai'an University Proposal Template]
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+\RequirePackage{geometry}
+\geometry{a4paper,top=2.54cm,bottom=2.54cm,left=2.5cm,right=2cm,bindingoffset=0.5cm,headsep=20pt}
+\RequirePackage{amssymb}
+\RequirePackage{tabularray}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{fancyhdr}
+\RequirePackage{xcolor}
+\RequirePackage{enumitem}
+\RequirePackage{eso-pic}
+\RequirePackage{tikz}
+\usetikzlibrary{calc}
+\setmainfont{Times New Roman}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{\songtiBF\zihao{2}\ziju{0.5}毕业设计（论文）开题报告}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0mm}
+\fancyfoot[C]{\thepage}
+\setcounter{page}{0}
+
+%% 定义大边框（注释保留）
+\AddToShipoutPictureBG{
+  \ifnum\value{page}>0
+    \begin{tikzpicture}[overlay,remember picture]
+        \draw[line width=1.01pt,black]
+        ($(current page.south west) + (2.5cm,2.24cm)$) rectangle
+        ($(current page.north east) + (-1.5cm,-2.24cm)$);
+    \end{tikzpicture}
+  \fi
+}
+
+\newcommand{\myhrule}[4]{%
+  \par\vspace{#1}%
+  \noindent\hspace*{#2}%
+  \rule{\dimexpr\textwidth+#3}{0.5pt}%
+  \par\vspace{#4}%
+}
+
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+\newcommand{\hau@signature}[1]{%
+\includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+\ifdefined#1
+\ifx#1\@empty\else
+\hau@signature{#1}%
+\fi
+\fi
+\ifdefined#2
+\ifx#2\@empty\else
+\hspace{9pt}\hau@signature{#2}%
+\fi
+\fi
+}
+\newcommand{\hau@coverfield}[3]{%
+\ifdefined#1
+\ifx#1\@empty
+#3%
+\else
+\hau@signatureline{#1}{#2}%
+\fi
+\else
+#3%
+\fi
+}
+
+\newcounter{hau@litsec}
+\newcounter{hau@ref}
+\newcounter{hau@researchsec}
+\newif\ifhau@litrefs
+
+\newcommand{\hau@subheading}[1]{%
+  \par\vspace{3pt}%
+  {\noindent\linespread{1}\songtiBF\fontsize{12bp}{23.4bp}\selectfont #1\par}%
+  \vspace{3pt}%
+}
+
+\newcommand{\LiteratureSubsection}[1]{%
+  \ifhau@litrefs
+    \ClassError{hauthesis-proposal}{参考文献必须是第一部分的最后一节}{请将参考文献放在所有小节之后，不要在其后继续使用 \string\LiteratureSubsection。}%
+  \fi
+  \stepcounter{hau@litsec}%
+  \hau@subheading{1.\thehau@litsec\hspace{0.5em}#1}%
+}
+
+\newcommand{\LiteratureReferences}{%
+  \ifhau@litrefs
+    \ClassError{hauthesis-proposal}{参考文献章节只能出现一次}{请勿重复使用 \string\LiteratureReferences。}%
+  \fi
+  \stepcounter{hau@litsec}%
+  \hau@subheading{1.\thehau@litsec\hspace{0.5em}参考文献}%
+  \setcounter{hau@ref}{0}%
+  \hau@litrefstrue
+}
+
+\newcommand{\ReferenceItem}[1]{%
+  \ifhau@litrefs\else
+    \ClassError{hauthesis-proposal}{参考文献条目必须位于参考文献标题之后}{请先使用 \string\LiteratureReferences。}%
+  \fi
+  \par\noindent\hangindent=2em\hangafter=1
+  \stepcounter{hau@ref}%
+  \makebox[2em][l]{[\thehau@ref]}\hbox{}#1\par
+}
+
+\newcommand{\ResearchSubsection}[1]{%
+  \stepcounter{hau@researchsec}%
+  \hau@subheading{2.\thehau@researchsec\hspace{0.5em}#1}%
+}
+
+
+\newcommand{\OpenRep}{
+  \vspace*{\baselineskip}
+  %\vspace*{10pt}
+  \thispagestyle{empty}
+  \begin{center}
+    {\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[3em]
+    {\heiti\fontsize{38pt}{47.5pt}\selectfont 毕业设计（论文）开题报告}\\[7.5em]
+    \kaishu\zihao{3}
+    \begin{tblr}{
+        colspec = {
+          Q[b,j,wd=2.9cm]
+          Q[b,c,wd=3.2cm]
+          Q[b,c,wd=2.2cm]
+          Q[b,c,wd=4.0cm]
+        },
+        colsep=6pt,
+        row{1-Z} = {ht=1.05cm, abovesep=10pt, belowsep=0pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+
+      % 姓名、学号
+      \kaishuBF 学 \ 生 \ 姓 \ 名： & \YourName &
+      \kaishuBF 学\hspace{1em}号： & \YourNumber \\
+      \cline{2-2}\cline{4-4}
+
+      % 学院
+      \kaishuBF 学\hspace{2.7em}院： & \SetCell[c=3]{b,c}\YourCollege & & \\
+      \cline{2-4}
+
+      % 专业
+      \kaishuBF 专\hspace{2.7em}业： & \SetCell[c=3]{b,c}\YourMajor & & \\
+      \cline{2-4}
+
+      % 论文题目（两行）
+      \kaishuBF\scalebox{0.6}[1]{设计（论文）题目}： & \SetCell[c=3]{b,c}\PaperTitleLa & & \\
+      \cline{2-4}
+      \rule{0pt}{20pt} & \SetCell[c=3]{b,c}\PaperTitleLb & & \\
+      \cline{2-4}
+
+      % 指导老师
+      \kaishuBF\scalebox{0.8}[1]{校内指导老师}： & \SetCell[c=3]{b,c}\hau@coverfield{\SupervisorSignatureInA}{\SupervisorSignatureInB}{\SupervisorNameIn} & & \\
+      \cline{2-4}
+      \kaishuBF\scalebox{0.8}[1]{校外指导老师}： & \SetCell[c=3]{b,c}\hau@coverfield{\SupervisorSignatureOutA}{\SupervisorSignatureOutB}{\SupervisorNameOut} & & \\
+      \cline{2-4}
+
+    \end{tblr}
+
+    % 开题日期
+    \par\vspace{8em}
+    \heiti\fontsize{16pt}{20pt}\selectfont
+    \OpenYear\hspace{1em}年\hspace{1em}\OpenMonth\hspace{1em}月\hspace{1em}\OpenDay\hspace{1em}日
+  \end{center}
+
+  % 文献综述
+  \newpage
+  \newgeometry{a4paper,top=2.54cm,bottom=2.54cm,left=2.5cm,right=2cm,bindingoffset=0.5cm,headsep=10mm}
+  \zihao{4}
+  \vspace{-\baselineskip}
+  \begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+    \item[1．]结合毕业设计（论文）课题情况，根据所查阅的文献资料，
+              每人撰写2000字左右的文献综述。
+  \end{itemize}
+  \myhrule{-4mm}{-5mm}{10mm}{-3pt}
+  \par
+  \begingroup
+    \setcounter{hau@litsec}{0}%
+    \setcounter{hau@ref}{0}%
+    \hau@litrefsfalse
+    \linespread{1}\songti\fontsize{12bp}{23.4bp}\selectfont
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{0pt}%
+    \LiteratureSummary
+  \par
+  \endgroup
+
+  % 研究手段
+  \myhrule{-4mm}{-5mm}{10mm}{-3pt}
+  \zihao{4}
+  \begin{itemize}[leftmargin=0.7cm, labelsep=0pt, nosep]
+    \item[2．]本课题要研究或解决的问题和拟采用的研究手段（途径）
+  \end{itemize}
+  \myhrule{-4mm}{-5mm}{10mm}{-3pt}
+  \par
+  \begingroup
+    \setcounter{hau@researchsec}{0}%
+    \linespread{1}\songti\fontsize{12bp}{23.4bp}\selectfont
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{0pt}%
+    \ResearchTool
+  \par
+  \endgroup
+
+  % 指导教师意见
+  \newpage
+  \noindent
+  \songtiBF
+  \fontsize{14pt}{21pt}\selectfont 指导教师意见：
+  \myhrule{-6mm}{-5mm}{10mm}{-6pt}
+  \hau@subheading{对“文献综述”的评语：}
+  \begingroup
+    \linespread{1}\songti\fontsize{12bp}{23.4bp}\selectfont
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{0pt}%
+    \LiteratureSummaryReview
+  \par
+  \endgroup
+
+  % 指导教师意见：对结果的预测
+  \myhrule{-4mm}{-5mm}{10mm}{-6pt}
+  \hau@subheading{对本课题深度、广度及工作量的意见和对设计（论文）结果的预测：}
+  \begingroup
+    \linespread{1}\songti\fontsize{12bp}{23.4bp}\selectfont
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{0pt}%
+    \ResearchResultPrediction
+  \par
+  \endgroup
+
+  % 指导教师签名、日期（写开题答辩日期前2天）
+  \par\vspace{2mm}\hspace*{15em}
+  \songti\fontsize{14pt}{21pt}\selectfont
+  指导教师（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\TeacherSignatureA}{\TeacherSignatureB}}}$
+  \par\vspace{-1mm}\hspace*{21em}
+  \YearA~年\MonthA~月\DayA~日
+
+  % 专业审查意见
+  \myhrule{-4mm}{-5mm}{10mm}{-3pt}
+  \noindent\songti\fontsize{14pt}{21pt}\selectfont
+  所在专业审查意见：
+  \par
+  \begingroup
+    \linespread{1}\songti\fontsize{12bp}{23.4bp}\selectfont
+    \setlength{\parindent}{2em}%
+    \setlength{\parskip}{0pt}%
+    \MajorReviewOpinion
+  \par
+  \endgroup
+
+  % 专业负责人签名、日期（写开题答辩日期）
+  \par\vspace{2mm}\hspace*{11.5em}
+  \songti\fontsize{14pt}{21pt}\selectfont
+  专业负责人（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\MajorSignatureA}{\MajorSignatureB}}}$
+  \par\vspace{-2mm}\hspace*{21em}
+  \YearB~年\MonthB~月\DayB~日
+}
+\clearpage
+%    \end{macrocode}
+% \iffalse
+%</proposal-cls>
+% \fi
+%
+% \subsection{开题答辩记录}
+% \label{sec:impl-proposal-defense}
+%
+% \subsubsection{页面与字体}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，上下 2.5\,cm，左 2.8\,cm、右 2.7\,cm，
+% 装订线 0.3\,cm，不设页眉页脚。\cs{OpenReport} 生成整张表，标题为小二号
+% 黑体，基本信息用 \pkg{tabularray} 排版；表内文字与记录均为五号宋体，
+% 记录按 20.475\,pt 行距排版。
+%
+% \subsubsection{跨页记录框}
+%
+% 答辩记录正文放在 \pkg{tcolorbox} 盒子中，设置 \texttt{breakable} 与
+% 16.4\,cm 基准高度，内容多时会自动续页；盒子宽度是在 \cs{textwidth} 基础上
+% 补偿 13.5\,pt，边框为 1\,pt 直角边框。日期排在记录框之后。
+%
+% \iffalse
+%<*proposal-defense-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-proposal-defense}
+[2026/12/28 0.1 Huai'an University Proposal Defense Record]
+
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+\RequirePackage{geometry}
+\geometry{a4paper,top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.7cm,bindingoffset=0.3cm,headsep=20pt}
+\RequirePackage{amssymb}
+\RequirePackage{tabularray}
+\RequirePackage{array}
+\RequirePackage{graphicx}
+\RequirePackage{tcolorbox}
+\tcbuselibrary{breakable}
+\setmainfont{Times New Roman}
+\pagestyle{empty}
+
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+\newcommand{\OpenReport}{%
+  \vspace*{\baselineskip}
+  %\vspace*{10pt}
+  \thispagestyle{empty}
+  \par\noindent
+  \zihao{5}
+  序号：$\underline{~~~\SeqNum~~~}$
+  \begin{center}
+    {\heiti\zihao{-2}淮安大学\YourCollege}\\[1.25em]
+    {\heiti\zihao{-2}本科生毕业设计（论文）开题答辩记录表}\\[0.5em]
+    \songti\fontsize{10.5pt}{13.125pt}\selectfont
+    \newlength{\colwidth}
+    \setlength{\colwidth}{\dimexpr \textwidth - 12\tabcolsep \relax}
+
+    \begin{tblr}{
+        width = \textwidth,
+        colspec = {
+          Q[m,c,wd=0.15\colwidth]
+          Q[m,c,wd=0.25\colwidth]
+          Q[m,c,wd=0.10\colwidth]
+          Q[m,c,wd=0.15\colwidth]
+          Q[m,c,wd=0.10\colwidth]
+          Q[m,c,wd=0.10\colwidth]
+          Q[m,c,wd=0.15\colwidth]
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        colsep=5.75pt,
+        row{1-Z} = {ht=0.4cm, abovesep=2.5pt, belowsep=2.5pt},
+        hspan = minimal,
+        vspan = minimal, % vline{1-Z} = {4}{},
+      }
+      班~~级 & \YourClass & 姓~~名 & \YourName & 学~~号 &
+      \SetCell[c=2]{m,c} \YourNumber & \\
+      课题名称 & \SetCell[c=6]{m,c} \ProjectTitle & & & & & \\
+      答辩组成员 & \SetCell[c=4]{m,c} \Members & & & & 记~~录 & \Recorder
+    \end{tblr}
+  \end{center}
+
+  \par\vspace{4mm}\noindent\songtiBF\fontsize{12pt}{12pt}\selectfont 答辩记录
+  \par\vspace{-8pt}
+  \begin{tcolorbox}[
+      breakable,
+      height=16.4cm,
+      width=\dimexpr\textwidth+13.5pt\relax,
+      colframe=black,
+      colback=white,
+      boxrule=1pt,
+      sharp corners,
+      left=5pt, right=5pt, top=5pt, bottom=5pt,
+      fontupper=\songti\linespread{1}\fontsize{10.5pt}{20.475pt}\selectfont
+    ]
+    \Records
+  \end{tcolorbox}
+
+  \par\vspace{0pt}
+  \noindent\songti\fontsize{10.5pt}{11pt}\selectfont
+  \hfill 日期：\OpenYear 年 \OpenMonth 月 \OpenDay 日
+}
+\clearpage
+%    \end{macrocode}
+% \iffalse
+%</proposal-defense-cls>
+% \fi
+%
+% \subsection{外文资料翻译}
+% \label{sec:impl-translation}
+%
+% \subsubsection{页面与内容组织}
+%
+% 文档类基于 \cls{ctexart}，上下 2.5\,cm，左 2.8\,cm、右 2.7\,cm，装订线
+% 0.3\,cm；页眉为空，页脚居中显示页码，页码从封面之后起算。
+% \cs{EnglishTranslation} 依次排出封面、译文与原文，封面签名图片高度为
+% 0.03\cs{textwidth}，附件 1、附件 2 的正文分别由 \cs{TranslatedPaper}、
+% \cs{OriginalPaper} 提供。
+%
+% \subsubsection{原文附件}
+%
+% 类文件已加载 \pkg{pdfpages}。若 \cs{OrigEP} 给出 PDF 路径且
+% \cs{IfInsertOrigPDF} 设为 1，类文件会在附件 2 末尾用 \pkg{pdfpages} 插入
+% 整份原文；否则只排版 \cs{OriginalPaper} 中自行写入或插入的内容。
+%
+% \iffalse
+%<*translation-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-translation}
+[2026/12/28 0.1 Huai'an University Foreign-Language Translation]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{a4paper,top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.7cm,bindingoffset=0.3cm,headsep=20pt}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{xcolor}
+\usepackage{lipsum}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pdfpages}
+%%\usepackage{ifthen}
+
+%% 设置页眉、页脚样式
+\pagestyle{fancy}
+\fancyhf{}
+%%\fancyhead[C]{\songtiBF\zihao{2}\textcolor[rgb]{.5,.5,.5}{}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0mm}
+\fancyfoot[C]{\thepage}
+\setcounter{page}{0}
+
+%% 定义大边框（注释保留）
+%%\fancypage{
+%%  \ifnum\value{page}>0
+%%    \ifnum\value{page}<\LastPageNum
+%%      \setlength{\fboxsep}{0pt}   %文字与边框间距
+%%      \setlength{\fboxrule}{1pt}  %边框粗细
+%%      \setlength{\shadowsize}{0pt}%边框阴影
+%%      \shadowbox                  % 画边框
+%%    \else
+%%      \def\emptybox##1{##1}
+%%      \emptybox
+%%    \fi
+%%  \else
+%%    \def\emptybox##1{##1}
+%%    \emptybox
+%%  \fi
+%%}{}
+%%
+%%\AddToShipoutPictureBG{
+%%  \ifnum\value{page}>0
+%%    \begin{tikzpicture}[overlay,remember picture]
+%%        \draw[line width=1.01pt,black]
+%%        ($(current page.south west) + (2.5cm,2.54cm)$) rectangle
+%%        ($(current page.north east) + (-2.5cm,-2.54cm)$);
+%%    \end{tikzpicture}
+%%  \fi
+%%}
+
+%% 定义横线（注释保留）
+%%\newcommand{\myhrule}[4]{%-4mm -4mm 5mm -3pt
+%%  \par\vspace{#1}
+%%  \noindent\hspace*{#2}
+%%  \rule{\dimexpr\textwidth+#3}{0.5pt}
+%%  \par\vspace{#4}
+%%}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%% 生成外文资料翻译
+\newcommand{\EnglishTranslation}{
+  \vspace*{\baselineskip}
+  %\vspace*{10pt}
+  \thispagestyle{empty}
+  \begin{center}
+    {\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[2.5em]
+    {\heiti\fontsize{26pt}{32.5pt}\selectfont 毕业设计（论文）外文资料翻译}\\[6.5em]
+    \kaishu\zihao{3}
+    \begin{tblr}{
+        colspec = {
+          Q[b,j,wd=2.5cm]
+          Q[b,c,wd=3.4cm]
+          Q[b,c,wd=2.2cm]
+          Q[b,c,wd=4.2cm]
+        },
+        colsep=6pt,
+        row{1-Z} = {ht=0.92cm, abovesep=10pt, belowsep=0pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+
+      % 姓名、学号
+      \kaishuBF 学生姓名： & \YourName &
+      \kaishuBF 学\hspace{1em}号： & \YourNumber \\
+      \cline{2-2}\cline{4-4}
+
+      % 学院
+      \kaishuBF 学\hspace{2em}院： & \SetCell[c=3]{b,c}\YourCollege & & \\
+      \cline{2-4}
+
+      % 专业
+      \kaishuBF 专\hspace{2em}业： & \SetCell[c=3]{b,c}\YourMajor & & \\
+      \cline{2-4}
+
+      % 论文出处（两行）
+      \kaishuBF\scalebox{1.0}[1]{外文出处}： & \SetCell[c=3]{b,c}\EnglishFromA & & \\
+      \cline{2-4}
+      \kaishu\scalebox{0.9}[1]{(用外文写)}\rule{0pt}{20pt} & \SetCell[c=3]{b,c}\EnglishFromB & &
+      \\
+      \cline{2-4}
+
+      % 附件
+      \kaishuBF\scalebox{1.0}[1]{附\hspace{2em}件}： &
+      \SetCell[c=3]{b,c}1.外文资料翻译译文；2.外文原文。 & & \\
+      \cline{2-4}
+
+    \end{tblr}
+
+    \par\songti\linespread{1}\fontsize{14pt}{27.3pt}\selectfont
+    %\vspace{\baselineskip}
+    \vspace*{18mm}
+    \begin{tblr}{
+        colspec = {Q[h,j,wd=0.95\textwidth]},
+        hlines = {0pt}, hline{1,Z} = {1pt},
+        vlines = {1pt}, vline{1,Z} = {1pt},
+        row{1} = {ht=4.8cm, abovesep=5pt, belowsep=5pt},
+        row{Z} = {ht=1.5cm, abovesep=5pt, belowsep=5pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+      %\vspace{-\baselineskip}
+      \par\vspace{0mm}\noindent\songti 指导老师评语：
+      \par\vspace{1mm}\hspace{2em}\ReviewTranslatedPaper\\
+      \par\vspace{1mm}\hspace{12em}指导老师（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\SupervisorSignatureA}{\SupervisorSignatureB}}}$
+      \par\vspace{1mm}\hspace{20em}\ReviewYear\hspace{0.5em}年\hspace{0.5em}\ReviewMonth\hspace{0.5em}月\hspace{0.5em}\ReviewDay\hspace{0.5em}日
+    \end{tblr}
+  \end{center}
+  \par\vspace{-2mm}\hspace*{-1em}\fontsize{12pt}{12pt}\selectfont{\songtiBF 注}{\songti：请将该封
+  面与附件装订成册。}
+
+  % 附件1：外文资料翻译译文
+  \newpage
+  \par\vspace{-\baselineskip}
+  \noindent\songtiBF\fontsize{16pt}{20pt}\selectfont
+  附件1：外文资料翻译译文
+
+  \par\vspace{9mm}
+  \songtiBF\fontsize{12pt}{15pt}\selectfont
+  \TranslatedPaper
+
+  % 附件2：外文资料翻译原文
+  \newpage
+  \par\vspace{-\baselineskip}
+  \noindent
+  \songtiBF\fontsize{16pt}{20pt}\selectfont
+  附件2：外文原文（复印件）
+
+  \par\vspace{9mm}
+  \normalsize\songti
+  \OriginalPaper
+
+  \ifnum\IfInsertOrigPDF=1
+    \includepdf[pages=-]{\OrigEP}
+  \fi
+
+}
+\clearpage
+%    \end{macrocode}
+% \iffalse
+%</translation-cls>
+% \fi
+%
+% \subsection{中期检查表}
+% \label{sec:impl-midterm-check}
+%
+% \subsubsection{表格}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，左 2.8\,cm、右 2\,cm、上 2.4\,cm、
+% 下 2.54\,cm，不设页眉页脚。\cs{MidChkForm} 用 \pkg{tabularray} 的
+% 23 列 \texttt{tblr} 还原原表，合并单元格、行高与部分隐去的框线都直接写在
+% 表格格式中。
+%
+% \subsubsection{勾选与固定内容}
+%
+% 难易程度、工作量、外文翻译质量、学习态度、工作进度、中期汇报六项各由一个
+% 内部勾选宏按 \cs{pdfstrcmp} 的比较结果自动打“√”。任务书、开题报告两行的
+% “有”以及所在专业意见的通过结论是类文件中预先写定的固定内容，若需修改
+% 结论，应改类文件而不是主文件。
+%
+% \iffalse
+%<*midterm-check-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-midterm-check}
+[2026/12/28 0.1 Huai'an University Midterm Check Form]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 生成随机文本的宏包
+\usepackage{lipsum}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{a4paper,left=2.8cm,right=2cm,top=2.4cm,bottom=2.54cm}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{makecell}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%% 难易度(自动打勾)
+\newcommand{\ChkDifficulty}[1]{%
+  \ifnum\pdfstrcmp{#1}{\Difficulty}=0√
+  \fi
+}
+
+%% 工作量(自动打勾)
+\newcommand{\ChkWorkLoad}[1]{%
+  \ifnum\pdfstrcmp{#1}{\WorkLoad}=0√
+  \fi
+}
+
+%% 外文翻译质量(自动打勾)
+\newcommand{\ChkTranslationQuality}[1]{%
+  \ifnum\pdfstrcmp{#1}{\TranslationQuality}=0√
+  \fi
+}
+
+%% 学习态度、出勤情况(自动打勾)
+\newcommand{\ChkWorkStatus}[1]{%
+  \ifnum\pdfstrcmp{#1}{\WorkStatus}=0√
+  \fi
+}
+
+%% 工作进度(自动打勾)
+\newcommand{\ChkWorkRate}[1]{%
+  \ifnum\pdfstrcmp{#1}{\WorkRate}=0√
+  \fi
+}
+
+%% 中期工作汇报及解答问题情况(自动打勾)
+\newcommand{\ChkMidRep}[1]{%
+  \ifnum\pdfstrcmp{#1}{\MidRep}=0√
+  \fi
+}
+
+%% 生成中期检查表
+\newcommand{\MidChkForm}{
+  \thispagestyle{empty}
+  \begin{center}
+    {\kaishu\zihao{1} 淮 \ \ 安  \ \ 大 \ \ 学}\\[2.25em]
+    {\songtiBF\fontsize{25pt}{25pt} 毕业设计（论文）中期检查表}\\[1.75em]
+    \songti\zihao{-4}
+    \begin{tblr}{
+        colsep=0pt,
+        colspec = {
+          *{01}{Q[c,m,wd=2.4cm,leftsep=3pt,rightsep=3pt]} %1
+          *{01}{Q[c,m,wd=1.6cm]} %2
+          *{01}{Q[c,m,wd=0.5cm]} %3
+          *{01}{Q[c,m,wd=0.9cm]} %4
+          *{01}{Q[c,m,wd=0.4cm]} %5
+          *{01}{Q[c,m,wd=0.8cm]} %6
+          *{01}{Q[c,m,wd=0.4cm]} %7
+          *{01}{Q[c,m,wd=0.3cm]} %8
+          *{01}{Q[c,m,wd=0.6cm]} %9
+          *{01}{Q[c,m,wd=1.0cm]} %10
+          *{01}{Q[c,m,wd=0.2cm]} %11
+          *{01}{Q[c,m,wd=1.2cm]} %12
+          *{01}{Q[c,m,wd=0.2cm]} %13
+          *{01}{Q[c,m,wd=0.4cm]} %14
+          *{01}{Q[c,m,wd=0.4cm]} %15
+          *{01}{Q[c,m,wd=0.5cm]} %16
+          *{01}{Q[c,m,wd=0.6cm]} %17
+          *{01}{Q[c,m,wd=0.4cm]} %18
+          *{01}{Q[c,m,wd=0.4cm]} %19
+          *{01}{Q[c,m,wd=0.5cm]} %20
+          *{01}{Q[c,m,wd=0.5cm]} %21
+          *{01}{Q[c,m,wd=0.6cm]} %22
+          *{01}{Q[c,m,wd=1.2cm,leftsep=3pt,rightsep=3pt]} %23
+        },
+        hlines = {0.4pt}, hline{1,Z} = {1pt},
+        vlines = {0.4pt}, vline{1,Z} = {1pt},
+        row{1-7,9,11} = {ht=0.99cm},
+        row{12,14} = {ht=0.7cm},
+        row{13} = {ht=2.7cm},
+        row{15} = {ht=1.3cm},
+        % row{3-4} = {ht=0.6cm},
+        % row{5-8,11,12} = {ht=0.5cm, abovesep=0pt, belowsep=0pt},
+        % row{9-10} = {ht=3.5cm},
+        hline{13,15-17} = {0pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+      % 学生姓名、学号、指导教师
+      学生姓名 & \SetCell[c=3]{c,m}\YourName &&&
+      \SetCell[c=3]{c,m}学 \ 号  &&&
+      \SetCell[c=5]{c,m}\YourNumber &&&&&
+      \SetCell[c=6]{c,m}指导教师 &&&&&&
+      \SetCell[c=5]{c,m}\SupervisorNameIn &&&&\\
+
+      % 选题情况：难易程度、工作量
+      \SetCell[r=3,c=1]{c,m}选题情况 &
+      \SetCell[c=3]{c,m}课题名称 &&&
+      \SetCell[c=19]{c,m}\ProjectTitle &&&&&&&&&&&&&&&&&&\\ &
+      \SetCell[c=3]{c,m}难易程度 &&&
+      \SetCell[c=3]{c,m}偏难 &&&
+      \SetCell[c=4]{c,m}\ChkDifficulty{A} &&&&
+      \SetCell[c=3]{c,m}适中 &&&
+      \SetCell[c=4]{c,m}\ChkDifficulty{B} &&&&
+      \SetCell[c=3]{c,m}偏易 &&&
+      \SetCell[c=2]{c,m}\ChkDifficulty{C} &\\ &
+      \SetCell[c=3]{c,m}工作量 &&&
+      \SetCell[c=3]{c,m}较大 &&&
+      \SetCell[c=4]{c,m}\ChkWorkLoad{A} &&&&
+      \SetCell[c=3]{c,m}合理 &&&
+      \SetCell[c=4]{c,m}\ChkWorkLoad{B} &&&&
+      \SetCell[c=3]{c,m}较小 &&&
+      \SetCell[c=2]{c,m}\ChkWorkLoad{C} &\\
+
+      % 符合规范化的要求：任务书、开题报告、外文翻译质量
+      \SetCell[r=3,c=1]{c,m}符合规范化的要求 &
+      \SetCell[c=3]{c,m}任务书 &&&
+      \SetCell[c=3]{c,m}有 &&&
+      \SetCell[c=7]{c,m}√ &&&&&&&
+      \SetCell[c=4]{c,m}无 &&&&
+      \SetCell[c=5]{c,m}&&&&\\ &
+      \SetCell[c=3]{c,m}开题报告 &&&
+      \SetCell[c=3]{c,m}有 &&&
+      \SetCell[c=7]{c,m}√ &&&&&&&
+      \SetCell[c=4]{c,m}无 &&&&
+      \SetCell[c=5]{c,m}&&&&\\ &
+      \SetCell[c=3]{c,m}外文翻译质量 &&&
+      \SetCell[c=2]{c,m}优 &&
+      \SetCell[c=3]{c,m}\ChkTranslationQuality{A} &&&
+      \SetCell[c=2]{c,m}良 && \ChkTranslationQuality{B} &
+      \SetCell[c=4]{c,m}中 &&&&
+      \SetCell[c=3]{c,m}\ChkTranslationQuality{C}&&&
+      \SetCell[c=3]{c,m}差 &&& \ChkTranslationQuality{D} \\
+%%      \SetCell[c=3]{c,m}\ChkTranslationQuality{A} &&&
+%%      \SetCell[c=2]{c,m}良 &&
+%%      \SetCell[c=2]{c,m}\ChkTranslationQuality{B} &&
+%%      \SetCell[c=3]{c,m}中 &&&
+%%      \SetCell[c=2]{c,m}\ChkTranslationQuality{C} &&
+%%      \SetCell[c=3]{c,m}差 &&&
+%%      \SetCell[c=2]{c,m}\ChkTranslationQuality{D} &\\
+
+      % 学习态度、出勤情况
+      \songti\fontsize{12pt}{12pt}\selectfont 学习态度、出勤情况~~~ &
+      \SetCell[c=2]{c,m}好 &&
+      \SetCell[c=3]{c,m}\ChkWorkStatus{A} &&&
+      \SetCell[c=5]{c,m}一般 &&&&&
+      \SetCell[c=4]{c,m}\ChkWorkStatus{B} &&&&
+      \SetCell[c=5]{c,m}差 &&&&&
+      \SetCell[c=3]{c,m}\ChkWorkStatus{C}&&\\
+
+      % 工作进度
+      工作进度 &
+      \SetCell[c=2]{c,m}快 &&
+      \SetCell[c=3]{c,m}\ChkWorkRate{A} &&&
+      \SetCell[c=5]{c,m}按计划进行 &&&&&
+      \SetCell[c=4]{c,m}\ChkWorkRate{B} &&&&
+      \SetCell[c=5]{c,m}慢 &&&&&
+      \SetCell[c=3]{c,m}\ChkWorkRate{C}&&\\
+
+      % 中期工作汇报及解答问题情况
+      \SetCell[c=1]{j,m}\songti\fontsize{12pt}{12pt}\selectfont
+      中期工作汇报及解答问题情况 & 优 &
+      \SetCell[c=3]{c,m}\ChkMidRep{A} &&&
+      \SetCell[c=3]{c,m}良 &&&
+      \SetCell[c=2]{c,m}\ChkMidRep{B} &&
+      \SetCell[c=3]{c,m}中 &&&
+      \SetCell[c=4]{c,m}\ChkMidRep{C} &&&&
+      \SetCell[c=4]{c,m}差 &&&&
+      \SetCell[c=2]{c,m}\ChkMidRep{D} &\\
+
+      % 中期成绩评定
+      \SetCell[c=23]{j,m}中期成绩评定：\MidScore\\
+
+      % 指导老师意见
+      \SetCell[c=23]{j,b}指导老师意见：\\
+      \SetCell[c=23]{j,h}\hspace{2em}\ReviewComment\\
+
+      % 所在专业意见
+      \SetCell[c=23]{j,b}所在专业意见：\\
+      \SetCell[c=23]{j,h}\hspace{2em}符合毕业设计进度，审核通过！\\
+      \SetCell[c=23]{j,h}\hspace{22.3em}专业负责人（签名）：
+      $\underline{\makebox[8em][c]{\hau@signatureline{\MajorSignatureA}{\MajorSignatureB}}}$\\
+      \SetCell[c=23]{j,h}\hspace{30.75em}\MidYear~年~\MidMonth~月~\MidDay~日
+    \end{tblr}
+  \end{center}
+
+  \clearpage
+}
+%    \end{macrocode}
+% \iffalse
+%</midterm-check-cls>
+% \fi
+%
+% \subsection{指导老师评语}
+% \label{sec:impl-supervisor-review}
+%
+% \subsubsection{页面与表格}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，上下 2.5\,cm，左 2.8\,cm、右 1.8\,cm，
+% 不设页眉页脚；\cs{CommentA} 一次排出学生信息与评语。两部分都用
+% \pkg{tabularray} 排版：信息表为 5 个定宽列，评语框高 10\,cm、签名栏高
+% 1.5\,cm，评语文字为 14\,pt/23\,pt。
+%
+% \subsubsection{签名}
+%
+% 签名图片高度统一为 0.03\cs{textwidth}，支持一至两张。评语框的高度固定，
+% 篇幅过长会超出预期版面，应在编译后目视检查并删减。
+%
+% \iffalse
+%<*supervisor-review-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-supervisor-review}
+[2026/12/28 0.1 Huai'an University Supervisor Review]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{a4paper,left=2.8cm,right=1.8cm,top=2.5cm,bottom=2.5cm,headsep=20pt}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{xcolor}
+\usepackage{lipsum}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pdfpages}
+\pagestyle{empty}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%% 生成外文资料翻译
+\newcommand{\CommentA}{
+  \vspace*{-0.75\baselineskip}
+  \thispagestyle{empty}
+  \begin{center}
+    {\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[1.5em]
+    {\heiti\fontsize{22pt}{25pt}\selectfont 毕~业~设~计（论~文）评~语}\\[2.2em]
+    \songti\zihao{4}
+    \begin{tblr}{
+        colspec = {
+          Q[b,j,wd=2.95cm]
+          Q[b,c,wd=2.95cm]
+          Q[b,c,wd=0.55cm]
+          Q[b,r,wd=3.5cm]
+          Q[b,c,wd=4.5cm]
+        },
+        colsep=3pt,
+        row{1-Z} = {ht=0.92cm, abovesep=10pt, belowsep=0pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+
+      % 姓名、班级、学号
+       学生姓名：& \YourName & &
+       班级、学号：& \YourClass \\ \cline{2-2}\cline{5-5}
+       &&&& \YourNumber \\ \cline{5-5}
+
+      % 题目（两行）
+      题\hspace{2em}目：& \SetCell[c=4]{b,c}\PaperTitleLa &&& \\
+      \cline{2-5} & \SetCell[c=4]{b,c}\PaperTitleLb &&& \\ \cline{2-5}
+
+      % 综合成绩
+      综合成绩：& \SetCell[c=2]{b,c} \FinalScore &&&& \\
+      \cline{2-3}
+
+    \end{tblr}
+
+    \par\songti\fontsize{14pt}{17.5pt}\selectfont
+    \vspace*{13mm}
+    \begin{tblr}{
+        colspec = {Q[h,j,wd=0.95\textwidth]},
+        hlines = {0pt}, hline{1,Z} = {1pt},
+        vlines = {1pt}, vline{1,Z} = {1pt},
+        row{1} = {ht=10cm, abovesep=5pt, belowsep=5pt},
+        row{Z} = {ht=1.5cm, abovesep=5pt, belowsep=5pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+      %\vspace{-\baselineskip}
+      \par\vspace{0mm}\noindent\songti\fontsize{14pt}{23pt}\selectfont 指导老师评语：
+      \par\vspace{1mm}\hspace{2em}\SupervisorComment\\
+      \par\vspace{1mm}\hspace{14em}指导老师（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\SupervisorSignatureA}{\SupervisorSignatureB}}}$
+      \par\vspace{1mm}\hspace{23em}
+      \YearA\hspace{0.25em}年\hspace{0.25em}%
+      \MonthA\hspace{0.25em}月\hspace{0.25em}%
+      \DayA\hspace{0.25em}日
+    \end{tblr}
+  \end{center}
+
+}
+\clearpage
+%    \end{macrocode}
+% \iffalse
+%</supervisor-review-cls>
+% \fi
+%
+% \subsection{评阅评语、答辩小组评语}
+% \label{sec:impl-review-defense-comments}
+%
+% \subsubsection{页面与表格}
+%
+% 页面设置与指导老师评语表一致：A4 纸，上下 2.5\,cm，左 2.8\,cm、右 1.8\,cm，
+% 不设页眉页脚。\cs{CommentBC} 把两段评语放进同一个 \pkg{tabularray} 表格，
+% 依次为 10\,cm 的评阅老师评语框、1.5\,cm 签名栏、6\,cm 的答辩委员会（小组）
+% 评语框和 1.5\,cm 签名栏，两个评语框之间用 0.5\,pt 横线分隔。
+%
+% 两段评语的标签与正文均为 14\,pt/23\,pt，签名图片高度为 0.03\cs{textwidth}。
+% 与指导老师评语表一样，两个评语框的高度固定，篇幅需自行控制。
+%
+% \iffalse
+%<*review-defense-comments-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-review-defense-comments}
+[2026/12/28 0.1 Huai'an University Review and Defense Comments]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{a4paper,left=2.8cm,right=1.8cm,top=2.5cm,bottom=2.5cm,headsep=20pt}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{xcolor}
+\usepackage{lipsum}
+\usepackage{makecell}
+\usepackage{enumitem}
+\usepackage{eso-pic}
+\usepackage{tikz}
+\usetikzlibrary{calc}
+\usepackage{pdfpages}
+\pagestyle{empty}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（每个签名支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%% 生成外文资料翻译
+\newcommand{\CommentBC}{
+  \vspace*{-0.75\baselineskip}
+  \thispagestyle{empty}
+  \begin{center}
+   {\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[1.5em]
+   {\heiti\fontsize{22pt}{25pt}\selectfont 毕~业~设~计（论~文）评~语}\\[0.5em]
+    \songti\fontsize{14pt}{17.5pt}\selectfont
+    \SetTblrDefault{rowsep=0pt, abovesep=0pt, belowsep=0pt}
+    \begin{tblr}{
+        colspec = {Q[h,j,wd=0.95\textwidth]},
+        hlines = {0pt}, hline{3} = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {1pt}, vline{1,Z} = {1pt},
+        row{1} = {ht=10cm, abovesep=5pt, belowsep=5pt},
+        row{2} = {ht=1.5cm, abovesep=5pt, belowsep=5pt},
+        row{3} = {ht=6cm, abovesep=5pt, belowsep=5pt},
+        row{4} = {ht=1.5cm, abovesep=5pt, belowsep=5pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+      %\vspace{-\baselineskip}
+      \par\vspace{0mm}\noindent\songti\fontsize{14pt}{23pt}\selectfont 评阅老师评语：
+      \par\vspace{3mm}\hspace{2em}\ReviewerComment\\
+      \par\vspace{1mm}\hspace{0em}评阅老师（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\ReviewerSignatureA}{\ReviewerSignatureB}}}$
+      \par\vspace{1mm}\hspace{23em}
+      \YearB\hspace{0.25em}年\hspace{0.25em}%
+      \MonthB\hspace{0.25em}月\hspace{0.25em}%
+      \DayB\hspace{0.25em}日\\
+      \par\vspace{0mm}\noindent\songti\fontsize{14pt}{23pt}\selectfont%
+      答辩委员会（小组）评语：
+      \par\vspace{3mm}\hspace{2em}\FinalComment\\
+      \par\vspace{1mm}\hspace{0em}答辩委员会（小组）负责%
+      人（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\DefenseChairSignatureA}{\DefenseChairSignatureB}}}$
+      \par\vspace{1mm}\hspace{23em}
+      \YearC\hspace{0.25em}年\hspace{0.25em}%
+      \MonthC\hspace{0.25em}月\hspace{0.25em}%
+      \DayC\hspace{0.25em}日
+    \end{tblr}
+  \end{center}
+
+}
+\clearpage
+%    \end{macrocode}
+% \iffalse
+%</review-defense-comments-cls>
+% \fi
+%
+% \subsection{指导教师评分表}
+% \label{sec:impl-supervisor-score}
+%
+% \subsubsection{版式}
+%
+% 文档类基于 \cls{ctexart}，为容纳宽表，左右边距缩至 1.8/1.3\,cm，上下为
+% 1.8/1.4\,cm，页眉与页脚距离均为 0.8\,cm。评分表用 \pkg{tabularray} 的
+% 7 列 \texttt{tblr} 排版：四个评价项目纵向合并，12 个评分项各占一行，
+% 小计与合计由主文件算好后填入。
+%
+% \subsubsection{评分数据的读取}
+%
+% 类文件定义 \cs{xlsread}，按 \file{.xlsx}/\file{.xls}（调用本机 Excel，需
+% \texttt{--shell-escape}）、\file{.csv}、手填宏三级顺序读取，读到的数据
+% 存入 \pkg{pgfplotstable}；都失败时给出一条警告而不中断编译。模板主文件
+% 再按行取出 12 个分值，计算小计 \cs{AA}--\cs{AD} 与合计 \cs{SumA}，数值
+% 保留至多两位小数。
+%
+% \iffalse
+%<*supervisor-score-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-supervisor-score}
+[2026/12/28 0.1 Huai'an University Supervisor Score Form]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 生成随机文本的宏包
+\usepackage{lipsum}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{%
+  a4paper,
+  left=1.8cm,right=1.3cm,top=1.8cm,bottom=1.4cm,
+  headsep=0.8cm,footskip=0.8cm
+}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{makecell}
+\usepackage{pgfplotstable,xfp,siunitx}
+\usepackage{enumitem}
+
+%% 评分数据读取：三级回退，保证任何环境都能编译
+%%   第1级 Excel 直读：\TableDir/#1.xlsx（本机需装 MS Office，且编译加 --shell-escape）
+%%   第2级 CSV 直读 ：\TableDir/#1.csv （Excel/WPS 里另存为 CSV(UTF-8)，无需 Office COM）
+%%   第3级 手填评分 ：主文件中的 \def\XX{数值} 兜底（\ifscoreread 为假时生效）
+\newif\ifscoreread
+\scorereadfalse
+\newcommand\xlsread[1]{%
+  % 第1级：调用 Excel COM 将 xlsx/xls 的第一张表另存为 TempExcel.csv
+  \immediate\write18{%
+    Powershell -c "
+    $e=New-Object -ComObject Excel.Application;
+    $e.DisplayAlerts=0;
+    $e.Visible=0;
+    $f=Test-Path \TableDir/#1.xlsx;
+    if($f){%
+      $p=(Resolve-Path \TableDir/#1.xlsx).Path
+    }%
+    else{%
+      $p=(Resolve-Path \TableDir/#1.xls).Path
+    };
+  $w=$e.Workbooks.Open($p);
+  $w.Sheets(1).SaveAs((Resolve-Path .).Path+'/TempExcel.csv',6);
+  $w.Close();
+  $e.Quit();"
+  }%
+  % 第2级：直接读取评分表.csv
+  \IfFileExists{TempExcel.csv}{%
+    \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
+    \scorereadtrue
+    \immediate\write18{Powershell -c "Remove-Item TempExcel.csv -Force"}%
+  }{%
+    \IfFileExists{\TableDir/#1.csv}{%
+      \pgfplotstableread[header=false,col sep=comma]{\TableDir/#1.csv}\data
+      \scorereadtrue
+    }{%
+      \scorereadfalse
+      \PackageWarning{hyit}{未读到评分数据：\TableDir/#1.xlsx 或 .csv 均不可用，已改用手填评分}%
+    }%
+  }%
+}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%%保留(至多)两位小数
+\sisetup{
+    round-mode=places,
+    round-precision=2,
+    zero-decimal-to-integer
+}
+%%\newcommand\smartnum[1]{\num{\fpeval{#1}}}
+\newcommand\smartnum[1]{\fpeval{round((#1)*100)/100}}
+%%\newcommand\smartnum[1]{\fpeval{trunc(round((#1)*100)/100)}}
+
+%% 指导教师评分：手填（仅留作备用）
+%%\def\AAa{} % 文献调查与论证：第1项实际得分（满分5分）
+%%\def\AAb{} % 文献调查与论证：第2项实际得分（满分5分）
+%%\def\AAc{} % 文献调查与论证：第3项实际得分（满分5分）
+%%\def\AAd{} % 文献调查与论证：第4项实际得分（满分5分）
+%%\def\ABa{} % 分析、解决复杂工程问题：第1项实际得分（满分10分）
+%%\def\ABb{} % 分析、解决复杂工程问题：第2项实际得分（满分15分）
+%%\def\ABc{} % 分析、解决复杂工程问题：第3项实际得分（满分10分）
+%%\def\ABd{} % 分析、解决复杂工程问题：第4项实际得分（满分15分）
+%%\def\ACa{} % 论文规范与沟通：第1项实际得分（满分5分）
+%%\def\ACb{} % 论文规范与沟通：第2项实际得分（满分10分）
+%%\def\ACc{} % 论文规范与沟通：第3项实际得分（满分5分）
+%%\def\ADa{} % 项目管理：实际得分（满分10分）
+%%\def\AA{}  % 文献调查与论证：总实际得分（满分20分）
+%%\def\AB{}  % 分析、解决复杂工程问题：总实际得分（满分50分）
+%%\def\AC{}  % 论文规范与沟通：总实际得分（满分20分）
+%%\def\AD{}  % 指导教师评分：总实际得分（满分100分）
+
+%% 指导教师评分表
+\newcommand{\SupervisorScoreForm}{
+  \thispagestyle{empty}
+  \begin{center}
+    {\heiti\fontsize{18pt}{24pt}\selectfont 淮安大学\hspace{0.75em}\YourCollege}\\[2em]
+    {\heiti\fontsize{18pt}{24pt}\selectfont 本科生毕业设计（论文）指导教师评分表}\\[0.75em]
+     \songti\fontsize{12pt}{12pt}\selectfont
+    \begin{tblr}{
+        colsep=0pt,
+        colspec = {
+          *{01}{Q[c,m,wd=2.9cm,leftsep=3pt,rightsep=3pt]} %1
+          *{01}{Q[c,m,wd=3.0cm,leftsep=3pt,rightsep=3pt]} %2
+          *{01}{Q[c,m,wd=2.1cm,leftsep=3pt,rightsep=3pt]} %3
+          *{01}{Q[c,m,wd=2.5cm,leftsep=3pt,rightsep=3pt]} %4
+          *{01}{Q[c,m,wd=1.9cm,leftsep=1pt,rightsep=1pt]} %5
+          *{01}{Q[c,m,wd=1.8cm,leftsep=3pt,rightsep=3pt]} %6
+          *{01}{Q[c,m,wd=1.6cm,leftsep=3pt,rightsep=3pt]} %7
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        row{1-5} = {ht=0.84cm, abovesep=1pt, belowsep=1pt},
+        row{6,15,16} = {ht=0.88cm, abovesep=1pt, belowsep=1pt},
+        row{7-14} = {ht=1.29cm, abovesep=1pt, belowsep=1pt},
+        row{17} = {ht=2.3cm, abovesep=1pt, belowsep=1pt},
+        row{18} = {ht=1.1cm, abovesep=1pt, belowsep=1pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+
+      %学生信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 专业班级 &
+      \songti\fontsize{12pt}{12pt}\selectfont \YourClass &
+      \heiti\fontsize{12pt}{12pt}\selectfont 学生姓名 &
+      \songti\fontsize{12pt}{12pt}\selectfont \YourName &
+      \heiti\fontsize{12pt}{12pt}\selectfont 学\hspace{0.5em}号 &
+      \SetCell[c=2]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \YourNumber & \\
+
+      %课题信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 课题名称 &
+      \SetCell[c=6]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \ProjectTitle &&&&& \\
+
+      %校内指导教师信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 校内指导教师 &
+      \songti\fontsize{12pt}{12pt}\selectfont \SupervisorNameIn &
+      \heiti\fontsize{12pt}{12pt}\selectfont 职\hspace{0.5em}称&
+      \songti\fontsize{12pt}{12pt}\selectfont \SupervisorTitleIn &
+      \heiti\fontsize{12pt}{12pt}\selectfont 工作单位 &
+      \SetCell[c=2]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \SupervisorWhereIn & \\
+
+      %校外指导教师信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 校外指导教师 &
+      \songti\fontsize{12pt}{12pt}\selectfont \SupervisorNameOut &
+      \heiti\fontsize{12pt}{12pt}\selectfont 职\hspace{1em}称 &
+      \songti\fontsize{12pt}{12pt}\selectfont \SupervisorTitleOut &
+      \heiti\fontsize{12pt}{12pt}\selectfont 工作单位 &
+      \SetCell[c=2]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \SupervisorWhereOut & \\
+
+      %评分表头
+      \heiti\fontsize{12pt}{12pt}\selectfont 评价项目 &
+      \SetCell[c=3]{c,m} \heiti\fontsize{12pt}{12pt}\selectfont 评价内容 &&&
+      \heiti\fontsize{12pt}{12pt}\selectfont 满\hspace{0.5em}分 &
+      \heiti\fontsize{12pt}{12pt}\selectfont 实际得分 &
+      \heiti\fontsize{12pt}{12pt}\selectfont 小\hspace{0.5em}计\\
+
+      %文献调查与论证：第1项
+      \SetCell[r=4]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{文献调查与论证\\（20分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能独立调研、查阅文献，有足够的中外文文献 &&& 5 & \AAa &
+      \SetCell[r=4]{c,m}\AA \\&
+
+      %文献调查与论证：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能准确翻译外文资料，选题恰当、术语准确、语句通顺 &&& 5 & \AAb & \\&
+
+      %文献调查与论证：第3项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能科学地综合分析资料，提出多种方案，
+      并选出合理的研究方案并撰写开题报告 &&& 5 & \AAc & \\&
+
+      %文献调查与论证：第4项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能综合考虑社会、经济、环境、健康、安全、
+      法律和文化等因素对方案进行分析论证 &&& 5 & \AAd & \\
+
+      %分析、解决复杂工程问题：第1项
+      \SetCell[r=4]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{分析、解决 \\ 复杂工程问题\\（50分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      独立工作能力强，能够根据课题进展情况，
+      主动、及时对设计方案进行实施或改进 &&& 10 & \ABa &
+      \SetCell[r=4]{c,m}\AB \\&
+
+      %分析、解决复杂工程问题：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能对课题进行理论及应用分析，
+      立论正确、论据充分、结构严谨 &&& 15 & \ABb & \\&
+
+      %分析、解决复杂工程问题：第3项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能够熟练使用现代仪器、信息技术工具、工程工具和模拟软件，
+      进行设计、仿真、调试与验证 &&& 10 & \ABc & \\&
+
+      %分析、解决复杂工程问题：第4项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能结合工程应用，综合运用所学知识发现与解决实际问题，
+      按期完成规定任务 &&& 15 & \ABd & \\
+
+      %论文规范与沟通：第1项
+      \SetCell[r=3]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{论文规范与沟通\\（20分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能就课题设计相关知识与同学、老师进行有效沟通、交流 &&& 5 & \ACa &
+      \SetCell[r=3]{c,m}\AC \\&
+
+      %论文规范与沟通：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      论文内容完整、结构合理、论述详尽、文理通顺 &&& 10 & \ACb & \\&
+
+      %论文规范与沟通：第3项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      技术用语准确、图表规范，格式符合要求 &&& 5 & \ACc & \\
+
+      %项目管理
+      \heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{项目管理\\（10分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      课题实施过程完整，包含任务需求分析、方案选择与确定、课题实施与调试等，
+      在此过程中应考虑系统性价比等因素 &&& 10 & \ADa & \ADa \\
+
+      %合计
+      \SetCell[c=4]{c,m}\songtiBF\fontsize{12pt}{12pt}\selectfont
+      合\hspace{0.75em}计 &&&& 100 &
+      \SetCell[c=2]{c,m}\SumA &
+\end{tblr}
+\end{center}
+%%\par\vskip 0pt plus 0pt minus 0pt
+
+\par\vspace{0.2cm}\hspace{1em}
+\songti\fontsize{12pt}{12pt}\selectfont
+ 指导教师（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\SupervisorSignatureA}{\SupervisorSignatureB}}}$%
+\hfill
+ 日期：\YearA~年~\MonthA~月~\DayA~日~~~~~
+
+\clearpage
+}
+%    \end{macrocode}
+% \iffalse
+%</supervisor-score-cls>
+% \fi
+%
+% \subsection{评阅老师评分表}
+% \label{sec:impl-review-defense-score}
+%
+% \subsubsection{版式与取值}
+%
+% 页面、字体和表格结构与指导教师评分表相同，同样基于 \cls{ctexart}，左右
+% 边距 1.8/1.3\,cm，上下 1.8/1.4\,cm。本表为 4 个项目、10 个评分项；
+% 评分仍由 \cs{xlsread} 三级读取，主文件改取评分表第 2 列的前 10 个数据，
+% 计算小计 \cs{BA}--\cs{BD} 与合计 \cs{SumB}。
+%
+% 读取失败时使用主文件中 \cs{BAa}--\cs{BDa} 的手填备用值。第 2 列指从 0 起
+% 计数的列号 1，可与三张评分表共用同一份 CSV：三个列分别存放指导教师、
+% 评阅教师、答辩组的分数。
+%
+% \iffalse
+%<*review-defense-score-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-review-defense-score}
+[2026/12/28 0.1 Huai'an University Reviewer Score Form]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 生成随机文本的宏包
+\usepackage{lipsum}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{%
+  a4paper,
+  left=1.8cm,right=1.3cm,top=1.8cm,bottom=1.4cm,
+  headsep=0.8cm,footskip=0.8cm
+}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{makecell}
+\usepackage{pgfplotstable,xfp,siunitx}
+\usepackage{enumitem}
+
+%% 评分数据读取：三级回退，保证任何环境都能编译
+%%   第1级 Excel 直读：\TableDir/#1.xlsx（本机需装 MS Office，且编译加 --shell-escape）
+%%   第2级 CSV 直读 ：\TableDir/#1.csv （Excel/WPS 里另存为 CSV(UTF-8)，无需 Office COM）
+%%   第3级 手填评分 ：主文件中的 \def\XX{数值} 兜底（\ifscoreread 为假时生效）
+\newif\ifscoreread
+\scorereadfalse
+\newcommand\xlsread[1]{%
+  % 第1级：调用 Excel COM 将 xlsx/xls 的第一张表另存为 TempExcel.csv
+  \immediate\write18{%
+    Powershell -c "
+    $e=New-Object -ComObject Excel.Application;
+    $e.DisplayAlerts=0;
+    $e.Visible=0;
+    $f=Test-Path \TableDir/#1.xlsx;
+    if($f){%
+      $p=(Resolve-Path \TableDir/#1.xlsx).Path
+    }%
+    else{%
+      $p=(Resolve-Path \TableDir/#1.xls).Path
+    };
+  $w=$e.Workbooks.Open($p);
+  $w.Sheets(1).SaveAs((Resolve-Path .).Path+'/TempExcel.csv',6);
+  $w.Close();
+  $e.Quit();"
+  }%
+  % 第2级：直接读取评分表.csv
+  \IfFileExists{TempExcel.csv}{%
+    \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
+    \scorereadtrue
+    \immediate\write18{Powershell -c "Remove-Item TempExcel.csv -Force"}%
+  }{%
+    \IfFileExists{\TableDir/#1.csv}{%
+      \pgfplotstableread[header=false,col sep=comma]{\TableDir/#1.csv}\data
+      \scorereadtrue
+    }{%
+      \scorereadfalse
+      \PackageWarning{hyit}{未读到评分数据：\TableDir/#1.xlsx 或 .csv 均不可用，已改用手填评分}%
+    }%
+  }%
+}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%%保留(至多)两位小数
+\sisetup{
+    round-mode=places,
+    round-precision=2,
+    zero-decimal-to-integer
+}
+%%\newcommand\smartnum[1]{\num{\fpeval{#1}}}
+\newcommand\smartnum[1]{\fpeval{round((#1)*100)/100}}
+%%\newcommand\smartnum[1]{\fpeval{trunc(round((#1)*100)/100)}}
+
+%% 评阅老师评分表
+\newcommand{\ReviewerScoreForm}{
+  \thispagestyle{empty}
+  \begin{center}
+    {\heiti\fontsize{18pt}{24pt}\selectfont 淮安大学\hspace{0.75em}\YourCollege}\\[2em]
+    {\heiti\fontsize{18pt}{24pt}\selectfont 本科生毕业设计（论文）评阅老师评分表}\\[0.75em]
+     \songti\fontsize{12pt}{12pt}\selectfont
+    \begin{tblr}{
+        colsep=0pt,
+        colspec = {
+          *{01}{Q[c,m,wd=2.9cm,leftsep=3pt,rightsep=3pt]} %1
+          *{01}{Q[c,m,wd=3.0cm,leftsep=3pt,rightsep=3pt]} %2
+          *{01}{Q[c,m,wd=2.1cm,leftsep=3pt,rightsep=3pt]} %3
+          *{01}{Q[c,m,wd=2.5cm,leftsep=3pt,rightsep=3pt]} %4
+          *{01}{Q[c,m,wd=1.9cm,leftsep=1pt,rightsep=1pt]} %5
+          *{01}{Q[c,m,wd=1.8cm,leftsep=3pt,rightsep=3pt]} %6
+          *{01}{Q[c,m,wd=1.6cm,leftsep=3pt,rightsep=3pt]} %7
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        row{1-4} = {ht=0.84cm, abovesep=1pt, belowsep=1pt},
+        row{5,12,13} = {ht=1.1cm, abovesep=1pt, belowsep=1pt},
+        row{6-11} = {ht=1.68cm, abovesep=1pt, belowsep=1pt},
+        row{14} = {ht=2.3cm, abovesep=1pt, belowsep=1pt},
+        row{15} = {ht=1.2cm, abovesep=1pt, belowsep=1pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+
+      %学生信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 专业班级 &
+      \songti\fontsize{12pt}{12pt}\selectfont \YourClass &
+      \heiti\fontsize{12pt}{12pt}\selectfont 学生姓名 &
+      \songti\fontsize{12pt}{12pt}\selectfont \YourName &
+      \heiti\fontsize{12pt}{12pt}\selectfont 学\hspace{0.5em}号 &
+      \SetCell[c=2]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \YourNumber & \\
+
+      %课题信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 课题名称 &
+      \SetCell[c=6]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \ProjectTitle &&&&& \\
+
+      %评阅老师信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 评阅老师 &
+      \songti\fontsize{12pt}{12pt}\selectfont \ReviewerName &
+      \heiti\fontsize{12pt}{12pt}\selectfont 职\hspace{0.5em}称&
+      \songti\fontsize{12pt}{12pt}\selectfont \ReviewerTitle &
+      \heiti\fontsize{12pt}{12pt}\selectfont 工作单位 &
+      \SetCell[c=2]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \ReviewerWhere & \\
+
+      %评分表头
+      \heiti\fontsize{12pt}{12pt}\selectfont 评价项目 &
+      \SetCell[c=3]{c,m} \heiti\fontsize{12pt}{12pt}\selectfont 评价内容 &&&
+      \heiti\fontsize{12pt}{12pt}\selectfont 满\hspace{0.5em}分 &
+      \heiti\fontsize{12pt}{12pt}\selectfont 实际得分 &
+      \heiti\fontsize{12pt}{12pt}\selectfont 小\hspace{0.5em}计\\
+
+      %文献调查与论证：第1项
+      \SetCell[r=3]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{文献调查与论证\\（20分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能独立调研、查阅文献，有足够的中外文文献 &&& 5 & \BAa &
+      \SetCell[r=3]{c,m}\BA \\&
+
+      %文献调查与论证：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能准确翻译外文资料，选题恰当、术语准确、语句通顺 &&& 5 & \BAb & \\&
+
+      %文献调查与论证：第3项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能科学地综合分析资料，提出多种方案，
+      并选出合理的研究方案并撰写开题报告 &&& 10 & \BAc & \\
+
+      %分析、解决复杂工程问题：第1项
+      \SetCell[r=4]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{分析、解决 \\ 复杂工程问题\\（50分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能综合考虑社会、经济、环境、健康、安全、
+      法律和文化等因素对方案进行分析论证 &&& 10 & \BBa &
+      \SetCell[r=4]{c,m}\BB \\&
+
+      %分析、解决复杂工程问题：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能对课题进行理论及应用分析，
+      立论正确、论据充分、结构严谨 &&& 15 & \BBb & \\&
+
+      %分析、解决复杂工程问题：第3项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能结合工程应用，综合运用所学知识发现与解决实际问题，
+      按期完成规定任务 &&& 15 & \BBc & \\&
+
+      %分析、解决复杂工程问题：第4项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能够熟练使用现代仪器、信息技术工具、工程工具和模拟软件，
+      进行设计、仿真、调试与验证 &&& 10 & \BBd & \\
+
+      %论文规范：第1项
+      \SetCell[r=2]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{论文规范\\（20分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      论文内容完整、结构合理、论述详尽、文理通顺 &&& 10 & \BCa &
+      \SetCell[r=2]{c,m}\BC\\&
+
+      %论文规范：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      技术用语准确、图表规范，格式符合要求 &&& 10 & \BCb & \\
+
+      %项目管理
+      \heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{项目管理\\（10分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      课题实施过程完整，包含任务需求分析、方案选择与确定、课题实施与调试等，
+      在此过程中应考虑系统性价比等因素 &&& 10 & \BDa & \BD \\
+
+      %合计
+      \SetCell[c=4]{c,m}\songtiBF\fontsize{12pt}{12pt}\selectfont
+      合\hspace{0.75em}计 &&&& 100 &
+      \SetCell[c=2]{c,m}\SumB &
+\end{tblr}
+\end{center}
+%%\par\vskip 0pt plus 0pt minus 0pt
+
+\par\vspace{0.2cm}\hspace{1em}
+\songti\fontsize{12pt}{12pt}\selectfont
+ 评阅老师（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\ReviewerSignatureA}{\ReviewerSignatureB}}}$%
+\hfill
+ 日期：\YearB~年~\MonthB~月~\DayB~日~~~~~
+
+\clearpage
+}
+%    \end{macrocode}
+% \iffalse
+%</review-defense-score-cls>
+% \fi
+%
+% \subsection{毕业答辩评分表}
+% \label{sec:impl-defense-score}
+%
+% \subsubsection{版式与取值}
+%
+% 文档类基于 \cls{ctexart}，页面与另外两张评分表相同：左右 1.8/1.3\,cm，
+% 上下 1.8/1.4\,cm；表格为 4 个项目、9 个评分项，数据取评分表第 3 列的前
+% 9 个，小计 \cs{CA}--\cs{CD} 与合计 \cs{SumC} 由主文件计算。
+%
+% \subsubsection{总成绩与等级}
+%
+% 主文件按指导教师 30\%、评阅教师 30\%、答辩 40\% 合成 \cs{FinalScore}，
+% 再用 \cs{ifdim} 按 60、70、80、90 分界线得到等级字母 \cs{FinalGrade}；
+% 读到评分数据时前两项取第 1、2 列的合计，读不到时使用手填的 \cs{ScoreA}、
+% \cs{ScoreB}。类文件只负责排版，并按 \cs{FinalGrade} 在对应等级后打“√”。
+%
+% \iffalse
+%<*defense-score-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-defense-score}
+[2026/12/28 0.1 Huai'an University Defense Score Form]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 生成随机文本的宏包
+\usepackage{lipsum}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{%
+  a4paper,
+  left=1.8cm,right=1.3cm,top=1.8cm,bottom=1.4cm,
+  headsep=0.8cm,footskip=0.8cm
+}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\UseTblrLibrary{booktabs}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{makecell}
+\usepackage{pgfplotstable,xfp,siunitx}
+\usepackage{enumitem}
+
+%% 评分数据读取：三级回退，保证任何环境都能编译
+%%   第1级 Excel 直读：\TableDir/#1.xlsx（本机需装 MS Office，且编译加 --shell-escape）
+%%   第2级 CSV 直读 ：\TableDir/#1.csv （Excel/WPS 里另存为 CSV(UTF-8)，无需 Office COM）
+%%   第3级 手填评分 ：主文件中的 \def\XX{数值} 兜底（\ifscoreread 为假时生效）
+\newif\ifscoreread
+\scorereadfalse
+\newcommand\xlsread[1]{%
+  % 第1级：调用 Excel COM 将 xlsx/xls 的第一张表另存为 TempExcel.csv
+  \immediate\write18{%
+    Powershell -c "
+    $e=New-Object -ComObject Excel.Application;
+    $e.DisplayAlerts=0;
+    $e.Visible=0;
+    $f=Test-Path \TableDir/#1.xlsx;
+    if($f){%
+      $p=(Resolve-Path \TableDir/#1.xlsx).Path
+    }%
+    else{%
+      $p=(Resolve-Path \TableDir/#1.xls).Path
+    };
+  $w=$e.Workbooks.Open($p);
+  $w.Sheets(1).SaveAs((Resolve-Path .).Path+'/TempExcel.csv',6);
+  $w.Close();
+  $e.Quit();"
+  }%
+  % 第2级：直接读取评分表.csv
+  \IfFileExists{TempExcel.csv}{%
+    \pgfplotstableread[header=false,col sep=comma]{TempExcel.csv}\data
+    \scorereadtrue
+    \immediate\write18{Powershell -c "Remove-Item TempExcel.csv -Force"}%
+  }{%
+    \IfFileExists{\TableDir/#1.csv}{%
+      \pgfplotstableread[header=false,col sep=comma]{\TableDir/#1.csv}\data
+      \scorereadtrue
+    }{%
+      \scorereadfalse
+      \PackageWarning{hyit}{未读到评分数据：\TableDir/#1.xlsx 或 .csv 均不可用，已改用手填评分}%
+    }%
+  }%
+}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 图片签名（支持两张图片）
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=0.03\textwidth]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+
+%%保留(至多)两位小数
+\sisetup{
+    round-mode=places,
+    round-precision=2,
+    zero-decimal-to-integer
+}
+%%\newcommand\smartnum[1]{\num{\fpeval{#1}}}
+\newcommand\smartnum[1]{\fpeval{round((#1)*100)/100}}
+%%\newcommand\smartnum[1]{\fpeval{trunc(round((#1)*100)/100)}}
+
+%% 毕业答辩评分表
+\newcommand{\FinalScoreForm}{
+  \thispagestyle{empty}
+  \begin{center}
+    {\heiti\fontsize{18pt}{24pt}\selectfont 淮安大学\hspace{0.75em}\YourCollege}\\[2em]
+    {\heiti\fontsize{18pt}{24pt}\selectfont 本科生毕业设计（论文）毕业答辩评分表}\\[0.75em]
+     \songti\fontsize{12pt}{12pt}\selectfont
+    \begin{tblr}{
+        colsep=0pt,
+        colspec = {
+          *{01}{Q[c,m,wd=2.9cm,leftsep=3pt,rightsep=3pt]} %1
+          *{01}{Q[c,m,wd=3.0cm,leftsep=3pt,rightsep=3pt]} %2
+          *{01}{Q[c,m,wd=2.1cm,leftsep=3pt,rightsep=3pt]} %3
+          *{01}{Q[c,m,wd=2.5cm,leftsep=3pt,rightsep=3pt]} %4
+          *{01}{Q[c,m,wd=1.9cm,leftsep=1pt,rightsep=1pt]} %5
+          *{01}{Q[c,m,wd=1.8cm,leftsep=3pt,rightsep=3pt]} %6
+          *{01}{Q[c,m,wd=1.6cm,leftsep=3pt,rightsep=3pt]} %7
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        row{1-4} = {ht=0.84cm, abovesep=1pt, belowsep=1pt},
+        row{6,8,13} = {ht=0.93cm, abovesep=1pt, belowsep=1pt},
+        row{5,7,9-12} = {ht=1.25cm, abovesep=1pt, belowsep=1pt},
+        row{14} = {ht=0.99cm, abovesep=1pt, belowsep=1pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+
+      %学生信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 专业班级 &
+      \songti\fontsize{12pt}{12pt}\selectfont \YourClass &
+      \heiti\fontsize{12pt}{12pt}\selectfont 学生姓名 &
+      \songti\fontsize{12pt}{12pt}\selectfont \YourName &
+      \heiti\fontsize{12pt}{12pt}\selectfont 学\hspace{0.5em}号 &
+      \SetCell[c=2]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \YourNumber & \\
+
+      %课题信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 课题名称 &
+      \SetCell[c=6]{c,m} \songti\fontsize{12pt}{12pt}\selectfont \ProjectTitle &&&&& \\
+
+      %答辩组信息
+      \heiti\fontsize{12pt}{12pt}\selectfont 答辩组成员 &
+      \SetCell[c=4]{c,m}\songti\fontsize{12pt}{12pt}\selectfont \Members &&&&
+      \heiti\fontsize{12pt}{12pt}\selectfont 记\hspace{0.5em}录 &
+      \songti\fontsize{12pt}{12pt}\selectfont \Recorder\\
+
+      %评分表头
+      \heiti\fontsize{12pt}{12pt}\selectfont 评价项目 &
+      \SetCell[c=3]{c,m} \heiti\fontsize{12pt}{12pt}\selectfont 评价内容 &&&
+      \heiti\fontsize{12pt}{12pt}\selectfont 满\hspace{0.5em}分 &
+      \heiti\fontsize{12pt}{12pt}\selectfont 实际得分 &
+      \heiti\fontsize{12pt}{12pt}\selectfont 小\hspace{0.5em}计\\
+
+      %文献调查与论证：第1项
+      \SetCell[r=2]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{文献调查与论证\\（10分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      答辩论述时，能熟悉课题的立项依据、现状及发展趋势 &&& 5 & \CAa &
+      \SetCell[r=2]{c,m}\CA \\&
+
+      %文献调查与论证：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      准备工作充分、具备必要的报告资料 &&& 5 & \CAb & \\
+
+      %设计与过程分析：第1项
+      \SetCell[r=2]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{设计与过程分析\\（30分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      熟悉研究方案并能够实施，体现本专业基本训练内容 &&& 15 & \CBa &
+      \SetCell[r=2]{c,m}\CB \\&
+
+      %设计与过程分析：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      方案设计合理、论证充分、结论严谨、推导正确 &&& 15 & \CBb & \\
+
+      %分析与解决复杂问题：第1项
+      \SetCell[r=3]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{分析与解决复杂\\问题\\（40分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      对研究课题表述思路清晰、语言表达准确、概念清楚、
+      论点正确 &&& 10 & \CCa &
+      \SetCell[r=3]{c,m}\CC \\&
+
+      %分析与解决复杂问题：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      回答问题简明准确、有理论依据、基本概念清楚，
+      在规定的时间内完成答辩汇报 &&& 15 & \CCb & \\&
+
+      %分析与解决复杂问题：第3项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      能综合运用所学知识并结合应用解答问题，
+      体现出解决复杂工程问题的能力 &&& 15 & \CCc & \\
+
+      %论文（设计）质量：第1项
+      \SetCell[r=2]{c,m}\heiti\fontsize{12pt}{12pt}\selectfont
+      \makecell{论文（设计）\\质量\\（20分）} &
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      论文格式规范、结构严谨、文理通顺、用语准确、
+      图表清晰 &&& 15 & \CDa &
+      \SetCell[r=2]{c,m}\CD\\&
+
+      %论文（设计）质量：第2项
+      \SetCell[c=3]{j,m}\songti\fontsize{11pt}{11pt}\selectfont
+      设计工作量饱满，有应用价值 &&& 5 & \CDb & \\
+
+      %合计
+      \SetCell[c=4]{c,m}\songtiBF\fontsize{12pt}{12pt}\selectfont
+      合\hspace{0.75em}计 &&&& 100 &
+      \SetCell[c=2]{c,m}\SumC &
+\end{tblr}
+\end{center}
+%%\par\vskip 0pt plus 0pt minus 0pt
+
+\par\vspace{0cm}\noindent\hspace{0.75em}
+\songtiBF\fontsize{12pt}{12pt}\selectfont
+ 毕业设计成绩汇总：
+
+\begin{center}
+  \songtiBF\fontsize{12pt}{12pt}\selectfont
+  \begin{tblr}{
+        colsep=0pt,
+        colspec = {
+          *{01}{Q[c,m,wd=2.0cm,leftsep=3pt,rightsep=3pt]} %1
+          *{01}{Q[c,m,wd=2.0cm,leftsep=3pt,rightsep=3pt]} %2
+          *{01}{Q[c,m,wd=2.0cm,leftsep=3pt,rightsep=3pt]} %3
+          *{01}{Q[c,m,wd=2.9cm,leftsep=3pt,rightsep=3pt]} %4
+          *{01}{Q[c,m,wd=2.0cm,leftsep=1pt,rightsep=1pt]} %5
+          *{01}{Q[c,m,wd=2.9cm,leftsep=3pt,rightsep=3pt]} %6
+          *{01}{Q[c,m,wd=2.0cm,leftsep=3pt,rightsep=3pt]} %7
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        row{1-2} = {ht=0.99cm, abovesep=1pt, belowsep=1pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+      单项成绩 & 指导教师 & \ScoreA & 评阅教师 & \ScoreB & 答辩 & \ScoreC \\
+      总成绩 & \FinalScore &
+      \SetCell[c=5]{c,m} 等级：
+      优秀（\ChkFinalGrade{A}）
+      良好（\ChkFinalGrade{B}）
+      中等（\ChkFinalGrade{C}）
+      及格（\ChkFinalGrade{D}）
+      不及格（\ChkFinalGrade{E}）
+  \end{tblr}
+\end{center}
+
+\par\vspace{0.2cm}\noindent\hspace{0.75em}\songti\fontsize{9pt}{9pt}\selectfont
+ 注：
+\begin{itemize}[leftmargin=2.5em,rightmargin=1em,topsep=-0.1mm,itemsep=-1mm,labelsep=0pt]
+    \item[1、]总评成绩中，
+     指导教师评分占30\%，评阅人评分占30\%，答辩小组评分占40\%。
+    \item[2、] 90分（含）以上为优秀，80分（含）$\sim$ 89分为良好，
+     70分（含）$\sim$ 79分为中等，60分（含）$\sim$ 69分为及格，60分以下为不及格，
+     在等级后打√。
+\end{itemize}
+
+\par\vspace{0.75cm}\hspace{0.5em}\songtiBF\fontsize{10.5pt}{10.5pt}\selectfont
+ 答辩组组长（签名）：$\underline{\makebox[8em][c]{\hau@signatureline{\DefenseChairSignatureA}{\DefenseChairSignatureB}}}$%
+\hfill\songti\fontsize{10.5pt}{10.5pt}\selectfont
+ 日期：\YearC~年~\MonthC~月~\DayC~日~~~\,
+
+\clearpage
+}
+%    \end{macrocode}
+% \iffalse
+%</defense-score-cls>
+% \fi
+%
+% \subsection{毕业答辩记录表}
+% \label{sec:impl-defense-record}
+%
+% \subsubsection{表格与勾选}
+%
+% 文档类基于 \cls{ctexart}，A4 纸，左右边距 1.9\,cm、上 1.1\,cm、下 2\,cm，
+% 不设页眉页脚。\cs{FinalReport} 先排出基本信息与三项“答辩陈述评价”，
+% 评价等级由 \cs{ChkStateA}--\cs{ChkStateC} 按字母比较自动打“√”，表格均为
+% \pkg{tabularray}。
+%
+% \subsubsection{跨页记录框}
+%
+% 答辩记录正文用 \pkg{tcolorbox} 排版，设置 \texttt{breakable}、13.6\,cm 的
+% 基准高度和 \texttt{height plus} 伸缩量，内容多时自动续页；盒子宽度为
+% \cs{textwidth} 加 2.5\,pt。末尾用 \cs{enlargethispage} 留出一行余量，
+% 避免日期单独落到下一页。
+%
+% \iffalse
+%<*defense-record-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-defense-record}
+[2026/12/28 0.1 Huai'an University Defense Record Form]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 必需宏包
+\usepackage{geometry}
+\geometry{a4paper,left=1.9cm,right=1.9cm,top=1.1cm,bottom=2cm,headsep=20pt}
+\usepackage{amssymb}
+\usepackage{tabularray}
+\usepackage{array}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable}
+\usepackage{fancyhdr}
+\usepackage{fancybox}
+\usepackage{xcolor}
+\usepackage{lipsum}
+\usepackage{makecell}
+\usepackage{enumitem}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 答辩陈述评价项目自动打勾
+\newcommand{\ChkStateA}[1]{\ifnum\pdfstrcmp{#1}{\StateA}=0√\fi}
+\newcommand{\ChkStateB}[1]{\ifnum\pdfstrcmp{#1}{\StateB}=0√\fi}
+\newcommand{\ChkStateC}[1]{\ifnum\pdfstrcmp{#1}{\StateC}=0√\fi}
+
+%% 生成毕业答辩记录表（注：原版表头为宋体不加粗，已改为黑体不加粗）
+\newcommand{\FinalReport}{
+  \vspace*{\baselineskip}
+  %\vspace*{10pt}
+  \thispagestyle{empty}
+  \par\noindent
+  \zihao{5}
+  序号：$\underline{~~~\SeqNum~~~}$
+  \begin{center}
+    {\heiti\zihao{-2}淮安大学\YourCollege}\\[1.25em]
+    {\heiti\zihao{-2}本科生毕业设计（论文）毕业答辩记录表}\\[0.5em]
+    \songti\fontsize{10.5pt}{13.125pt}\selectfont
+    \newlength{\colwidth}
+    \setlength{\colwidth}{\dimexpr \textwidth - 12\tabcolsep \relax}
+
+    \begin{tblr}{
+        width = \textwidth,
+        colspec = {
+          Q[m,c,wd=0.12\textwidth]
+          Q[m,c,wd=0.19\textwidth]
+          Q[m,c,wd=0.12\textwidth]
+          Q[m,c,wd=0.13\textwidth]
+          Q[m,c,wd=0.11\textwidth]
+          Q[m,c,wd=0.11\textwidth]
+          Q[m,c,wd=0.13\textwidth]
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        colsep=3pt,
+        row{1-Z} = {ht=0.4cm, abovesep=0.5pt, belowsep=0.5pt},
+        hspan = minimal,
+        vspan = minimal, % vline{1-Z} = {4}{},
+      }
+      专业班级 & \YourClass & 学生姓名 & \YourName & 学~~号 &
+      \SetCell[c=2]{m,c} \YourNumber & \\
+      课题名称 & \SetCell[c=6]{m,c} \ProjectTitle & & & & & \\
+      答辩组成员 & \SetCell[c=4]{m,c} \Members & & & & 记~~录 & \Recorder
+    \end{tblr}
+  \end{center}
+
+  \par\vspace{3.6mm}\noindent\songtiBF\fontsize{12pt}{12pt}\selectfont
+  一、答辩陈述评价
+  \begin{center}
+    \songti\fontsize{10.5pt}{10.5pt}\selectfont
+    \vspace{-\baselineskip}
+    \vspace{-5pt}
+    \begin{tblr}{
+        colspec = {
+          Q[m,c,wd=0.597\textwidth]
+          Q[m,c,wd=0.065\textwidth]
+          Q[m,c,wd=0.065\textwidth]
+          Q[m,c,wd=0.065\textwidth]
+          Q[m,c,wd=0.065\textwidth]
+          Q[m,c,wd=0.065\textwidth]
+        },
+        hlines = {0.5pt}, hline{1,Z} = {1pt},
+        vlines = {0.5pt}, vline{1,Z} = {1pt},
+        colsep=3pt,
+        row{1-Z} = {ht=0.5cm, abovesep=2.5pt, belowsep=2.5pt},
+        hspan = minimal,
+        vspan = minimal,
+      }
+      \SetCell[r=2]{c,m}\songtiBF 评价内容 &
+      \SetCell[c=4]{c,m}\songtiBF 评价等级 &&&\\ &
+      \songtiBF 优 & \songtiBF 良 & \songtiBF 中 & \songtiBF 一般 & \songtiBF 差\\
+      \SetCell[c=1]{j,m} 答辩论述时，能够熟悉课题的立项依据、现状及发展趋势等 &
+      \ChkStateA{A} & \ChkStateA{B} & \ChkStateA{C} & \ChkStateA{D} & \ChkStateA{E} \\
+      \SetCell[c=1]{j,m} 对研究课题表述思路清晰、语言表达准确、概念清楚、论点正确 &
+      \ChkStateB{A} & \ChkStateB{B} & \ChkStateB{C} & \ChkStateB{D} & \ChkStateB{E} \\
+      \SetCell[c=1]{j,m} 准备工作充分、具备必要的报告资料，自述时间控制恰当 &
+      \ChkStateC{A} & \ChkStateC{B} & \ChkStateC{C} & \ChkStateC{D} & \ChkStateC{E} \\
+    \end{tblr}
+  \end{center}
+
+\par\vspace{3.6mm}\noindent\songtiBF\fontsize{12pt}{12pt}\selectfont
+二、答辩记录
+  \par\vspace{-6pt}
+  \begin{tcolorbox}[
+      breakable,
+      height=13.6cm,
+      height plus=\textheight,
+      width=\dimexpr\textwidth+2.5pt\relax,
+      colframe=black,
+      colback=white,
+      boxrule=1pt,
+      sharp corners,
+      left=5pt, right=5pt, top=5pt, bottom=5pt,
+      fontupper=\songti\fontsize{12pt}{15pt}\selectfont
+    ]
+    \Records
+  \end{tcolorbox}
+
+  % 避免日期单独成为下一页
+  \enlargethispage{\baselineskip}
+  \par\vspace{0pt}
+  \noindent\songti\fontsize{10.5pt}{11pt}\selectfont
+  \hspace{34.0em} 日期：\FinalYear 年 \FinalMonth 月 \FinalDay 日
+}
+\clearpage
+%    \end{macrocode}
+% \iffalse
+%</defense-record-cls>
+% \fi
+%
+% \subsection{胶装封面}
+% \label{sec:impl-binding-cover}
+%
+% \subsubsection{页面设置}
+%
+% 文档类基于 \cls{ctexart}，但用 \pkg{geometry} 单独设定 43.99\,cm $\times$
+% 29.7\,cm 的横向纸张，上下边距 1.56\,cm、左右 1.04\,cm，并关闭页眉页脚。
+% \cs{MakeBindingCover} 用三个 \env{minipage} 拼成展开页：左侧封底留白，
+% 中间是宽 1.99\,cm 的书脊，右侧封面。左右两个面板的宽度由 \cs{textwidth}
+% 减去书脊宽度后平分。
+%
+% \subsubsection{书脊}
+%
+% 书脊按班级、姓名、学号分三组：汉字逐字放入与书脊等宽的盒子中直立排列，
+% 字距 5.5\,pt；数字与字母用 \pkg{graphicx} 的 \cs{rotatebox} 整体旋转
+% $90^\circ$，组内间距 0.5\,em。三组之间留 4\,cm。整段书脊先测量高度再垂直
+% 居中，并按校名首行的字高修正基线偏差，换内容后仍能居中。
+%
+% \subsubsection{封面与签名}
+%
+% 右侧封面先排校名与标题，再用 \pkg{tabularray} 排信息表和材料目录；
+% 签名图片高度固定为 0.75\,cm，图片宏未定义或为空时显示姓名文字。
+%
+% \iffalse
+%<*binding-cover-cls>
+% \fi
+%    \begin{macrocode}
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{hauthesis-binding-cover}
+[2026/12/29 0.1 Huai'an University Binding Cover]
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{ctexart}}
+\ProcessOptions\relax
+\LoadClass[a4paper]{ctexart}
+
+%% 必需宏包
+\RequirePackage{geometry}
+\geometry{%
+  paperwidth=43.99cm,
+  paperheight=29.7cm,
+  top=1.56cm,
+  bottom=1.56cm,
+  left=1.04cm,
+  right=1.04cm,
+  nohead,
+  nofoot
+}
+\RequirePackage{fontspec}
+\setmainfont{Times New Roman}
+\RequirePackage{array}
+\RequirePackage{tabularray}
+\RequirePackage{graphicx}
+\pagestyle{empty}
+
+%% 定义加粗字体
+\newCJKfontfamily{\songtiBF}{SimSun}[FakeBold=2.0]
+\newCJKfontfamily{\kaishuBF}{KaiTi}[FakeBold=2.0]
+\newCJKfontfamily{\heitiBF}{SimHei}[FakeBold=2.0]
+
+%% 胶装展开：封底 + 书脊 + 封面
+\newlength{\hau@coverpanel}
+\setlength{\hau@coverpanel}{\dimexpr(\textwidth-1.99cm)/2\relax}
+\newlength{\hau@spinewidth}
+\setlength{\hau@spinewidth}{1.99cm}
+
+%% 书脊三部分：班级、姓名、学号；整体垂直居中，三部分之间留空
+\newlength{\hau@spinegap}
+\setlength{\hau@spinegap}{4cm}
+\newsavebox{\hau@spinecontent}
+\newsavebox{\hau@spinetmp}
+\newlength{\hau@spineoffset}
+%% 汉字逐字直立竖排；数字/字母部分旋转 90°
+\newlength{\hau@charkern}
+\setlength{\hau@charkern}{5.5pt}
+\newlength{\hau@latingap}
+\setlength{\hau@latingap}{0.5em}
+\newif\ifhau@spinefirst
+\newcommand{\hau@spineCJK}[1]{%
+  \edef\hau@spineCJK@str{#1}%
+  \ifx\hau@spineCJK@str\@empty\else
+    \hau@spinefirsttrue
+    \expandafter\@tfor\expandafter\hau@next\expandafter:\expandafter=\hau@spineCJK@str\do{%
+      \ifhau@spinefirst\hau@spinefirstfalse\else\kern\hau@charkern\fi
+      \hbox to \hau@spinewidth{\hss\hau@next\hss}%
+    }%
+  \fi
+}
+\newcommand{\hau@spineLatin}[1]{%
+  \edef\hau@spineLatin@str{#1}%
+  \ifx\hau@spineLatin@str\@empty\else
+    \kern\hau@latingap
+    \hbox to \hau@spinewidth{\hss\rotatebox{-90}{\hau@spineLatin@str}\hss}%
+  \fi
+}
+\newcommand{\hau@spinegroup}[2]{%
+  \vbox{%
+    \offinterlineskip
+    \kaishu\fontsize{14pt}{16pt}\selectfont
+    \hau@spineCJK{#1}%
+    \hau@spineLatin{#2}%
+  }%
+}
+\newcommand{\hau@makespine}{%
+  % 量出封面首行基线距正文顶部的距离，用于真正居中
+  \sbox{\hau@spinetmp}{\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}%
+  \setlength{\hau@spineoffset}{\ht\hau@spinetmp}%
+  \sbox{\hau@spinecontent}{%
+    \vbox{%
+      \offinterlineskip
+      \hau@spinegroup{\YourClassA}{\YourClassB}%
+      \kern\hau@spinegap
+      \hau@spinegroup{\YourName}{}%
+      \kern\hau@spinegap
+      \hau@spinegroup{学号}{\YourNumber}%
+    }%
+  }%
+  \vspace*{\dimexpr(\textheight-\ht\hau@spinecontent-\dp\hau@spinecontent)/2-\hau@spineoffset\relax}%
+  \usebox{\hau@spinecontent}%
+}
+
+%% 指导教师栏：支持文字或签名图片（A、B 两张可选）
+\newlength{\hau@signatureheight}
+\setlength{\hau@signatureheight}{0.75cm}
+\newcommand{\hau@signature}[1]{%
+  \includegraphics[height=\hau@signatureheight]{#1}%
+}
+\newcommand{\hau@signatureline}[2]{%
+  \ifdefined#1
+  \ifx#1\@empty\else
+  \hau@signature{#1}%
+  \fi
+  \fi
+  \ifdefined#2
+  \ifx#2\@empty\else
+  \hspace{9pt}\hau@signature{#2}%
+  \fi
+  \fi
+}
+\newcommand{\hau@coverfield}[3]{%
+  \ifdefined#1
+  \ifx#1\@empty
+  #3%
+  \else
+  \hau@signatureline{#1}{#2}%
+  \fi
+  \else
+  #3%
+  \fi
+}
+
+\newcommand{\MakeBindingCover}{%
+  \thispagestyle{empty}%
+  \noindent
+  % 左侧封底（留白）
+  \begin{minipage}[t]{\hau@coverpanel}
+    \mbox{}
+  \end{minipage}%
+  % 中间书脊
+  \begin{minipage}[t]{\hau@spinewidth}
+    \hau@makespine
+  \end{minipage}%
+  % 右侧封面
+  \begin{minipage}[t]{\hau@coverpanel}
+    \centering
+    {\kaishu\fontsize{26pt}{32.5pt}\selectfont 淮 \ 安 \ 大 \ 学}\\[0.95em]
+    {\heiti\fontsize{33pt}{41.25pt}\selectfont 毕业设计（论文）工作材料}\\[3.4em]
+    \kaishu\zihao{3}%
+    \begin{tblr}{
+        colspec={
+          Q[b,c,wd=5.5cm]
+          Q[b,c,wd=2.3cm]
+          Q[b,c,wd=1.8cm]
+          Q[b,c,wd=3.5cm]
+        },
+        colsep=6pt,
+        row{1-Z}={ht=0.68cm, abovesep=3.8pt, belowsep=0pt},
+        hspan=minimal,
+        vspan=minimal
+      }
+      \kaishuBF 学生姓名： & \YourName & \kaishuBF 学\hspace{0.5em}号： & \YourNumber \\
+      \cline{2-2}\cline{4-4}
+      \kaishuBF 学\hspace{2em}院： & \SetCell[c=3]{b,c}\YourCollege && \\
+      \cline{2-4}
+      \kaishuBF 专\hspace{2em}业： & \SetCell[c=3]{b,c}\YourMajor && \\
+      \cline{2-4}
+      \kaishuBF 设计（论文）题目： & \SetCell[c=3]{b,c}\PaperTitleLa && \\
+      \cline{2-4}
+      & \SetCell[c=3]{b,c}\PaperTitleLb && \\
+      \cline{2-4}
+      \kaishuBF 校内指导教师： & \SetCell[c=3]{b,c}\hau@coverfield{\SupervisorSignatureInA}{\SupervisorSignatureInB}{\SupervisorNameIn} && \\
+      \cline{2-4}
+      \kaishuBF 校外指导教师： & \SetCell[c=3]{b,c}\hau@coverfield{\SupervisorSignatureOutA}{\SupervisorSignatureOutB}{\SupervisorNameOut} && \\
+      \cline{2-4}
+    \end{tblr}
+
+    \par\vspace{1.55em}
+    {\heiti\fontsize{18pt}{22.5pt}\selectfont 材 \ 料 \ 目 \ 录}\par\vspace{0.4em}
+    \songti\fontsize{14pt}{18.5pt}\selectfont
+    \begin{tblr}{
+        stretch=0,
+        hlines={0.4pt}, hline{1,Z}={1pt},
+        vlines={0.4pt}, vline{1,Z}={1pt},
+        colspec={
+          Q[c,m,wd=1.1cm]
+          Q[c,m,wd=2.4cm]
+          Q[l,m,wd=5.8cm]
+          Q[c,m,wd=1.2cm]
+          Q[c,m,wd=2.6cm]
+        },
+        colsep=3pt,
+        row{1}={ht=0.65cm, abovesep=0pt, belowsep=0pt, font=\songti\fontsize{14pt}{18.5pt}\selectfont},
+        row{2-Z}={ht=0.65cm, abovesep=0pt, belowsep=0pt, font=\kaishu\fontsize{14pt}{12pt}\selectfont},
+        hspan=minimal,
+        vspan=minimal
+      }
+      {\songtiBF 序号} & \SetCell[c=2]{c,m}{\songtiBF 名\hspace{3em}称} && {\songtiBF 数量} & {\songtiBF 备\hspace{1em}注} \\
+      \SetCell[r=7]{c,m} 1 &
+      \SetCell[r=7]{c,m} 毕业设计\newline（论文）\newline 前期工作\newline 材料 &
+      前期工作材料封面 & 1 & \\
+      & & 选题、审题表 & 1 & \\
+      & & 任务书 & 1 & \\
+      & & 开题报告〔含文献综述〕 & 1 & \\
+      & & 开题答辩记录表 & 1 & \\
+      & & 外文资料翻译〔含原文〕 & 1 & \\
+      & & 中期检查表 & 1 & \\
+      \SetCell[r=6]{c,m} 2 &
+      \SetCell[r=6]{c,m} 毕业设计\newline（论文）\newline 后期工作\newline 材料 &
+      毕业设计（论文）封面 & 1 & \\
+      & & 指导教师、评阅教师、\newline 答辩组评语 & 1 & \\
+      & & 指导教师、评阅教师、\newline 答辩组评分表 & 1 & \\
+       & & 毕业答辩记录表 & 1 & \\
+      & & 毕业设计（论文） & 1 & \\
+      & & 毕业设计（论文）查重报\newline 告单（简洁版） & 1 & \\
+    \end{tblr}
+
+    \par\vspace{1.1em}
+    {\heiti\fontsize{16pt}{20pt}\selectfont
+      \PaperYear\hspace{0.8em}年\hspace{0.8em}\PaperMonth\hspace{0.8em}月}
+  \end{minipage}%
+}
+%    \end{macrocode}
+% \iffalse
+%</binding-cover-cls>
+% \fi
+%
+% \iffalse
+%    \begin{macrocode}
+%<*dtx-style>
+\ProvidesPackage{dtx-style}
+\RequirePackage{hypdoc}
+\RequirePackage{booktabs}
+\RequirePackage{longtable}
+\RequirePackage{graphicx}
+\RequirePackage{ctex}
+\RequirePackage{amsmath}
+\RequirePackage{unicode-math}
+\RequirePackage{fontspec}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{listings}
+\RequirePackage{enumitem}
+\RequirePackage{metalogo}
+\RequirePackage{fancyhdr}
+\RequirePackage{hypdoc}
+\RequirePackage{metalogo}
+\RequirePackage{marginnote}
+\RequirePackage[
+	top=2.5cm, bottom=2.5cm,
+	left=4cm, right=2cm,
+	headsep=3mm]{geometry}
+
+\hypersetup{
+	pdflang     = zh-CN,
+	pdftitle    = {HAUThesis：淮安大学学位论文模板},
+	pdfauthor   = {程世轩},
+	pdfsubject  = {淮安大学学位论文模板使用说明},
+	pdfkeywords = {论文模板; 淮安大学; 使用说明},
+	pdfdisplaydoctitle = true,
+	bookmarksdepth = 4
+}%
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+\renewcommand\paragraph{%
+	\@startsection{paragraph}{4}{\z@}%
+		{3.25ex \@plus 1ex \@minus .2ex}%
+		{1ex \@plus .2ex}%
+		{\normalfont\normalsize\bfseries}}
+
+\setmainfont[
+	Extension      = .otf,
+	UprightFont    = *-regular,
+	BoldFont       = *-bold,
+	ItalicFont     = *-italic,
+	BoldItalicFont = *-bolditalic,
+]{texgyretermes}
+\setsansfont[
+	Extension      = .otf,
+	UprightFont    = *-regular,
+	BoldFont       = *-bold,
+	ItalicFont     = *-italic,
+	BoldItalicFont = *-bolditalic,
+]{texgyreheros}
+\setmonofont{Consolas}[
+	Scale     = MatchLowercase,
+	Ligatures = CommonOff,
+]
+
+\unimathsetup{
+	math-style=ISO,
+	bold-style=ISO,
+}
+
+\IfFontExistsTF{XITSMath-Regular.otf}{
+	\setmathfont[
+		Extension    = .otf,
+		BoldFont     = XITSMath-Bold,
+		StylisticSet = 8,
+	]{XITSMath-Regular}
+	\setmathfont[range={cal,bfcal},StylisticSet=1]{XITSMath-Regular.otf}
+}{
+	\setmathfont[
+		Extension    = .otf,
+		BoldFont     = *bold,
+		StylisticSet = 8,
+	]{xits-math}
+	\setmathfont[range={cal,bfcal},StylisticSet=1]{xits-math.otf}
+}
+
+\DeclareDocumentCommand{\option}{m}{\textsf{#1}}
+\DeclareDocumentCommand{\env}{m}{\texttt{#1}}
+\DeclareDocumentCommand{\pkg}{m}{\textsf{#1}}
+\DeclareDocumentCommand{\cls}{m}{\textsf{#1}}
+\DeclareRobustCommand\file{\nolinkurl}
+
+\definecolor{haucolor}{HTML}{005BA0}
+\colorlet{hau@macro}{blue!80!black}
+\colorlet{hau@env}{cyan!70!blue}
+\colorlet{hau@option}{green!45!black}
+\colorlet{hau@entry}{purple}
+\patchcmd{\PrintMacroName}{\MacroFont}{\strut\MacroFont\bfseries\color{hau@macro}}{}{}
+\patchcmd{\PrintDescribeMacro}{\MacroFont}{\strut\MacroFont\bfseries\sffamily\color{hau@macro}}{}{}
+\patchcmd{\PrintDescribeEnv}{\MacroFont}{\strut\MacroFont\bfseries\sffamily\color{hau@env}}{}{}
+\patchcmd{\PrintEnvName}{\MacroFont}{\strut\MacroFont\bfseries\color{hau@env}}{}{}
+\newcommand{\entry}[1]{%
+  \leavevmode{\strut}%
+  \marginpar{\raggedleft\bfseries\sffamily\color{hau@entry}\vspace*{-0.5\baselineskip}#1}%
+	\index{#1@\string#1}%
+}
+
+
+\lstdefinestyle{lstStyleBase}{%
+	 basicstyle=\small\ttfamily,
+	 aboveskip=\medskipamount,
+	 belowskip=\medskipamount,
+	 lineskip=0pt,
+	 boxpos=c,
+	 showlines=false,
+	 extendedchars=true,
+	 upquote=true,
+	 tabsize=2,
+	 showtabs=false,
+	 showspaces=false,
+	 showstringspaces=false,
+	 numbers=none,
+	 linewidth=\linewidth,
+	 xleftmargin=4pt,
+	 xrightmargin=0pt,
+	 resetmargins=false,
+	 breaklines=true,
+	 breakatwhitespace=false,
+	 breakindent=0pt,
+	 breakautoindent=true,
+	 %columns=flexible,
+	 %basewidth=0.6em,
+	 keepspaces=true,
+	 gobble=4,
+	 framesep=3pt,
+	 rulesep=1pt,
+	 framerule=1pt,
+	 backgroundcolor=\color{gray!5},
+	 stringstyle=\color{green!40!black!100},
+	 keywordstyle=\bfseries\color{blue!50!black},
+	 commentstyle=\slshape\color{black!60}}
+
+\lstdefinestyle{lstStyleShell}{%
+	 style=lstStyleBase,
+	 frame=l,
+	 rulecolor=\color{purple},
+	 language=bash}
+
+\lstdefinestyle{lstStyleLaTeX}{%
+	 style=lstStyleBase,
+	 frame=single,
+	 frameround=tttt,
+	 rulecolor=\color{cyan!70!blue},
+	 language=[LaTeX]TeX}
+
+\lstnewenvironment{latex}{\lstset{style=lstStyleLaTeX}}{}
+\lstnewenvironment{shell}{\lstset{style=lstStyleShell}}{}
+
+\setlist{nosep}%去掉列表条目间及列表前后的垂直间距
+
+\g@addto@macro\UrlBreaks{%
+	\do0\do1\do2\do3\do4\do5\do6\do7\do8\do9%
+	\do\A\do\B\do\C\do\D\do\E\do\F\do\G\do\H\do\I\do\J\do\K\do\L\do\M
+	\do\N\do\O\do\P\do\Q\do\R\do\S\do\T\do\U\do\V\do\W\do\X\do\Y\do\Z
+	\do\a\do\b\do\c\do\d\do\e\do\f\do\g\do\h\do\i\do\j\do\k\do\l\do\m
+	\do\n\do\o\do\p\do\q\do\r\do\s\do\t\do\u\do\v\do\w\do\x\do\y\do\z
+}
+\Urlmuskip=0mu plus 0.1mu
+
+\DeclareDocumentCommand{\githubuser}{m}{\href{https://github.com/#1}{@#1}}
+\def\hauthesis{\textsc{Hau}\-\textsc{Thesis}}
+%</dtx-style>
+%    \end{macrocode}
+% \fi
+%
+% \Finale
+%
+\endinput

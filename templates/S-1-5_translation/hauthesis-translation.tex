@@ -1,0 +1,112 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业设计（论文）外文资料翻译
+
+\documentclass[12pt]{hauthesis-translation}
+
+\def\YourName{某某某}          % 学生姓名
+\def\YourNumber{112300000000}  % 学号
+\def\YourCollege{数理学院}     % 所在学院
+\def\YourMajor{金融数学}       % 所学专业
+
+%===============================================%
+%              外文资料翻译封面                 %
+%===============================================%
+\def\EnglishFromA{First line}       % 外文出处行1
+\def\EnglishFromB{Second line}       % 外文出处行2
+\def\ReviewYear{2027}           % 评阅时间(年)
+\def\ReviewMonth{3}            % 评阅时间(月)
+\def\ReviewDay{1}              % 评阅时间(日)
+\def\OrigEP{RFs/S-1-5_原文.pdf} % 外文原文路径
+\def\IfInsertOrigPDF{0}         % 1/0是否额外插入PDF原文
+
+% 指导老师签名图片（第一张）
+\def\SupervisorSignatureA{figures/name0.png}
+% 指导老师签名图片（第二张；只放一张时留空或删除本行）
+\def\SupervisorSignatureB{figures/name1.png}
+%===============================================%
+%              外文翻译注意事项                 %
+%-----------------------------------------------%
+% 1. 标题：3号黑体，居中                        %
+% 2. 正文：小4号宋体，1.5倍行距                 %
+% 3. 要求：不少于3000汉字                       %
+% 4. 外文中的作者、单位信息：无需翻译           %
+% 5. 外文中的参考文献：无需翻译                 %
+%===============================================%
+
+% 指导老师评语
+\def\ReviewTranslatedPaper{
+  某某某同学……
+  注意：适当调整评语字数（不太多也不太少），
+  使内容不要超页！\par
+  \textcolor{red}{（如果有校内、校外指导老师的，均需签名）}
+}
+
+% 外文翻译全文
+\def\TranslatedPaper{%
+\begingroup
+  % ===== 第一篇 =====
+  {
+    \heitiBF\fontsize{16pt}{20pt}\selectfont
+    \begin{center}
+      译文标题1
+    \end{center}
+  }
+  {
+    \songti\linespread{1}\fontsize{12pt}{23.4pt}\selectfont
+    \par
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试。
+    \par
+    \noindent\textcolor{red}{（要求不少于3000汉字）}
+    \par
+    \noindent\textcolor{red}{（外文中作者、单位信息无需翻译；外文中参考文献无需翻译）}
+    \par
+  }
+
+  % ===== 第二篇 =====
+  {
+    \heitiBF\fontsize{16pt}{20pt}\selectfont
+    \begin{center}
+      译文标题2
+    \end{center}
+  }
+  {
+    \songti\linespread{1}\fontsize{12pt}{23.4pt}\selectfont
+    \par
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试
+    测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试。
+    \par
+    \noindent\textcolor{red}{（要求不少于3000汉字）}
+    \par
+    \noindent\textcolor{red}{（外文中作者、单位信息无需翻译；外文中参考文献无需翻译）}
+    \par
+  }
+\endgroup
+}
+
+% 附件2：外文原文（复印件）
+\def\OriginalPaper{
+  测试内容测试内容测试内容测试内容测试内容测试内容测试内容
+  测试内容测试内容测试内容测试内容测试内容测试内容测试内容
+  测试内容测试内容测试内容测试内容测试内容测试内容测试内容
+  测试内容测试内容测试内容测试内容测试内容测试内容测试内容
+  \par
+  \noindent\textcolor{red}{（网络查阅的资料可以直接打印,直接include即可）}
+  \par\vspace{1em}
+  \noindent\textcolor{red}{（提示，下页原文由AI临时生成，仅供参考！）}
+  \par
+  \includepdf[pages=-]{./RFs/S-1-5_原文.pdf}
+}
+
+\begin{document}
+\EnglishTranslation
+\end{document} 

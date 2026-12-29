@@ -1,0 +1,52 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业设计（论文）选题、审题表
+
+\documentclass[12pt]{hauthesis-topic-review}
+
+\def\TopicCollege{数理学院} % 学院
+\def\FitMajor{金融数学} % 专业
+\def\TopicName{申报课题名称} % 申报课题名称
+\def\SupervisorNameIn{某某某} % 校内指导老师
+\def\SupervisorTitleIn{教授} % 校内指导老师专业技术职务
+\def\SupervisorNameOut{/} % 校外指导老师
+\def\SupervisorTitleOut{/} % 校外指导老师专业技术职务
+\def\TopicNature{C} % 课题性质（A、B、C、D、E、F）
+\def\TopicSource{D} % 课题来源（A、B、C、D、E）
+\def\TopicType{B} % 课题类型（A、B、C、D）
+\def\TopicProcess{E} % 完成课题需要的实践过程（A、B、C、D、E）
+\def\TopicIntroduction{% 课题简介
+\fontsize{12pt}{15.6pt}\selectfont{}% 
+  随着自动驾驶技术不断向高阶功能演进，
+  自主泊车作为低速场景下确定性最高、落地最快的功能之一，
+  受到广泛关注。泊车过程要求在狭小空间内准确判断可通行区域、
+  障碍物与车位边界，对感知的精度与实时性要求较高；
+  而车载计算资源有限，复杂的感知方案难以稳定运行。
+  采用鸟瞰图（BEV）表征构建环境感知，
+  将传感器数据映射至统一栅格并输出环境语义信息，
+  据此支撑车位判断与泊车轨迹规划等任务，实现自主泊车。
+}
+\def\TopicRequirement{% 设计（论文）要求（应具备的条件）
+\fontsize{12pt}{15.6pt}\selectfont{}%
+\noindent 1、查阅相关的技术资料，完成文献综述以及相关外文资料的翻译工作；
+\par\noindent 2、构建泊车场景数据集与仿真环境，完成感知算法的训练与验证；
+\par\noindent 3、研究 BEV 语义栅格融合方法，并实现车位判断、泊车轨迹规划与跟踪控制，
+完成泊车验证；
+\par\noindent 4、按照淮安大学毕业设计（论文）的要求，完成正文不少于 1 万字的毕业论文的撰写。
+}
+\def\WorkLoad{B} % 工作量：大（A）、适中（B）、小（C）
+\def\Difficulty{B} % 难度：难（A）、适中（B）、易（C）
+\def\TopicYear{2026}
+\def\TopicMonth{11}
+\def\TopicDay{24}
+\def\MajorReviewOpinion{ % 所在专业审定意见
+该毕业设计（论文）选题要求明确，符合本专业人才培养要求，同意选题。
+}
+\def\MajorSignatureA{figures/name0.png} % 专业负责人签名图片（第一张）
+\def\MajorSignatureB{figures/name1.png} % 专业负责人签名图片（第二张；只放一张时留空或删除本行）
+
+\begin{document}
+
+\MakeTopicForm
+
+\end{document}

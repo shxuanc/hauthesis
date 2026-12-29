@@ -1,0 +1,159 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业设计（论文）任务书
+
+\documentclass[12pt]{hauthesis-taskbook}
+
+\def\YourName{某某某}
+\def\YourNumber{112300000000}
+\def\YourCollege{数理学院}
+\def\YourMajor{金融数学}
+\def\PaperTitleLa{标题第一行}
+\def\PaperTitleLb{标题第二行}
+\def\FrYear{2027}
+\def\FrMonth{01}
+\def\FrDay{11}
+\def\ToYear{2027}
+\def\ToMonth{06}
+\def\ToDay{19}
+\def\PaperSite{淮安大学}
+% \def\SupervisorNameIn{某某某} % 校内指导老师文字；改用文字显示时取消本行注释，并注释下方签名图片设置
+\def\SupervisorNameOut{/}
+% \def\MajorResp{某某某} % 封面专业负责人文字；改用文字显示时取消本行注释，并注释下方封面签名图片设置
+\def\SupervisorSignatureInA{figures/name0.png} % 校内指导老师签名图片（第一张）
+\def\SupervisorSignatureInB{} % 校内指导老师签名图片（第二张；只放一张时留空或删除本行）
+% \def\SupervisorSignatureOutA{figures/name1.png} % 校外指导老师签名图片（第一张）；改用图片时取消本行注释
+% \def\SupervisorSignatureOutB{} % 校外指导老师签名图片（第二张；只放一张时留空或删除本行）
+\def\MajorRespSignatureA{figures/name1.png} % 封面专业负责人签名图片（第一张）
+\def\MajorRespSignatureB{} % 封面专业负责人签名图片（第二张；只放一张时留空或删除本行）
+\def\ProPlanYear{2027}
+\def\ProPlanMonth{01}
+\def\ProPlanDay{11}
+\def\LastPageNum{3}
+
+\def\PlanPurpose{
+本课题面向室内及低速园区环境下的自主泊车需求，
+以小型移动小车为实验平台，研究基于BEV环境感知的自主泊车方法。
+通过对车载感知信息的处理与统一环境表示，
+识别可通行区域、障碍物和车位等关键环境要素，
+完成车位检测与可泊性判断，并在此基础上实现泊车路径规划、
+轨迹跟踪与实车控制，使小车能够自主完成泊入动作。
+通过本课题，培养学生调查研究、文献阅读、方案设计、
+算法实现、实验测试和论文撰写能力，
+提高综合运用专业知识解决工程问题的能力，
+培养严谨的科学态度和独立工作的能力。
+}
+
+\def\PlanContReq{
+泊车场景空间狭窄、障碍物密集，对感知精度与实时性要求较高；
+BEV环境感知能够将车载感知信息统一到俯视空间，
+是提升自主泊车系统环境理解与决策能力的重要技术手段。
+\par
+\qquad（1）查阅15篇以上与本课题相关的技术资料，完成文献综述、展开开题报告工作；
+\par
+\qquad（2）熟悉并掌握BEV环境感知、视觉图像处理、语义分割、路径规划与轨迹跟踪控制等相关理论知识与测试技术；
+\par
+\qquad（3）完成基于BEV环境感知的自主泊车系统设计；
+\par
+\qquad（4）翻译与本设计课题相关的英文文献，译文不少于3000字；
+\par
+\qquad（5）按照淮安大学毕业设计（论文）的要求，对课题研究现状、研究过程进行详细阐述，对课题研究成果进行总结，书写正文不少于1万字、查重率低于30%的毕业论文。
+
+}
+
+\def\OutcomeReq{
+  设计内容要实现任务书中下达的要求。
+  \par\hspace*{1.75em}
+  论文书写要求层次清楚、说理透彻、简明扼要。
+  \par\hspace*{1.75em}
+  毕业设计（论文）总字数原则上不少于10000字。\textcolor{red}{（根据专业具体要求自行修改）}
+  \par\hspace*{1.75em}
+  原则上，知网查重重复率：理工类论文$\leqslant 30\%$，
+  经管文法类论文$\leqslant 25\%$；
+  推荐校优秀毕业设计（论文）$\leqslant 15\%$。\textcolor{red}{（按照专业选填）}
+}
+
+\newcommand{\MainRef}{%
+  \RefItem{时培成,董心龙,杨爱喜,等.面向自动驾驶的BEV感知算法研究进展[J].华中科技大学学报(自然科学版),2025,53(5):104-127.DOI:10.13245/j.hust.250099.}%
+  \RefItem{PHILION J, FIDLER S. Lift, splat, shoot: Encoding images from arbitrary camera rigs by implicitly unprojecting to 3D[C]//Computer Vision – ECCV 2020. Springer, 2020: 194-210.}%
+  \RefItem{汪博文,王亚飞,罗阿彤,等.基于鸟瞰图融合表示的端到端自动驾驶系统研究综述[J].汽车工程学报,2025,15(5):621-637.}%
+  \RefItem{LI Z, WANG W, LI H, et al. BEVFormer: Learning bird's-eye-view representation from multi-camera images via spatiotemporal transformers[C]//Computer Vision – ECCV 2022. Springer, 2022: 1-18.}%
+  \RefItem{周松燃,卢烨昊,励雪巍,等.车路两端纯视觉鸟瞰图感知研究综述[J].中国图象图形学报,2024,29(5):1169-1187.}%
+  \RefItem{彭湃,耿可可,王子威,等.智能汽车环境感知方法综述[J].机械工程学报,2023,59(20):281-303.}%
+  \RefItem{LI Y, GE Z, YU Z, et al. BEVDepth: Acquisition of reliable depth for multi-view 3D object detection[C]//Proceedings of the AAAI Conference on Artificial Intelligence. 2023, 37(2): 1477-1485.}%
+  \RefItem{金祖亮,隗寒冰,Zheng Liu,等.基于局部窗口交叉注意力的轻量型语义分割[J].汽车工程,2023,45(9):1617-1625.DOI:10.19562/j.chinasae.qcgc.2023.09.010.}%
+  \RefItem{LIU Z, TANG H, AMINI A, et al. BEVFusion: Multi-task multi-sensor fusion with unified bird's-eye view representation[C]//2023 IEEE International Conference on Robotics and Automation (ICRA). IEEE, 2023: 2774-2781.}%
+  \RefItem{马中原,彭育辉,黄炜.改进YOLOv5网络模型的车位检测方法[J].福州大学学报(自然科学版),2023,51(3):379-386.}%
+  \RefItem{陈晓明,李柏,范丽丽,等.自动泊车运动规划方法综述[J].控制与信息技术,2024(1):1-13.DOI:10.13889/j.issn.2096-5427.2024.01.200.}%
+  \RefItem{PENG L, CHEN Z, FU Z, et al. BEVSegFormer: Bird's eye view semantic segmentation from arbitrary camera rigs[C]//Proceedings of the IEEE/CVF Winter Conference on Applications of Computer Vision (WACV). 2023.}%
+  \RefItem{李琳辉,袁世伟,连静,等.基于协作注意力和图神经网络的轻量化车位检测算法[J].汽车技术,2023(11):41-48.DOI:10.19620/j.cnki.1000-3703.20221220.}%
+  \RefItem{LI Y, HUANG B, CHEN Z, et al. Fast-BEV: A fast and strong bird's-eye view perception baseline[J]. IEEE Transactions on Pattern Analysis and Machine Intelligence, 2024, 46(12): 8665-8679.}%
+  \RefItem{秦东晨,张文灿,王婷婷,等.受限泊车通道下自动驾驶平行泊车的路径规划方法[J].郑州大学学报(工学版),2024,45(5):1-7.DOI:10.13705/j.issn.1671-6833.2024.05.006.}%
+  \RefItem{XIE E, WANG W, YU Z, et al. SegFormer: Simple and efficient design for semantic segmentation with transformers[C]//Advances in Neural Information Processing Systems 34 (NeurIPS 2021). 2021: 12077-12090.}%
+  \RefItem{贾生超,彭加耕,黄伟,等.牵引挂车垂直泊车路径规划与运动控制[J].信息与控制,2023,52(2):190-201+210.DOI:10.13976/j.cnki.xk.2023.2088.}%
+  \RefItem{WU Z, SUN W, WANG M, et al. PSDet: Efficient and universal parking slot detection[C]//2020 IEEE Intelligent Vehicles Symposium (IV). IEEE, 2020: 290-297.}%
+  \RefItem{兰建平,董冯雷,杨亚会,等.改进STDC-Seg的实时图像语义分割网络算法[J].传感器与微系统,2023,42(11):110-113+118.DOI:10.13873/J.1000-9787(2023)11-0110-04.}%
+  \RefItem{陈妍妍,田大新,林椿眄,等.端到端自动驾驶系统研究综述[J].中国图象图形学报,2024,29(11):3216-3237.}%
+  \RefItem{SUHR J K, JUNG H G. End-to-end trainable one-stage parking slot detection integrating global and local information[J]. IEEE Transactions on Intelligent Transportation Systems, 2022, 23(5): 4570-4582.}%
+  \RefItem{KIM D J, JEONG Y W, CHUNG C C. Lateral vehicle trajectory planning using a model predictive control scheme for an automated perpendicular parking system[J]. IEEE Transactions on Industrial Electronics, 2023, 70(2): 1820-1829.}%
+}
+
+\def\FrYearA{2025}\def\FrMonthA{12}\def\FrDayA{20}
+\def\ToYearA{2026}\def\ToMonthA{01}\def\ToDayA{14}
+\def\ContentA{查阅资料，明确任务，外文资料翻译}
+
+\def\FrYearB{2026}\def\FrMonthB{01}\def\FrDayB{14}
+\def\ToYearB{2026}\def\ToMonthB{02}\def\ToDayB{20}
+\def\ContentB{学生查资料，翻译外文文献，撰写开题报告}
+
+\def\FrYearC{2026}\def\FrMonthC{02}\def\FrDayC{21}
+\def\ToYearC{2026}\def\ToMonthC{03}\def\ToDayC{06}
+\def\ContentC{指导教师指导学生修改开题报告.}
+
+\def\FrYearD{2026}\def\FrMonthD{03}\def\FrDayD{07}
+\def\ToYearD{2026}\def\ToMonthD{03}\def\ToDayD{07}
+\def\ContentD{开题答辩}
+
+\def\FrYearE{2026}\def\FrMonthE{03}\def\FrDayE{23}
+\def\ToYearE{2026}\def\ToMonthE{03}\def\ToDayE{29}
+\def\ContentE{前期工作检查}
+
+\def\FrYearF{2026}\def\FrMonthF{04}\def\FrDayF{13}
+\def\ToYearF{2026}\def\ToMonthF{04}\def\ToDayF{19}
+\def\ContentF{中期工作检查}
+
+\def\FrYearG{2026}\def\FrMonthG{03}\def\FrDayG{13}
+\def\ToYearG{2026}\def\ToMonthG{05}\def\ToDayG{10}
+\def\ContentG{学生完成毕业设计（论文）初稿写作}
+
+\def\FrYearH{2026}\def\FrMonthH{03}\def\FrDayH{11}
+\def\ToYearH{2026}\def\ToMonthH{05}\def\ToDayH{20}
+\def\ContentH{指导教师指导学生修改论文，完成论文定稿、论文查重、系统上传}
+
+\def\FrYearI{2026}\def\FrMonthI{05}\def\FrDayI{21}
+\def\ToYearI{2026}\def\ToMonthI{05}\def\ToDayI{29}
+\def\ContentI{指导教师、评阅教师在系统内完成成绩评定工作}
+
+\def\FrYearJ{2026}\def\FrMonthJ{06}\def\FrDayJ{01}
+\def\ToYearJ{2026}\def\ToMonthJ{06}\def\ToDayJ{07}
+\def\ContentJ{毕业论文评阅，毕业答辩与成绩综合评定}
+
+\def\FrYearK{2026}\def\FrMonthK{06}\def\FrDayK{08}
+\def\ToYearK{2026}\def\ToMonthK{06}\def\ToDayK{09}
+\def\ContentK{完成毕业设计（论文）成绩录入工作}
+
+\def\StageOneYear{2026}\def\StageOneMonth{01}\def\StageOneDay{02}
+\def\StageTwoYear{2026}\def\StageTwoMonth{01}\def\StageTwoDay{02}
+
+\def\MajorReviewOpinion{指导老师任务布置清楚，进度安排合理。} % 所在专业审查意见
+\def\MajorSignatureA{figures/name0.png} % 专业负责人签名图片（第一张）
+% \def\MajorSignatureB{figures/name1.png} % 专业负责人签名图片（第二张；只放一张时留空或删除本行）
+\def\CollegeReviewOpinion{该任务书符合本专业要求，同意下达。} % 学院意见
+\def\CollegeSignatureA{figures/name0.png} % 学院领导签名图片（第一张）
+\def\CollegeSignatureB{figures/name1.png} % 学院领导签名图片（第二张；只放一张时留空或删除本行）
+
+\begin{document}
+
+\ProjectPlan
+
+\end{document}

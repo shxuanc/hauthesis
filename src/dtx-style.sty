@@ -46,8 +46,17 @@ pdftitle    = {HAUThesis：淮安大学学位论文模板},
 pdfauthor   = {程世轩},
 pdfsubject  = {淮安大学学位论文模板使用说明},
 pdfkeywords = {论文模板; 淮安大学; 使用说明},
-pdfdisplaydoctitle = true
+pdfdisplaydoctitle = true,
+bookmarksdepth = 4
 }%
+
+\setcounter{secnumdepth}{4}
+\setcounter{tocdepth}{4}
+\renewcommand\paragraph{%
+\@startsection{paragraph}{4}{\z@}%
+{3.25ex \@plus 1ex \@minus .2ex}%
+{1ex \@plus .2ex}%
+{\normalfont\normalsize\bfseries}}
 
 \setmainfont[
 Extension      = .otf,

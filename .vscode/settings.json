@@ -1,50 +1,6 @@
 {
     "latex-workshop.latex.tools": [
         {
-            "name": "xelatex",
-            "command": "xelatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "%DOC%"
-            ]
-        },
-        {
-            "name": "hauthesis-ins",
-            "command": "latex",
-            "args": [
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "hauthesis.ins"
-            ]
-        },
-        {
-            "name": "hauthesis-dtx",
-            "command": "xelatex",
-            "args": [
-                "-synctex=1",
-                "-interaction=nonstopmode",
-                "-file-line-error",
-                "hauthesis.dtx"
-            ]
-        },
-        {
-            "name": "biber",
-            "command": "biber",
-            "args": ["%DOCFILE%"]
-        },
-        {
-            "name": "bibtex",
-            "command": "bibtex",
-            "args": ["%DOCFILE%"]
-        },
-        {
-            "name": "makeindex",
-            "command": "makeindex",
-            "args": ["-s", "gind.ist", "%DOCFILE%.idx"]
-        },
-        {
             "name": "latexmk",
             "command": "latexmk",
             "args": [
@@ -56,8 +12,8 @@
             ]
         },
         {
-            "name": "pdflatex",
-            "command": "pdflatex",
+            "name": "xelatex",
+            "command": "xelatex",
             "args": [
                 "-synctex=1",
                 "-interaction=nonstopmode",
@@ -66,14 +22,44 @@
             ]
         },
         {
-            "name": "lualatex",
-            "command": "lualatex",
+            "name": "biber",
+            "command": "biber",
+            "args": ["%DOCFILE%"]
+        },
+        {
+            "name": "hauthesis-ins",
+            "command": "latex",
+            "args": [
+                "-interaction=nonstopmode",
+                "-halt-on-error",
+                "-file-line-error",
+                "%DIR%/hauthesis.ins"
+            ],
+            "cwd": "%DIR%"
+        },
+        {
+            "name": "hauthesis-dtx",
+            "command": "xelatex",
             "args": [
                 "-synctex=1",
                 "-interaction=nonstopmode",
+                "-halt-on-error",
                 "-file-line-error",
-                "%DOC%"
-            ]
+                "%DOC_EXT%"
+            ],
+            "cwd": "%DIR%"
+        },
+        {
+            "name": "makeindex",
+            "command": "makeindex",
+            "args": [
+                "-s",
+                "gind.ist",
+                "-o",
+                "%DOCFILE%.ind",
+                "%DOCFILE%.idx"
+            ],
+            "cwd": "%DIR%"
         }
     ],
 
@@ -83,51 +69,39 @@
             "tools": ["latexmk"]
         },
         {
-            "name": "xelatex → biber → xelatex×2",
-            "tools": ["xelatex", "biber", "xelatex", "xelatex"]
-        },
-        {
-            "name": "xelatex → bibtex → xelatex×2",
-            "tools": ["xelatex", "bibtex", "xelatex", "xelatex"]
-        },
-        {
             "name": "xelatex",
             "tools": ["xelatex"]
         },
         {
-            "name": "xelatex ×2",
-            "tools": ["xelatex", "xelatex"]
+            "name": "xelatex → biber → xelatex*2",
+            "tools": ["xelatex", "biber", "xelatex", "xelatex"]
         },
         {
-            "name": "解包 cls + sty",
+            "name": "ins → unpack cls+sty",
             "tools": ["hauthesis-ins"]
         },
         {
-            "name": "编译 dtx → 生成手册",
-            "tools": ["hauthesis-ins", "hauthesis-dtx", "makeindex", "hauthesis-dtx",  "hauthesis-dtx"]
+            "name": "ins → xelatex (dtx, 1 pass)",
+            "tools": ["hauthesis-ins", "hauthesis-dtx"]
         },
         {
-            "name": "pdflatex → bibtex → pdflatex×2",
-            "tools": ["pdflatex", "bibtex", "pdflatex", "pdflatex"]
-        },
-        {
-            "name": "lualatex → biber → lualatex×2",
-            "tools": ["lualatex", "biber", "lualatex", "lualatex"]
+            "name": "ins → xelatex → makeindex → xelatex*2",
+            "tools": ["hauthesis-ins", "hauthesis-dtx", "makeindex", "hauthesis-dtx", "hauthesis-dtx"]
         }
     ],
 
-    "latex-workshop.latex.recipe.default": "latexmk (xelatex)",
+    "latex-workshop.latex.recipe.default": "lastUsed",
     "latex-workshop.latex.autoBuild.run": "never",
     "latex-workshop.latex.autoBuild.cleanAndRetry.enabled": false,
     "latex-workshop.latex.build.clearLog.everyRecipeStep.enabled": false,
     "latex-workshop.latex.autoClean.run": "never",
 
     "latex-workshop.latex.rootFile.useSubFile": false,
-    "latex-workshop.latex.rootFile.doNotPrompt": true,
+    "latex-workshop.latex.rootFile.doNotPrompt": false,
     "latex-workshop.latex.search.rootFiles.include": [
-        "main.tex",
-        "hauthesis.dtx",
-        "hauthesis.ins"
+        "**/main.tex",
+        "**/hauthesis-*.tex",
+        "**/hauthesis.dtx"
     ],
 
     "latex-workshop.view.pdf.viewer": "tab",
@@ -141,5 +115,5 @@
     "latex-workshop.message.log.show": false,
     "latex-workshop.intellisense.citation.label": "title",
     "latex-workshop.intellisense.package.env.enabled": true,
-    "makefile.configureOnOpen": false,
+    "makefile.configureOnOpen": false
 }

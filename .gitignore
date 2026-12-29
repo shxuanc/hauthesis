@@ -22,8 +22,12 @@ texput.log
 
 # 编辑器与本地工具
 .work/
+.workbuddy/
 __pycache__/
 *.pyc
+
+# 由 src/hauthesis.ins 解包生成的类文件
+src/*.cls
 
 # 系统文件
 .DS_Store

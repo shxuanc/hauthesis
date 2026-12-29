@@ -1,28 +1,51 @@
-PKG   = hauthesis
-DOC   = main
-LATEX = xelatex -synctex=1 -interaction=nonstopmode -file-line-error
-BIBER = biber
+# hauthesis root orchestration Makefile
+#
+# Shared sources and documentation live in src/.
+# Every directory under templates/ is an independently buildable template.
+# Template builds use latexmk with the root latexmkrc, so the file needs no
+# template-specific path or document name. Run "make help" for the target list.
 
-.PHONY: all cls doc thesis clean
+TEMPLATES := $(sort $(patsubst templates/%/,%,$(wildcard templates/*/)))
+TEMPLATE_TEX = $(firstword $(wildcard templates/$@/*.tex))
 
-all: doc thesis
+LATEXMK ?= latexmk
+LATEXMKRC ?= $(CURDIR)/latexmkrc
+LATEX = xelatex -synctex=1 -interaction=nonstopmode -halt-on-error -file-line-error
+
+ifeq ($(OS),Windows_NT)
+SHELL_CMD = cmd /c
+else
+SHELL_CMD = sh -c
+endif
+
+.PHONY: all help cls doc templates clean $(TEMPLATES)
+
+all: doc templates
+
+help:
+	$(info hauthesis build targets:)
+	$(info   make cls                 unpack src/hauthesis.ins)
+	$(info   make doc                 build src/hauthesis.pdf)
+	$(info   make templates           build all templates)
+	$(info   make S-2_thesis          build one template by directory name)
+	$(info   make all                 build doc and all templates)
+	$(info   make clean               remove auxiliary files)
+	$(info Templates:)
+	$(info   $(TEMPLATES))
 
 cls:
-	latex -interaction=nonstopmode -file-line-error $(PKG).ins
+	$(SHELL_CMD) "cd src && latex -interaction=nonstopmode -halt-on-error -file-line-error hauthesis.ins"
 
 doc: cls
-	$(LATEX) $(PKG).dtx
-	makeindex -s gind.ist -o $(PKG).ind $(PKG).idx
-	$(LATEX) $(PKG).dtx
-	$(LATEX) $(PKG).dtx
+	$(SHELL_CMD) "cd src && $(LATEX) hauthesis.dtx"
+	$(SHELL_CMD) "cd src && makeindex -s gind.ist -o hauthesis.ind hauthesis.idx"
+	$(SHELL_CMD) "cd src && $(LATEX) hauthesis.dtx"
+	$(SHELL_CMD) "cd src && $(LATEX) hauthesis.dtx"
 
-thesis: cls
-	$(LATEX) $(DOC)
-	$(BIBER) $(DOC)
-	$(LATEX) $(DOC)
-	$(LATEX) $(DOC)
+templates: $(TEMPLATES)
 
-AUXEXT = aux bcf bbl blg idx ilg ind log out toc xdv hd listing
+$(TEMPLATES):
+	$(LATEXMK) -cd -r "$(LATEXMKRC)" "$(TEMPLATE_TEX)"
 
 clean:
 ifeq ($(OS),Windows_NT)

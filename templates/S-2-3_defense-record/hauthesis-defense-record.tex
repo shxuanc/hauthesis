@@ -1,0 +1,69 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业答辩记录表
+
+\documentclass[12pt]{hauthesis-defense-record}
+
+\def\YourClass{金融1221}        % 专业班级
+\def\YourName{某某某}           % 学生姓名
+\def\YourNumber{112300000000}   % 学号
+\def\YourCollege{数理学院}      % 学院
+\def\ProjectTitle{标题}         % 课题名称（单行）
+\def\Members{某某某（组长）、……} % 答辩组成员
+\def\Recorder{某老师}          % 记录人
+\def\SeqNum{101}               % 答辩序号
+
+%===============================================%
+%               毕业答辩相关信息                %
+%===============================================%
+\def\FinalYear{2027}        % 答辩时间(年)
+\def\FinalMonth{6}          % 答辩时间(月)
+\def\FinalDay{8}            % 答辩时间(日)
+\def\StateA{B}              % 陈述评价第1项
+\def\StateB{C}              % 陈述评价第2项
+\def\StateC{E}              % 陈述评价第3项
+%===============================================%
+%       毕业答辩记录内容仅替换 < > 部分！       %
+%-----------------------------------------------%
+%       根据毕业设计（论文）内容、课题涉        %
+%       及的知识、技术、研究过程等提3-6个       %
+%       问题，并记录学生回答情况。              %
+%===============================================%
+\def\Records{
+
+  % 问题1：问题
+  \par\noindent
+  <1．问题1……>     % 可修改部分
+
+  % 问题1：回答
+  \par\hspace*{1.25em}
+  <答：回答内容……> % 可修改部分
+
+  % 问题2：问题
+  \par\vspace{3mm}\noindent
+  <2．问题2……>     % 可修改部分
+
+  % 问题2：回答
+  \par\hspace*{1.25em}
+  <答：回答内容……> % 可修改部分
+
+  % 问题x：问题
+  \par\vspace{3mm}\noindent
+  <x．问题X……>     % 可修改部分
+
+  % 问题x：回答
+  \par\hspace*{1.25em}
+  <答：回答内容……> % 可修改部分
+
+  % 答辩记录末尾图片（可放一张或多张，可自行调整宽度）
+  \par\vspace{6mm}
+  \begin{center}
+    \includegraphics[width=0.75\linewidth]{figures/答辩现场图片.png}
+    \par
+    答辩现场图片
+  \end{center}
+}
+
+\begin{document}
+\FinalReport
+\end{document} 

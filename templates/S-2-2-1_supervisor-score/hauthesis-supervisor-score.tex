@@ -1,0 +1,100 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 指导教师评分表
+
+\documentclass[12pt]{hauthesis-supervisor-score}
+
+\def\YourClass{金融1221}       % 专业班级
+\def\YourName{某某某}          % 学生姓名
+\def\YourNumber{112300000000}  % 学号
+\def\YourCollege{数理学院}     % 学院
+\def\ProjectTitle{标题}         % 课题名称（单行）
+
+% 指导教师签名图片（第一张）
+\def\SupervisorSignatureA{figures/name0.png}
+% 指导教师签名图片（第二张；只放一张时留空或删除本行）
+\def\SupervisorSignatureB{figures/name1.png}
+
+\def\SupervisorNameIn{某某某}   % 校内指导教师
+\def\SupervisorTitleIn{教授}    % 校内指导教师职称
+\def\SupervisorWhereIn{淮安大学} % 校内指导教师工作单位
+\def\SupervisorNameOut{/}      % 校外指导教师
+\def\SupervisorTitleOut{/}     % 校外指导教师职称
+\def\SupervisorWhereOut{/}     % 校外指导教师工作单位
+
+%==================================================================%
+%  使用前，先按以下步骤检查（此步骤为一劳永逸型）：                %
+%                                                                  %
+%  ① 打开 WinEdt → Options (选项) → Execution Modes (执行模式)  %
+%  ② Console Applications → XeLaTeX → Command line → Switches  %
+%  ③ 末尾加1空格和“--shell-escape”，若已有，则忽略本检查步骤！  %
+%==================================================================%
+\def\TableDir{RFs}                % 评分表所在文件夹
+\def\ScoreFile{评分表}            % 评分表的文档名称
+\def\YearA{2027}                  % 指导评分时间(年)
+\def\MonthA{6}                   % 指导评分时间(月)
+\def\DayA{1}                     % 指导评分时间(日)
+%==================================================================%
+
+%==== 指导教师评分(A**)：三种数据源自动回退 ========================%
+% 方式1：Excel 直读 —— 评分填入 RFs/评分表.xlsx 第1列，需 MS Office + --shell-escape
+% 方式2：CSV 直读 —— 评分填入 RFs/评分表.csv（Excel/WPS 另存为 CSV(UTF-8)）
+% 方式3：手填兜底 —— 直接改下面 {} 中的数值（默认 88 分示例）
+\xlsread{\ScoreFile}
+\ifscoreread
+  \pgfplotstablegetelem{00}{0}\of\data \edef\AAa{\pgfplotsretval}
+  \pgfplotstablegetelem{01}{0}\of\data \edef\AAb{\pgfplotsretval}
+  \pgfplotstablegetelem{02}{0}\of\data \edef\AAc{\pgfplotsretval}
+  \pgfplotstablegetelem{03}{0}\of\data \edef\AAd{\pgfplotsretval}
+  \pgfplotstablegetelem{04}{0}\of\data \edef\ABa{\pgfplotsretval}
+  \pgfplotstablegetelem{05}{0}\of\data \edef\ABb{\pgfplotsretval}
+  \pgfplotstablegetelem{06}{0}\of\data \edef\ABc{\pgfplotsretval}
+  \pgfplotstablegetelem{07}{0}\of\data \edef\ABd{\pgfplotsretval}
+  \pgfplotstablegetelem{08}{0}\of\data \edef\ACa{\pgfplotsretval}
+  \pgfplotstablegetelem{09}{0}\of\data \edef\ACb{\pgfplotsretval}
+  \pgfplotstablegetelem{10}{0}\of\data \edef\ACc{\pgfplotsretval}
+  \pgfplotstablegetelem{11}{0}\of\data \edef\ADa{\pgfplotsretval}
+\else
+  \def\AAa{5}\def\AAb{5}\def\AAc{4}\def\AAd{4}%    文献调查与论证（4×5）
+  \def\ABa{9}\def\ABb{13}\def\ABc{9}\def\ABd{13}%  分析、解决复杂工程问题（10/15/10/15）
+  \def\ACa{5}\def\ACb{9}\def\ACc{4}%               论文规范与沟通（5/10/5）
+  \def\ADa{8}%                                     项目管理（10）
+\fi
+% 小计与合计（自动计算，切勿改动）
+\ifscoreread
+  \edef\AA{0.0}
+  \pgfplotsforeachungrouped \r in {0,...,3}{%
+    \pgfplotstablegetelem{\r}{0}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\AA{\fpeval{\AA + \rv}}%
+  }
+  \edef\AB{0.0}
+  \pgfplotsforeachungrouped \r in {4,...,7}{%
+    \pgfplotstablegetelem{\r}{0}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\AB{\fpeval{\AB + \rv}}%
+  }
+  \edef\AC{0.0}
+  \pgfplotsforeachungrouped \r in {8,...,10}{%
+    \pgfplotstablegetelem{\r}{0}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\AC{\fpeval{\AC + \rv}}%
+  }
+  \edef\AD{\ADa}
+  \edef\SumA{0.0}
+  \pgfplotsforeachungrouped \r in {0,...,11}{%
+    \pgfplotstablegetelem{\r}{0}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\SumA{\fpeval{\SumA + \rv}}%
+  }
+\else
+  \edef\AA{\smartnum{\AAa+\AAb+\AAc+\AAd}}%
+  \edef\AB{\smartnum{\ABa+\ABb+\ABc+\ABd}}%
+  \edef\AC{\smartnum{\ACa+\ACb+\ACc}}%
+  \edef\AD{\smartnum{\ADa}}%
+  \edef\SumA{\smartnum{\AAa+\AAb+\AAc+\AAd+\ABa+\ABb+\ABc+\ABd+\ACa+\ACb+\ACc+\ADa}}%
+\fi
+
+\begin{document}
+\SupervisorScoreForm
+\end{document}

@@ -1,0 +1,113 @@
+% !TeX encoding = UTF-8
+% !TeX program  = xelatex
+% 毕业答辩评分表
+
+\documentclass[12pt]{hauthesis-defense-score}
+
+\def\YourClass{金融1221}       % 专业班级
+\def\YourName{某某某}          % 学生姓名
+\def\YourNumber{112300000000}  % 学号
+\def\YourCollege{数理学院}     % 学院
+\def\ProjectTitle{标题}         % 课题名称（单行）
+
+% 答辩组组长签名图片（第一张）
+\def\DefenseChairSignatureA{figures/name0.png}
+% 答辩组组长签名图片（第二张；只放一张时留空或删除本行）
+\def\DefenseChairSignatureB{figures/name1.png}
+
+\def\Members{某某某（组长）、……} % 答辩组成员
+\def\Recorder{某老师}          % 记录人
+
+%==================================================================%
+%  使用前，先按以下步骤检查（此步骤为一劳永逸型）：                %
+%                                                                  %
+%  ① 打开 WinEdt → Options (选项) → Execution Modes (执行模式)  %
+%  ② Console Applications → XeLaTeX → Command line → Switches  %
+%  ③ 末尾加1空格和“--shell-escape”，若已有，则忽略本检查步骤！  %
+%==================================================================%
+\def\TableDir{RFs}                 % 评分表所在文件夹
+\def\ScoreFile{评分表}             % 评分表的文档名称
+\def\YearC{2027}                   % 答辩评分时间(年)
+\def\MonthC{6}                    % 答辩评分时间(月)
+\def\DayC{8}                      % 答辩评分时间(日)
+\def\ScoreA{88}                    % 指导教师评分（手填备用）
+\def\ScoreB{85}                    % 评阅教师评分（手填备用）
+%==================================================================%
+
+%==== 答辩组评分(C**)：三种数据源自动回退 ========================%
+% 方式1：Excel 直读 —— 评分填入 RFs/评分表.xlsx 第3列，需 MS Office + --shell-escape
+% 方式2：CSV 直读 —— 评分填入 RFs/评分表.csv（Excel/WPS 另存为 CSV(UTF-8)）
+% 方式3：手填兜底 —— 直接改下面 {} 中的数值（默认 84 分示例）
+\xlsread{\ScoreFile}
+\ifscoreread
+  \pgfplotstablegetelem{00}{2}\of\data \edef\CAa{\pgfplotsretval}
+  \pgfplotstablegetelem{01}{2}\of\data \edef\CAb{\pgfplotsretval}
+  \pgfplotstablegetelem{02}{2}\of\data \edef\CBa{\pgfplotsretval}
+  \pgfplotstablegetelem{03}{2}\of\data \edef\CBb{\pgfplotsretval}
+  \pgfplotstablegetelem{04}{2}\of\data \edef\CCa{\pgfplotsretval}
+  \pgfplotstablegetelem{05}{2}\of\data \edef\CCb{\pgfplotsretval}
+  \pgfplotstablegetelem{06}{2}\of\data \edef\CCc{\pgfplotsretval}
+  \pgfplotstablegetelem{07}{2}\of\data \edef\CDa{\pgfplotsretval}
+  \pgfplotstablegetelem{08}{2}\of\data \edef\CDb{\pgfplotsretval}
+\else
+  \def\CAa{5}\def\CAb{5}%              文献调查与论证（5/5）
+  \def\CBa{13}\def\CBb{13}%            设计与过程分析（15/15）
+  \def\CCa{8}\def\CCb{12}\def\CCc{12}% 分析与解决复杂问题（10/15/15）
+  \def\CDa{12}\def\CDb{4}%             论文（设计）质量（15/5）
+\fi
+% 小计与合计（自动计算，切勿改动）
+\ifscoreread
+  \edef\CA{\smartnum{\CAa+\CAb}}
+  \edef\CB{\smartnum{\CBa+\CBb}}
+  \edef\CC{\smartnum{\CCa+\CCb+\CCc}}
+  \edef\CD{\smartnum{\CDa+\CDb}}
+  \edef\SumC{0.0}
+  \pgfplotsforeachungrouped \r in {0,...,8}{%
+    \pgfplotstablegetelem{\r}{2}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\SumC{\fpeval{\SumC + \rv}}%
+  }
+\else
+  \edef\CA{\smartnum{\CAa+\CAb}}%
+  \edef\CB{\smartnum{\CBa+\CBb}}%
+  \edef\CC{\smartnum{\CCa+\CCb+\CCc}}%
+  \edef\CD{\smartnum{\CDa+\CDb}}%
+  \edef\SumC{\smartnum{\CAa+\CAb+\CBa+\CBb+\CCa+\CCb+\CCc+\CDa+\CDb}}%
+\fi
+
+% 总成绩、等级(自动打勾)
+% 三项成绩：有评分数据时自动取自评分表三列合计，否则用手填备用值
+\ifscoreread
+  \edef\ScoreA{0.0}
+  \pgfplotsforeachungrouped \r in {0,...,11}{%
+    \pgfplotstablegetelem{\r}{0}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\ScoreA{\fpeval{\ScoreA + \rv}}%
+  }
+  \edef\ScoreB{0.0}
+  \pgfplotsforeachungrouped \r in {0,...,9}{%
+    \pgfplotstablegetelem{\r}{1}\of\data%
+    \edef\rv{\pgfplotsretval}%
+    \edef\ScoreB{\fpeval{\ScoreB + \rv}}%
+  }
+\fi
+\edef\ScoreC{\SumC}  % 答辩成绩 = 答辩评分表合计
+\edef\FinalScore{\smartnum{0.3*\ScoreA+0.3*\ScoreB+0.4*\ScoreC}}
+\newcommand{\Grade}[1]{%
+  \ifdim#1pt < 60pt E%
+  \else\ifdim#1pt < 70pt D%
+  \else\ifdim#1pt < 80pt C%
+  \else\ifdim#1pt < 90pt B%
+  \else A%
+  \fi\fi\fi\fi
+}
+\edef\FinalGrade{\Grade{\FinalScore}}
+\newcommand{\ChkFinalGrade}[1]{%
+  \ifnum\pdfstrcmp{#1}{\FinalGrade}=0√%
+  \else~~~~%
+  \fi
+}
+
+\begin{document}
+\FinalScoreForm
+\end{document}
